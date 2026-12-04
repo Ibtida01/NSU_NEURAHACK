@@ -29,7 +29,7 @@ Shared context file for the team and our coding agents. Each teammate keeps thei
 ## Planned stack
 - Backend: FastAPI, model loaded once at startup, CORS on.
 - Frontend: Next.js (App Router, TS) + Tailwind + shadcn/ui, Bangla font via `next/font`.
-- Repo: `backend/`, `frontend/`, `model/`, `docs/`. One command runs everything (`./run.sh`).
+- Repo: `code/backend/`, `code/frontend/`, `model/`, `docs/`. One command runs everything (docker compose).
 - Laptop: Linux Mint, CPU only. ML trains on Kaggle/Colab.
 - Input may be English, Bangla Unicode, Banglish, or mixed.
 - Under consideration (decide after problem statement):
@@ -68,6 +68,9 @@ def predict_batch(texts: list[str]) -> list[dict]: ...
   the new role/fusion contract is being proposed. Scenarios B (report flood) and C (stale pressure) must replay live.
 
 - **10:20** — Venv at `backend/.venv` (Python 3.12) with pinned `backend/requirements.txt`. Next.js 15 + Tailwind 4 + shadcn + react-leaflet scaffolded in `frontend/`, versions pinned exact (`.npmrc save-exact`). Root `.gitignore` and `.env.example` added.
+
+- **10:24** — Moved app into `code/`: `code/backend/` (venv rebuilt at `code/backend/.venv`) and `code/frontend/`.
+  The `predict(text)` contract section above is obsolete; the role/fusion contract goes in `docs/INTERFACE.md`.
 
 ## In progress / next
 - Agree the role → fusion → queue contract with the ML teammates, then scaffold the repo.
