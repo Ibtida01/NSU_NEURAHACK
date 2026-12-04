@@ -74,5 +74,9 @@ def predict_batch(texts: list[str]) -> list[dict]: ...
 
 - **10:30** — Wrote `docs/UI_SPEC.md`: full UI breakdown per role (coordinator, crew lead, NRW analyst), shared data objects, ops/demo panel, states, scenario → UI mapping. Product name "JolRokkha" is a placeholder.
 
+- **10:31** — Scope boundary confirmed: Saif builds NO intelligence (roles, fusion, ranking, fallback ranking logic, baselines, dedup, landmark matching, data generation). ML teammates own all of it. Saif owns backend plumbing (ingest + schema validation + reject log, storage, cases/audit, scenario replay, orchestration of ML modules with safe degradation, health/metrics, deploy, load test) and UI. Mocks are contract-shaped fixtures only.
+
+- **10:38** — `docs/UI_SPEC.md` updated against s6/11/13/14/15/16: page map (8 pages, shared components, no duplicates), P0/P1/P2 tags, role-grouped factor bar, About/Methodology page, event log, B+C combined replay, rubric→UI and s6→UI tables. UI displays ML output only.
+
 ## In progress / next
 - Agree the role → fusion → queue contract with the ML teammates, then scaffold the repo.

@@ -2,7 +2,33 @@
 
 Every component the operator app must show, per user role, down to the field level.
 Field names in `code` come from the Data_Pack schemas or the role/fusion contract (`docs/INTERFACE.md`).
-Rubric references: problem statement sections 4, 6, 7, 8, 10, 14, 15.
+Rubric references: problem statement sections 4, 6, 7, 8, 10, 11, 13, 14, 15, 16.
+
+**Scope boundary.** The UI and backend *display and route* what the ML modules return. They never compute
+scores, confidence, patterns, dedup or explanations. Every intelligence field below comes from the ML contract.
+
+**Priority tags.** `[P0]` mandatory (s6, s14, s16) · `[P1]` recommended (s6, s13) · `[P2]` optional / nice to have.
+
+---
+
+## Page map (one page per job, no duplicates)
+
+Roles share pages. A role changes the **default page** and the **actions** visible, not the page layout.
+Each component lives in exactly one place and is reused, never re-built.
+
+| Page | Route | Main components | Coordinator | Crew lead | Analyst |
+|------|-------|-----------------|:-:|:-:|:-:|
+| Queue `[P0]` | `/` | KPIs (3.6), queue table (3.1), feed strip (1.2) | default | read | read |
+| Case `[P0]` | `/case/[id]` | Priority case card (3.2), assign (3.3), status actions (4.3), audit (2.10) | assign, escalate | ack, note, escalate, close | mark false positive |
+| My jobs `[P0]` | `/jobs` | Queue table filtered to my crew, as cards (4.1) | — | default | — |
+| Map `[P1]` | `/map` | Map (3.4) | yes | yes | yes |
+| Workbench `[P1]` | `/dma/[id]` | Time series (5.1), role outputs (5.2), reports (5.4) | read | — | default |
+| Data `[P0]` | `/data` | Ingest summary + reject log (5.7), false positives (5.5), validation (5.6) | read | — | yes |
+| Ops `[P0]` | `/ops` | Scenario replay, resilience toggles, health, event log, load test (6) | yes | — | yes |
+| About `[P0]` | `/about` | Architecture, roles, data note, responsible design, limitations (6A) | yes | yes | yes |
+
+Shared building blocks (one component each): `ConfidenceChip`, `FlagChip` (`REVIEW REQUIRED`, `DEGRADED`, `ROLE GAP`, `FALLBACK`),
+`FactorBar`, `EvidenceTable`, `StatusPill`, `AuditList`, `FeedStatusRow`, `AlertTabs` (BN/EN), `TimeStamp` (BDT + UTC hover).
 
 ---
 
@@ -12,7 +38,10 @@ Rubric references: problem statement sections 4, 6, 7, 8, 10, 14, 15.
 |------|-------------------------|
 | Safe wording (s15) | Use "suspected loss", "needs verification", "unusual pattern". Never "theft", "illegal", "confirmed leak" (unless a crew closed it with `resolution_code`). `illegal_connection_review` is shown as "connection review (category only)". |
 | No auto-dispatch (s3, s10) | Every crew assignment is a human click. The system only *recommends*. |
-| No false certainty (s3) | A stale/offline/estimated input caps the item's confidence and shows a `DEGRADED` chip. |
+| No false certainty (s3) | Any item whose DMA has stale/offline/estimated input shows a `DEGRADED` chip next to the confidence fusion returned, plus the data age. If fusion output is missing, the backend marks the item `review_required`. |
+| No punitive automation (s15) | No button changes billing, service or valves. Only investigation actions exist. |
+| Synthetic identities (s15) | All people, crews and users are synthetic IDs. No real names, phone numbers or addresses. |
+| LLM text (s15) | If any text is model-generated, it shows the evidence fields it cites, or a "General guidance" label. |
 | Evidence-bound text (s15) | Every sentence in an explanation or alert links to an evidence field. Generic guidance is labelled "General guidance". |
 | Time | All times shown in Asia/Dhaka (UTC+6), with UTC on hover. The system clock is the simulated `as_of` (default `2025-12-01T18:00Z` = 00:00 BDT 2 Dec). |
 | Language | UI in English. Alerts available in Bangla + English. Reports shown in their original text. |
@@ -173,7 +202,10 @@ One pill per intelligence role: `Temporal` · `Hydraulic` · `Reports` · `Impac
 - Case status pill (or "No case — Create")
 - Recommended next step (short)
 
-#### 3.1.3 Ranking factors (visible for every row — mandatory s6)
+#### 3.1.3 Ranking factors (visible for every row — mandatory s6, s16)
+The rubric says ≥3 roles must **all affect rank**, so the factor bar is grouped by role and each segment is
+labelled with the role name. A role that is down shows as an empty hatched segment labelled "no input".
+Values and points come from `QueueItem.factors`; the UI only draws them.
 Each factor shows its value and its points in the score:
 - **Temporal anomaly** — night-flow Δ%, apparent-loss Δ, CUSUM state
 - **Hydraulic stress** — active pressure event severity, `pressure_kpa`, duration
@@ -317,13 +349,31 @@ Each factor shows its value and its points in the score:
 ## 6. Ops / Demo panel (system admin; for judges)
 
 - **Scenario replay** buttons A–E, each with description + expected behaviour; shows what changed (rank before → after, confidence before → after)
+- **Replay B + C together** button (tie-break rule in s9: same baseline)
 - **Reset to baseline** (needed if judges ask for B + C on the same baseline)
+- **Event log** `[P0]` (s11: fusion/case events logged): live tail of structured events — `ingest_accepted`, `ingest_rejected`, `role_run` (ms, ok/error), `fusion_run`, `fallback_used`, `case_transition`, `scenario_replayed`. Filter by type. PII redacted (s11 hygiene).
 - **Ingest upload**: choose type + file → accepted/rejected counts, link to reject log
 - **Resilience toggles**: disable a role (one-role-down), force model failure (fallback ranker), simulate DB failure (cached snapshot read-only)
 - **Health**: `/health` per component (API, DB, ingest, each role) with last run + latency
 - **Metrics**: request count/latency, ingest rows, fusion runs, case events (link to `/metrics`)
 - **Load-test results**: concurrency, requests, p50/p95/p99 latency, error rate, date run
 - **Versions**: `model_version`, `policy_version`, git commit
+
+---
+
+## 6A. About / Methodology page `[P0]` (s13 deliverables 3, 4, 6; s15)
+
+Judges read this during Q&A. Static content plus live values from `/health`.
+- **Architecture diagram**: ingest → roles → fusion → app → monitoring (same mermaid as README)
+- **Intelligence roles**: one card per role — name, technique, inputs, outputs, owner, status (live), version.
+  Content supplied by the ML team.
+- **Validation approach**: how each role was checked (ground_truth_tag, holdout_injection), with headline numbers. ML team supplies.
+- **Data note**: what was generated, how, assumptions, limitations; generated-row counts per DMA (live).
+- **Responsible-design note**: human review boundaries — what the system recommends vs what a human decides;
+  no auto-dispatch; no billing/valve/service actions; no theft/fraud verdicts; behaviour on stale data.
+- **Known false positives & limitations**: billing spike, demand surge, viral repetition, ambiguous landmarks, small synthetic data.
+- **Versions**: `model_version`, `policy_version`, git commit.
+- **Sources & licenses**: data, libraries, any external model/API.
 
 ---
 
@@ -370,4 +420,39 @@ Each factor shows its value and its points in the score:
 | Report flood not over-certain (B) | 5.4, 8 |
 | Resilience demo | 6 toggles, 7 |
 | Load test + latency/errors | 6 |
+| Architecture diagram | 6A |
 | Safe language | 0 |
+
+---
+
+## 10. Rubric (s16) → what judges must be able to see in the UI
+
+| Dimension (weight) | Must be visible | Where |
+|--------------------|-----------------|-------|
+| Intelligence & fusion (25) | ≥3 named roles; each role's share of the rank; conflict handling; `confidence` and `review_required` on every item | 1.3, 3.1.3, 3.2 agreement panel, 5.2 fusion trace, 6A |
+| Operator app & case workflow (20) | Ranked queue with factors; evidence; explanation; assign → act → resolve/escalate; audit trail | 3.1, 3.2, 3.3, 4.3, 2.10, 5.8 |
+| Data ingest & scenarios (15) | ≥2 source types loaded; schema validation; rejected rows with reasons; B and C replay; generated history labelled | 5.7, 6 replay, 5.1 generated styling |
+| Resilience & safe behaviour (15) | Per-DMA degraded mode; fallback ranker badge; human review required before assign; safe wording | 1.2, 1.1 ranker badge, 3.3 review tick, 7, 0 |
+| Deploy, observability, load test (15) | Health per component; event log; metrics; p50/p95 latency and error rate | 6 health, event log, metrics, load test |
+| Documentation (10) | Architecture, data flow, assumptions, limitations | 6A (mirrors README) |
+
+## 11. s6 capability → UI (mandatory vs recommended)
+
+| s6 capability | Tag | UI |
+|---------------|-----|----|
+| Ingest ≥2 source types | P0 | 5.7, 6 ingest upload |
+| ≥2 risk pattern types with evidence | P0 | pattern chips 3.1.2, evidence 3.2 |
+| Ranked queue with explicit factors | P0 | 3.1 |
+| Lower confidence / safe fallback on missing, late, conflicting data | P0 | 1.2, 7, 3.2 caveats |
+| Case workflow with visible status | P0 | 3.3, 4.3, StatusPill |
+| Operator-facing app | P0 | whole app |
+| Meaningful AI shown, not decorative | P0 | 3.1.3 role-grouped factors, 5.2 |
+| Deploy, observability, resilience, load-test evidence | P0 | 6 |
+| Map / ward context | P1 | 3.4 |
+| Citizen report NLP (BN/EN) | P1 | 5.4 |
+| Bengali/Banglish alert sample | P1 | AlertTabs in 3.2, 4.2 |
+| Case audit export | P1 | 5.8 |
+| Model/policy version shown | P1 | 1.1, 6A |
+| Rainfall context | P2 | not planned |
+| Crew scheduling sketch | P2 | 3.5 crew board (capacity only) |
+| Asset graph | P2 | not planned |
