@@ -130,7 +130,7 @@ Interactive docs at `http://localhost:8000/docs`.
 
 | p50 | p95 | p99 | Errors | Throughput |
 |-----|-----|-----|--------|------------|
-| 148.7 ms | 664.6 ms | 1352.8 ms | 0 (0.0%) | 221.8 req/s (6654 requests) |
+| 140.6 ms | 770.7 ms | 1698.3 ms | 0 (0.0%) | 209.3 req/s (6280 requests) |
 
 Measured with the real engine on. Each `/queue` response is about 40 KB (per-role evidence, alerts in three languages), so the
 snapshot is JSON-encoded once per ranking and the cached bytes are served to every poll. Ranking itself happens only when data

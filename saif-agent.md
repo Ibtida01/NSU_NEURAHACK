@@ -115,5 +115,13 @@ def predict_batch(texts: list[str]) -> list[dict]: ...
   - The adapter now passes the engine's `p_loss`, `attention`, `priority`, `coverage` and per-role contributions as is.
   - The queue factor bar now shows positive log-odds shares.
 
+- **13:05** — Restyled the UI to the Grafana dark theme, following the user's reference screenshot and spec.
+  - Chrome: breadcrumb, time range picker, refresh button with auto-refresh interval, Command Center / System Health tabs, and Ward / Status / Confidence template variables.
+  - Command Center has three collapsible rows: Overview stat panels (background colour mode), Queue (table with tinted flagged rows, next to the geomap) and Selected case (night flow against the engine baseline band with its alert threshold, pressure events with the stale gap, reports per hour raw vs unique, case summary with Bangla alert, actions).
+  - System Health: service stats, per-second load-test latency p50/p95/p99, accepted vs rejected rows per file, feed freshness table, rejected rows, a logs panel with level colours, and validation.
+  - Charts are hand-rolled SVG, so no new dependency. The /map page is merged into the Command Center.
+  - Screenshots at 1440×900 and 1366×768 come from the cached Playwright chromium headless shell. Fixed after comparison: wrapped table rows, oversized variable dropdowns, map height, unfilled service row, wrapped titles, missing latency unit, report hour bucketing.
+  - Bangla ward names are not in the Data_Pack, so the Ward column shows English names only.
+
 ## In progress / next
 - User visual check of the engine UI. Final review pass. README screenshots, demo rehearsal, backup video. Feature freeze 14:30.

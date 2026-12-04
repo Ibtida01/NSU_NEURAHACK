@@ -44,18 +44,18 @@ export function OpsControls() {
   if (!open) {
     return (
       <button onClick={() => { setOpen(true); load(); }}
-        className="fixed right-6 bottom-6 z-40 rounded-full border bg-card px-5 py-2.5 text-sm shadow-lg hover:bg-secondary">
+        className="fixed right-4 bottom-4 z-40 rounded-[2px] border bg-secondary px-3 py-1.5 text-[13px] hover:border-foreground/30">
         Ops controls ▴
       </button>
     );
   }
 
-  const btn = "rounded-lg border px-3 py-2 text-left text-sm hover:bg-secondary disabled:opacity-50";
+  const btn = "rounded-[2px] border bg-secondary px-2.5 py-1.5 text-left text-[13px] hover:border-foreground/30 disabled:opacity-50";
   return (
-    <aside className="fixed right-4 bottom-4 z-40 max-h-[85vh] w-[min(380px,calc(100vw-2rem))] overflow-y-auto rounded-xl border bg-card p-5 shadow-2xl">
+    <aside className="fixed right-4 bottom-4 z-40 max-h-[85vh] w-[min(380px,calc(100vw-2rem))] overflow-y-auto rounded-[2px] border bg-panel p-3">
       <div className="mb-4 flex items-center justify-between">
-        <h2 className="font-semibold">Ops controls</h2>
-        <button onClick={() => setOpen(false)} className="text-sm text-blue-300 hover:text-blue-200">Hide</button>
+        <h2 className="text-sm font-medium">Demo · scenario replay & failures</h2>
+        <button onClick={() => setOpen(false)} className="text-xs text-link hover:underline">Hide</button>
       </div>
 
       <h3 className="mb-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">Incoming data batches</h3>
@@ -64,7 +64,7 @@ export function OpsControls() {
           <button key={b.batch_id} disabled={busy !== null} title={`${b.name}: ${b.expect}`}
             onClick={() => run(b.batch_id, () => api(`/batches/${b.batch_id}/ingest`, { method: "POST" }),
               `Batch ${b.batch_id} ingested`)}
-            className={cn(btn, b.status !== "pending" && "border-emerald-500/50 bg-emerald-950/40")}>
+            className={cn(btn, b.status !== "pending" && "border-g-green/50 bg-g-green/12")}>
             <span className="font-medium">{b.batch_id === "INVALID" ? "Invalid feed" : b.batch_id}</span>
             <span className="block truncate text-xs text-muted-foreground">
               {b.status === "pending" ? b.name : `${b.accepted} ok · ${b.rejected} rejected`}
@@ -100,8 +100,8 @@ export function OpsControls() {
 function Toggle({ on, label, onClick, busy }: { on: boolean; label: string; onClick: () => void; busy: string | null }) {
   return (
     <button onClick={onClick} disabled={busy !== null} aria-pressed={on}
-      className={cn("flex items-center justify-between rounded-lg border px-3 py-2 text-sm hover:bg-secondary disabled:opacity-50",
-        on && "border-red-500/60 bg-red-950/50 text-red-200")}>
+      className={cn("flex items-center justify-between rounded-[2px] border bg-secondary px-2.5 py-1.5 text-[13px] hover:border-foreground/30 disabled:opacity-50",
+        on && "border-g-red/60 bg-g-red/15 text-g-red")}>
       {label}<span className="text-xs">{on ? "ON · click to restore" : "off"}</span>
     </button>
   );
