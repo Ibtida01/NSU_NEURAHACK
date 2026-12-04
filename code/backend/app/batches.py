@@ -13,7 +13,7 @@ BATCHES = {
                     ("dma_metrics", S + "scenario_b_report_flood/dma_metrics_overlay.csv")]},
     "C": {"name": "Stale / delayed pressure ingest", "expect": "Degraded mode; timestamps; no false high certainty",
           "files": [("pressure_feed_status", S + "scenario_c_stale_pressure/pressure_feed_status.json")]},
-    "D": {"name": "Heat demand + real leak in one DMA", "expect": "Multi-cause narrative",
+    "D": {"name": "Heat demand + suspected leak in one DMA", "expect": "Multi-cause narrative",
           "files": [("dma_metrics", S + "scenario_d_combined_stress/dma_metrics_overlay.csv")]},
     "E": {"name": "Work order closed; metrics normalize", "expect": "Case closed in audit; rank refresh",
           "files": [("work_order_update", S + "scenario_e_case_closure/work_order_update.json"),

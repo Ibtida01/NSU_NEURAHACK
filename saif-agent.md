@@ -90,5 +90,7 @@ def predict_batch(texts: list[str]) -> list[dict]: ...
 
 - **11:45** — First pass done: `scripts/loadtest.py` (50 users/30 s on GET /queue: 0 errors, ~248 req/s, p95 ~570 ms client, ~4 ms server), `docker-compose.yml` + Dockerfiles (verified `docker compose up --build`, all pages 200), `README.md`, `docs/JUDGE_QA.md`. Review-pass fixes: per-DMA stale safety rail (confidence capped, review_required), Scenario C `latest_reading`, Bangla/EN alert template fallback (`alerts.py`), false-positive log (analyst), ownership card, map page (`/map`, `/geo`), CLI `scripts/replay.py`, `/metrics` as route.
 
+- **11:42** — Review pass done against `docs/REVIEW_CHECKLIST.md` (results table appended). Fixed: batch D wording, app starts without Data_Pack. Added `docs/DEMO_SCRIPT.md`.
+
 ## In progress / next
 - Next: load-test script, docker compose, README. ML modules to swap in when ready.

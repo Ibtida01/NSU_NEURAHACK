@@ -16,7 +16,10 @@ from .obs import LATENCY, REQUESTS, event
 async def lifespan(_: FastAPI):
     db.connect()
     if not db.get_records("dma_master"):
-        ingest.load_starter()
+        try:
+            ingest.load_starter()
+        except FileNotFoundError as exc:  # app still starts; System Health shows 0 rows, upload via /ingest
+            event("starter_data_missing", error=str(exc), data_dir=str(config.DATA_DIR))
     pipeline.run("startup")
     event("startup", model_package=config.MODEL_PACKAGE, roles=config.ROLES)
     yield
