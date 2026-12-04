@@ -1,14 +1,14 @@
-# secrets
+
 .env
-# python
+
 .venv/
 __pycache__/
 *.pyc
 *.db
 .pytest_cache/
-# node
+
 node_modules/
 .next/
-# OS junk
+
 __MACOSX/
 .DS_Store
