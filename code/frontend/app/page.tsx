@@ -96,7 +96,7 @@ function QueueTable({ items, names, owners, selected, onSelect }:
               className={cn("cursor-pointer border-b border-border/60 hover:bg-white/5", i.review_required ? "bg-g-red/12" : stale && "bg-g-orange/12",
                 i.dma_id === selected && "outline outline-1 -outline-offset-1 outline-g-blue")}>
               <td className="px-2 py-[7px] font-mono">{i.rank}</td>
-              <td className="px-2 font-mono">{i.dma_id}</td>
+              <td className="px-2 font-mono"><Link href={`/dma/${i.dma_id}`} onClick={(e) => e.stopPropagation()} className="text-g-blue hover:underline">{i.dma_id}</Link></td>
               <td className="max-w-40 truncate px-2">{names[i.dma_id] ?? "—"}</td>
               <td className="max-w-56 truncate px-2" title={patternText(i, !!owners[i.dma_id])}>{patternText(i, !!owners[i.dma_id])}</td>
               <td className="px-2"><FactorBar factors={i.factors} gaps={i.role_gaps} /></td>
