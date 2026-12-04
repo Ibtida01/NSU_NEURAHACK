@@ -131,5 +131,11 @@ def predict_batch(texts: list[str]) -> list[dict]: ...
   - Post-freeze one-line change: DMA ids in the queue link to `/dma/<id>`.
   - Open the app at `localhost:3000`; `127.0.0.1:3000` fails CORS against the backend.
 
+- **15:00** — Added Render deployment (post-freeze, user request).
+  - `.github/workflows/deploy.yml`: on push to `main`, backend tests + frontend build, then POST to the two Render deploy hooks (GitHub secrets).
+  - `render.yaml` Blueprint: two Docker web services, free plan, auto-deploy off so only tested commits deploy.
+  - Data_Pack is now committed (user decision) and baked into the backend image at `/data`; compose still mounts it. The problem statement PDF stays ignored.
+  - Both Dockerfiles honour `$PORT`. Backend image verified standalone on `PORT=10000`: health ok, 8 queue items.
+
 ## In progress / next
 - Feature freeze in effect. Demo rehearsal and backup video, then submit by 16:00.

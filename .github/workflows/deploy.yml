@@ -1,0 +1,52 @@
+# On every push to main: run backend tests and the frontend build, then trigger the Render deploys.
+# Secrets (repo Settings > Secrets and variables > Actions): RENDER_DEPLOY_HOOK_BACKEND, RENDER_DEPLOY_HOOK_FRONTEND.
+name: test-and-deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-main
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Backend tests
+        working-directory: code/backend
+        run: |
+          pip install -r requirements.txt
+          python -m pytest -q
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: code/frontend/package-lock.json
+      - name: Frontend build
+        working-directory: code/frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Trigger Render deploys
+        env:
+          BACKEND_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_BACKEND }}
+          FRONTEND_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_FRONTEND }}
+        run: |
+          if [ -z "$BACKEND_HOOK" ] || [ -z "$FRONTEND_HOOK" ]; then
+            echo "::error::Render deploy hook secrets are not set"; exit 1
+          fi
+          curl -fsS -X POST "$BACKEND_HOOK" > /dev/null
+          curl -fsS -X POST "$FRONTEND_HOOK" > /dev/null
+          echo "Render deploys triggered"

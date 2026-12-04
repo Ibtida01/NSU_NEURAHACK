@@ -12,4 +12,5 @@ WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1
 COPY --from=build /app ./
 EXPOSE 3000
-CMD ["npm", "start", "--", "--port", "3000"]
+# Render sets $PORT; local Docker keeps 3000.
+CMD ["sh", "-c", "npx next start --port ${PORT:-3000}"]

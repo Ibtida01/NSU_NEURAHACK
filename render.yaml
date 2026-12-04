@@ -1,0 +1,26 @@
+# Render Blueprint: New > Blueprint > pick this repo. Deploys are triggered by .github/workflows/deploy.yml
+# after tests pass on main, so Render's own auto-deploy is off.
+services:
+  - type: web
+    name: nrw-backend
+    runtime: docker
+    plan: free
+    dockerfilePath: code/backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: false
+    envVars:
+      - key: USE_MOCK
+        value: "0"
+      - key: CORS_ORIGINS
+        sync: false   # frontend URL, e.g. https://nrw-frontend.onrender.com
+  - type: web
+    name: nrw-frontend
+    runtime: docker
+    plan: free
+    dockerfilePath: code/frontend/Dockerfile
+    dockerContext: code/frontend
+    autoDeploy: false
+    envVars:
+      - key: NEXT_PUBLIC_API_URL
+        sync: false   # backend URL, e.g. https://nrw-backend.onrender.com (baked in at build time)

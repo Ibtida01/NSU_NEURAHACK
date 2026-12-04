@@ -31,6 +31,17 @@ Confirm health: `curl http://localhost:8000/health` → `"status": "ok"`. The st
 
 ---
 
+## Deployment (Render)
+
+Every push to `main` runs `.github/workflows/deploy.yml`. The workflow runs the backend tests and the frontend build. If both pass, it triggers the Render deploy hooks.
+
+One-time setup:
+1. On Render, choose New > Blueprint and select this repo. `render.yaml` creates `nrw-backend` and `nrw-frontend` (Docker, free plan, auto-deploy off).
+2. When prompted, set `CORS_ORIGINS` on the backend to the frontend URL. Set `NEXT_PUBLIC_API_URL` on the frontend to the backend URL, for example `https://nrw-backend.onrender.com`.
+3. Copy each service's Deploy Hook URL (Settings > Deploy Hook) into the GitHub repo secrets `RENDER_DEPLOY_HOOK_BACKEND` and `RENDER_DEPLOY_HOOK_FRONTEND`.
+
+The Data_Pack is baked into the backend image. The free plan has no persistent disk, so SQLite state (cases, ingested batches) resets on each deploy or restart. The engine rebuilds from the Data_Pack baseline. Free services sleep after 15 minutes idle, and the first request takes about a minute to wake them.
+
 ## Architecture
 
 ```mermaid
