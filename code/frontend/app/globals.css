@@ -131,3 +131,5 @@
 /* Dark map tiles */
 .map-tiles { filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9); }
 .leaflet-container { font-family: inherit; }
+.leaflet-tooltip.dma-label { background: rgba(0,0,0,.7); color: #e5e7eb; border: 0; box-shadow: none; font-size: 11px; padding: 1px 6px; }
+.leaflet-tooltip.dma-label::before { display: none; }

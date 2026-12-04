@@ -33,7 +33,7 @@ export default function MapPage() {
       {error ? <Empty>{error}</Empty> : geo && snapshot
         ? <DmaMap dmas={Object.values(dmas)} items={snapshot.items} geo={geo} />
         : <div className="h-[70vh] animate-pulse rounded-xl bg-card" />}
-      <p className="text-sm text-muted-foreground">Boundary polygons exist for 2 of 8 DMAs; others show as centroid circles. Map tiles need internet; markers work offline.</p>
+      <p className="text-sm text-muted-foreground">Boundary polygons exist for 2 of 8 DMAs; others show as centroid circles. Use the layer control (top right) to hide sites or reports. Map tiles need internet; markers work offline.</p>
     </div>
   );
 }
