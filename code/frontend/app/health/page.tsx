@@ -30,15 +30,14 @@ export default function HealthPage() {
   const [error, setError] = useState<string | null>(null);
 
   const fetchAll = useCallback(async () => {
-    try {
-      const [h, ev, lt, va, fp, f, s, r] = await Promise.all([
-        api<Health>("/health"), api<Event[]>("/ops/events?limit=200"), api<LoadTest | null>("/ops/loadtest"), api<Validation | null>("/ops/validation"),
-        api<FalsePositive[]>("/false-positives"), api<Feed[]>("/feeds"), api<Summary>("/ingest/summary"), api<Reject[]>("/ingest/rejects")]);
-      setHealth(h); setEvents(ev); setLoad(lt); setValidation(va); setFps(fp); setFeeds(f); setSummary(s); setRejects(r);
-      setError(null);
-    } catch (e) {
-      setError((e as Error).message);
-    }
+    // Each panel loads on its own: one blocked call (e.g. a browser tracker filter) must not blank the page.
+    const calls: [string, (v: never) => void][] = [
+      ["/health", setHealth], ["/ops/events?limit=200", setEvents], ["/ops/loadtest", setLoad], ["/ops/validation", setValidation],
+      ["/false-positives", setFps], ["/feeds", setFeeds], ["/ingest/summary", setSummary], ["/ingest/rejects", setRejects]];
+    const res = await Promise.allSettled(calls.map(([p]) => api(p)));
+    const failed: string[] = [];
+    res.forEach((r, i) => (r.status === "fulfilled" ? calls[i][1](r.value as never) : failed.push(calls[i][0].split("?")[0])));
+    setError(failed.length ? `Could not load ${failed.join(", ")}` : null);
   }, []);
   useEffect(() => { fetchAll(); }, [fetchAll, snapshot?.ranked_at]);
   useEffect(() => {
