@@ -20,7 +20,9 @@ from jsonschema import Draft202012Validator
 
 from .config import ALLOWED_QUALITY_FLAGS, NULL_TOKENS
 from .state import EngineState
-from .utils import iso, log_event, parse_ts, redact
+import math
+
+from .utils import clock_skew_error, iso, log_event, parse_ts, redact
 
 PRIMARY_KEYS = {
     "dma_master": ["dma_id"],
@@ -120,7 +122,10 @@ def coerce_row(raw: dict, schema: dict) -> tuple[dict, list[str]]:
                     raise ValueError
                 out[key] = int(f)
             elif "number" in types:
-                out[key] = float(sval)
+                f = float(sval)
+                if not math.isfinite(f):
+                    raise ValueError
+                out[key] = f
             else:
                 out[key] = str(sval)
         except (TypeError, ValueError):
@@ -188,6 +193,15 @@ def validate_records(kind: str, rows: Iterable[dict], registry: SchemaRegistry,
                 if (lat is None) != (lon is None) or (lat is not None and not (-90 <= lat <= 90 and -180 <= lon <= 180)):
                     report.warnings.append({"row": i, "warning": "lat/lon incomplete or out of range; ignored"})
                     rec["lat"], rec["lon"] = None, None
+        if not errors:
+            for col in CLOCK_FIELDS.get(kind, []):
+                if rec.get(col):
+                    skew = clock_skew_error(parse_ts(rec[col]), state.clock)
+                    if skew:
+                        errors.append(f"{col}: {skew}")
+            if kind == "work_orders" and rec.get("opened_at") and rec.get("closed_at") and \
+                    parse_ts(rec["closed_at"]) < parse_ts(rec["opened_at"]):
+                errors.append("closed_at: before opened_at")
         if kind == "dma_metrics" and not errors:
             inflow, nf = rec.get("inflow_kl"), rec.get("night_flow_kl_h")
             if inflow is not None and nf is not None and nf >= inflow / 24.0:

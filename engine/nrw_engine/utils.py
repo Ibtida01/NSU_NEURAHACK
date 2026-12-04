@@ -11,7 +11,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from .config import BANNED_WORDS
+from .config import BANNED_WORDS, MAX_CLOCK_JUMP_H, WALL_CLOCK_TOLERANCE_H
 
 log = logging.getLogger("nrw_engine")
 
@@ -181,3 +181,16 @@ def log_event(event: str, level: int = logging.INFO, **fields: Any) -> None:
     for k, v in fields.items():
         payload[k] = redact(v) if isinstance(v, str) else jsonable(v)
     log.log(level, json.dumps(payload, ensure_ascii=False))
+
+
+def clock_skew_error(ts: pd.Timestamp | None, clock: pd.Timestamp | None) -> str | None:
+    """Reject impossible timestamps: after the wall clock, or a large jump ahead of the data clock."""
+    if ts is None or pd.isna(ts):
+        return None
+    now = pd.Timestamp.now(tz="UTC")
+    if ts > now + pd.Timedelta(hours=WALL_CLOCK_TOLERANCE_H):
+        return f"timestamp {iso(ts)} is in the future (wall clock {iso(now)})"
+    if clock is not None and ts > clock + pd.Timedelta(hours=MAX_CLOCK_JUMP_H):
+        return (f"timestamp {iso(ts)} is {(ts - clock) / pd.Timedelta(hours=1):.0f} h ahead of the data clock "
+                f"{iso(clock)} (limit {MAX_CLOCK_JUMP_H} h); likely a clock error")
+    return None

@@ -1766,5 +1766,5 @@
   "policy_version": "fusion-policy-1.0.0",
   "model_version": "roles-1.0.0",
   "global_ingest_status": "degraded",
-  "compute_ms": 56.2
+  "compute_ms": 56.1
 }

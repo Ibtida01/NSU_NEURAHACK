@@ -209,7 +209,13 @@ def fuse_dma(dma: dict, roles: dict[str, RoleOutput], ctx: FusionContext) -> dic
         if r1_degraded:
             caveats.append(f"Flow metrics for {dma['dma_id']} are {'/'.join(R1.details.get('degraded_reasons', []))}: "
                            f"last known reading from {R1.details.get('obs_ts')} retained")
-        lg = ctx.last_good.get(dma["dma_id"]) if stale_inputs else None
+        # A human-recorded repair closure is fresh information even while a sensor is stale: never hold
+        # a repaired DMA at its pre-repair priority.
+        human_override = decision == "recently_resolved"
+        if stale_inputs and human_override:
+            rank_frozen_since = None
+            caveats.append("Rank not frozen: a repair closure was recorded by the crew after the feed went stale")
+        lg = ctx.last_good.get(dma["dma_id"]) if stale_inputs and not human_override else None
         if lg is not None:
             priority = lg["priority"]
             attention = lg.get("attention", attention)
@@ -218,13 +224,18 @@ def fuse_dma(dma: dict, roles: dict[str, RoleOutput], ctx: FusionContext) -> dic
                               f"not re-scored on stale inputs")
         decisions.append("Decide whether to act on last-known data now or wait for the feed to recover")
         fire("DEGRADED_MODE", "stale/offline/estimated inputs -> confidence capped low"
-             + ("; rank frozen at last live assessment" if stale_inputs else ""))
+             + ("; rank frozen at last live assessment" if lg is not None else ""))
 
     for g in gaps:
         if g["status"] in ("error", "disabled"):
             caveats.append(f"Intelligence role '{g['role']}' unavailable ({g['status']}); fused remaining roles")
             conf_cap = min(conf_cap, 0.6)
             fire("ROLE_GAP", f"{g['role']} {g['status']}")
+
+    if R4 is not None and R4.status in ("error", "disabled"):
+        gaps.append({"role": "impact", "status": R4.status})
+        caveats.append(f"Intelligence role 'impact' unavailable ({R4.status}); priority uses a neutral impact value")
+        fire("ROLE_GAP", f"impact {R4.status}")
 
     conf = min(conf, conf_cap)
     if prio_cap is not None:

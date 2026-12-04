@@ -26,7 +26,7 @@ from .ingest import (IngestReport, SchemaRegistry, ingest_csv, ingest_records, i
 from .roles import hydraulic, impact, reports, temporal
 from .roles.base import ROLE_NAMES, Evidence, RoleOutput
 from .state import EngineState
-from .utils import iso, jsonable, log_event, parse_ts
+from .utils import clock_skew_error, iso, jsonable, log_event, parse_ts
 
 BASELINE_FILES = [
     ("dma_master", "dma_master.csv"), ("landmark_gazetteer", "landmark_gazetteer.csv"),
@@ -43,6 +43,13 @@ SCENARIOS = {
     "E": ("scenario_e_case_closure", [("work_order_update", "work_order_update.json"),
                                       ("dma_metrics", "dma_metrics_normalize.csv")]),
 }
+
+
+def _ts_problem(value, clock) -> str | None:
+    try:
+        return clock_skew_error(parse_ts(value), clock)
+    except (ValueError, TypeError) as exc:
+        return str(exc)
 
 
 class Engine:
@@ -110,12 +117,22 @@ class Engine:
         """Scenario C semantics: per-sensor status + flag-only metric overlays (last readings retained)."""
         with self._lock:
             rep = IngestReport(kind="pressure_feed_status", source=source)
+            if not isinstance(payload, dict):
+                payload = {"_invalid_payload": repr(payload)[:200]}
             errors = [f"{'.'.join(map(str, e.path)) or '(root)'}: {e.message}"
                       for e in self.registry.validator("pressure_feed_status").iter_errors(payload)]
             known = set(self.state.dma_ids)
-            for s in payload.get("sensors", []):
-                if s.get("dma_id") not in known:
-                    errors.append(f"sensors: dma_id {s.get('dma_id')!r} not in dma_master")
+            if not errors:
+                for s in payload.get("sensors", []):
+                    if s.get("dma_id") not in known:
+                        errors.append(f"sensors: dma_id {s.get('dma_id')!r} not in dma_master")
+                    skew = _ts_problem(s.get("last_live_at"), self.state.clock)
+                    if skew:
+                        errors.append(f"sensors[{s.get('sensor_id')}].last_live_at: {skew}")
+                for ov in payload.get("dma_metric_overlay", []):
+                    skew = _ts_problem(ov.get("ts"), self.state.clock)
+                    if skew:
+                        errors.append(f"dma_metric_overlay[{ov.get('dma_id')}].ts: {skew}")
             if errors:
                 rej = {"source": source, "kind": "pressure_feed_status", "row": None, "reasons": errors}
                 rep.rejected.append(rej)
@@ -157,6 +174,8 @@ class Engine:
         """Scenario E semantics: merge by wo_id, keep owner, record the change in the audit history."""
         with self._lock:
             rep = IngestReport(kind="work_order_update", source=source)
+            if not isinstance(payload, dict):
+                payload = {"_invalid_payload": repr(payload)[:200]}
             errors = [f"{'.'.join(map(str, e.path)) or '(root)'}: {e.message}"
                       for e in self.registry.validator("work_order_update").iter_errors(payload)]
             wo = self.state.table("work_orders")
@@ -168,6 +187,13 @@ class Engine:
                     closed_at = parse_ts(payload["closed_at"])
                 except ValueError as exc:
                     errors.append(f"closed_at: {exc}")
+            if closed_at is not None and not errors:
+                opened = wo.loc[wo["wo_id"] == payload["wo_id"], "opened_at"].iloc[-1]
+                if pd.notna(opened) and closed_at < opened:
+                    errors.append(f"closed_at: {iso(closed_at)} is before opened_at {iso(opened)}")
+                skew = clock_skew_error(closed_at, self.state.clock)
+                if skew:
+                    errors.append(f"closed_at: {skew}")
             if errors:
                 rej = {"source": source, "kind": "work_order_update", "row": None, "reasons": errors}
                 rep.rejected.append(rej)

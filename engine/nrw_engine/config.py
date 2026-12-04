@@ -32,6 +32,11 @@ ALLOWED_QUALITY_FLAGS = {"ok", "estimated", "stale", "interpolated", "billing_ba
 NULL_TOKENS = {"", "null", "NULL", "None", "none", "NaN", "nan"}
 
 # --------------------------------------------------------------------------- history
+# A timestamp this far ahead of the data clock (or any time after the wall clock) is treated as a
+# clock error and rejected, so one bad row cannot make every other DMA look stale.
+MAX_CLOCK_JUMP_H = 7 * 24
+WALL_CLOCK_TOLERANCE_H = 1
+
 HISTORY_DAYS = 35            # generated days before the first real row of each DMA
 HISTORY_SEED = 20251201
 # Bangladesh weekend is Fri/Sat; consumption is slightly higher then.

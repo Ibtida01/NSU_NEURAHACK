@@ -120,7 +120,7 @@ INTENT_LEXICON = {
     "waterlogging": ["জলাবদ্ধতা", "waterlogging", "water logging", "jolabaddhota", "flooded street"],
     "vague_help": ["help", "সাহায্য", "please", "water problem", "pani problem", "পানির সমস্যা"],
 }
-NEGATORS_AFTER = {"না", "নয়", "na", "nah", "not"}
+NEGATORS_AFTER = {"না", "নয়", "নাই", "নেই", "na", "nah", "not", "nai", "nei", "nahi"}
 NEGATORS_BEFORE = {"no", "not", "na", "না", "নয়"}
 NEGATABLE = {"visible_leak", "waterlogging", "dirty_water"}
 INTENT_PRIORITY = ["visible_leak", "no_water", "low_pressure", "dirty_water", "waterlogging", "vague_help"]
