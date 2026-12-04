@@ -119,7 +119,7 @@ export function TimeSeries({ series, band, thresholds = [], gaps = [], height = 
           <g key={s.name}>
             {s.area && <path d={`${path(s)}V${T + ih}H${X(Math.min(...s.points.map((p) => p.t)))}Z`} fill={s.color} opacity="0.12" />}
             <path d={path(s)} fill="none" stroke={s.color} strokeWidth="1.5" strokeDasharray={s.dash ? "4 3" : undefined} />
-            {s.points.filter((p) => p.v != null).length < 40 && s.points.map((p) => p.v != null && <circle key={p.t} cx={X(p.t)} cy={Y(p.v)} r="2" fill={s.color} />)}
+            {s.points.filter((p) => p.v != null).length < 40 && s.points.map((p, k) => p.v != null && <circle key={k} cx={X(p.t)} cy={Y(p.v)} r="2" fill={s.color} />)}
           </g>
         ))}
       </svg>
