@@ -1,0 +1,73 @@
+# saif-agent.md — Developer context log (Saif)
+
+Shared context file for the team and our coding agents. Each teammate keeps their own
+`<name>-agent.md`. Read all of them before starting work. This file is committed (not gitignored).
+
+## Who / role
+- **Saif — Developer.** Owns backend, frontend, integration, repo, docs, deployment.
+- Two teammates own the AI/ML model (data, training, evaluation). They hand artifacts to `model/`.
+- Saif's agent: Claude Code. Works on branch `saif`.
+
+## Event
+- NSUCEC NeuraHack 2026 Final, on-site. Hacking 09:30–16:30 Asia/Dhaka, team submits by 16:00.
+- Judging: functionality, AI implementation, innovation, impact, technical understanding.
+- Top 10 teams present at 17:30.
+- Rules: API keys only in `.env` (gitignored, `.env.example` committed). LLM calls live in our code and are declared.
+  No hardcoded predictions. Every external model/dataset/API/library is declared in the README with source and license.
+
+## Timeline
+| Time | Goal |
+|------|------|
+| 09:30–10:00 | Understand problem, define interface + mock, scaffold repo |
+| 10:00–12:00 | Working app end to end on the mock |
+| 12:00–14:00 | Integrate real model, polish UI, demo features |
+| 14:00–14:30 | One-command run, test on clean clone |
+| **14:30** | **Feature freeze** |
+| 14:30–15:45 | README, architecture diagram, slides, backup demo video |
+| 16:00 | Submit |
+
+## Planned stack
+- Backend: FastAPI, model loaded once at startup, CORS on.
+- Frontend: Next.js (App Router, TS) + Tailwind + shadcn/ui, Bangla font via `next/font`.
+- Repo: `backend/`, `frontend/`, `model/`, `docs/`. One command runs everything (`./run.sh`).
+- Laptop: Linux Mint, CPU only. ML trains on Kaggle/Colab.
+- Input may be English, Bangla Unicode, Banglish, or mixed.
+- Under consideration (decide after problem statement):
+  - LiteLLM — only if an LLM is in the loop (provider fallback).
+  - LangGraph — only if the problem needs a multi-step/branching flow; otherwise a plain Python pipeline.
+
+## Integration contract (proposed, not final until problem statement)
+```python
+# model/inference.py
+def load(artifact_dir: str = "model/artifacts") -> None: ...
+def predict(text: str) -> dict:
+    # {"label": str, "confidence": float, "scores": {label: float},
+    #  "explanation": str, "highlights": [{"token": str, "weight": float}],
+    #  "language": "en|bn|banglish|mixed", "model_version": str}
+def predict_batch(texts: list[str]) -> list[dict]: ...
+```
+- Mock in `model/mock_inference.py`, same signature, deterministic fake output, `model_version: "mock"`.
+- `USE_MOCK=1` selects the mock. If the real model fails to load, the backend logs it and falls back to the mock.
+- API: `GET /health`, `POST /predict`, `POST /predict/batch` (CSV).
+- Full spec for ML teammates will go in `docs/INTERFACE.md`.
+
+## Open questions
+- ML: label set, artifact format and size, CPU latency, preprocessing, attributions, pinned versions, first-artifact ETA.
+- Organizers: internet and LLM APIs allowed?, submission format, pretrained models/external data allowed?, size limits.
+
+## Status log
+- **10:01** — Branch `saif` created. Repo contains only an empty `README.md`.
+  No problem statement received yet. Plan, interface, and questions drafted. Waiting for the problem statement
+  before writing code.
+
+- **10:07** — Problem statement read (`problem-set/`). It is NOT a text classifier. It is a
+  **Water Loss & Leak Prioritization Command Platform** for a water utility control room: ingest DMA metrics,
+  pressure, work orders, citizen reports (BN/EN/Banglish); at least 3 intelligence roles + a fusion policy produce a
+  ranked investigation queue with evidence and confidence; human-owned case workflow with audit; degraded mode on
+  stale data; docker compose deploy, health/metrics, load test. The earlier `predict(text)` interface is obsolete;
+  the new role/fusion contract is being proposed. Scenarios B (report flood) and C (stale pressure) must replay live.
+
+- **10:20** — Venv at `backend/.venv` (Python 3.12) with pinned `backend/requirements.txt`. Next.js 15 + Tailwind 4 + shadcn + react-leaflet scaffolded in `frontend/`, versions pinned exact (`.npmrc save-exact`). Root `.gitignore` and `.env.example` added.
+
+## In progress / next
+- Agree the role → fusion → queue contract with the ML teammates, then scaffold the repo.
