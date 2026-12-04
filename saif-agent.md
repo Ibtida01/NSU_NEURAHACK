@@ -72,5 +72,7 @@ def predict_batch(texts: list[str]) -> list[dict]: ...
 - **10:24** — Moved app into `code/`: `code/backend/` (venv rebuilt at `code/backend/.venv`) and `code/frontend/`.
   The `predict(text)` contract section above is obsolete; the role/fusion contract goes in `docs/INTERFACE.md`.
 
+- **10:30** — Wrote `docs/UI_SPEC.md`: full UI breakdown per role (coordinator, crew lead, NRW analyst), shared data objects, ops/demo panel, states, scenario → UI mapping. Product name "JolRokkha" is a placeholder.
+
 ## In progress / next
 - Agree the role → fusion → queue contract with the ML teammates, then scaffold the repo.
