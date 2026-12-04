@@ -67,8 +67,7 @@ def main() -> int:
     md += [f"| {r['row']} | {'; '.join(r['reasons'])} |" for r in rep["rejected"]]
     md += ["", f"accepted {rep['accepted']} · rejected {rep['rejected_count']}", ""]
     (ROOT / "docs" / "SCENARIOS.md").write_text("\n".join(md), encoding="utf-8")
-    eng.export_extended_history(ROOT / "data_extended" / "dma_metrics_extended.csv")
-    print("wrote docs/SCENARIOS.md, docs/samples/*.json, data_extended/dma_metrics_extended.csv")
+    print("wrote docs/SCENARIOS.md, docs/samples/*.json")
     return 0
 
 

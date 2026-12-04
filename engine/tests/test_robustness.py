@@ -171,6 +171,40 @@ def test_bad_metric_values_rejected(base_engine, bad):
     check_invariants(e.rank(), 8)
 
 
+@pytest.mark.parametrize("blank", ["", "null", "NaN", None])
+def test_blank_optional_inflow_accepted_as_not_reported(blank):
+    """inflow_kl is optional: a blank value means "not reported", not a bad row (night flow is still usable)."""
+    e = fresh()
+    rec = metric(ts="2025-12-02T00:00:00Z", nf="14.5", inflow=blank)
+    rep = e.ingest_records("dma_metrics", [rec])
+    assert rep["accepted"] == 1 and rep["rejected_count"] == 0, rep
+    assert any("inflow_kl" in w["warning"] for w in rep["warnings"])
+    q = e.rank()
+    check_invariants(q, 8)
+    r1 = e.evaluate_dma("DMA-UTT-011", e.state.clock)["temporal"]
+    assert r1.details["obs_ts"] == "2025-12-02T00:00:00Z"
+    assert "no_inflow" in r1.details["degraded_reasons"]
+    assert "night_flow_uplift" in r1.patterns          # +30% night flow still seen without inflow
+
+
+def test_blank_optional_fields_in_other_tables():
+    e = fresh()
+    pe = e.ingest_records("pressure_events", [{
+        "event_id": "PE-9001", "dma_id": "DMA-UTT-011", "ts_start": "2025-12-01T15:00:00Z", "ts_end": "",
+        "severity": "low", "pressure_kpa": "170", "sensor_id": "", "feed_status": ""}])
+    wo = e.ingest_records("work_orders", [{
+        "wo_id": "WO-9001", "dma_id": "DMA-UTT-011", "opened_at": "2025-12-01T10:00:00Z", "type": "pressure_survey",
+        "status": "open", "priority_hint": "", "sla_hours_remaining": "", "assignee_role": ""}])
+    assert pe["accepted"] == 1 and wo["accepted"] == 1, (pe, wo)
+    assert all(isinstance(k, str) for k in e.state.sensors)   # no NaN sensor id created
+    check_invariants(e.rank(), 8)
+
+
+def test_blank_required_field_still_rejected(base_engine):
+    rep = base_engine.ingest_records("dma_metrics", [metric(nf="")])
+    assert rep["accepted"] == 0 and rep["rejected_count"] == 1
+
+
 def test_bangla_digits_parsed_as_numbers():
     e = fresh()
     rep = e.ingest_records("dma_metrics", [metric(nf="১১.২")])

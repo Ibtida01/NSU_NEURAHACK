@@ -22,7 +22,7 @@ from .config import ALLOWED_QUALITY_FLAGS, NULL_TOKENS
 from .state import EngineState
 import math
 
-from .utils import clock_skew_error, iso, log_event, parse_ts, redact
+from .utils import clock_skew_error, iso, log_event, nz, parse_ts, redact
 
 PRIMARY_KEYS = {
     "dma_master": ["dma_id"],
@@ -91,9 +91,15 @@ def _prop_types(prop: dict) -> list[str]:
     return t if isinstance(t, list) else [t]
 
 
-def coerce_row(raw: dict, schema: dict) -> tuple[dict, list[str]]:
-    """Turn CSV strings into typed JSON values according to the schema. Returns (record, errors)."""
+def coerce_row(raw: dict, schema: dict, missing: list[str] | None = None) -> tuple[dict, list[str]]:
+    """Turn CSV strings into typed JSON values according to the schema. Returns (record, errors).
+
+    A blank optional field whose schema type does not allow null (e.g. inflow_kl) is left out of the
+    record, i.e. treated as "not reported", instead of failing the whole row; its name goes to `missing`.
+    Blank required fields are still errors.
+    """
     props = schema.get("properties", {})
+    required = set(schema.get("required", []))
     out: dict[str, Any] = {}
     errors: list[str] = []
     for key, value in raw.items():
@@ -107,9 +113,12 @@ def coerce_row(raw: dict, schema: dict) -> tuple[dict, list[str]]:
             out[key] = None if (isinstance(sval, str) and sval in NULL_TOKENS) else sval
             continue
         types = _prop_types(prop)
-        if isinstance(sval, str) and sval in NULL_TOKENS:
+        if sval is None or (isinstance(sval, str) and sval in NULL_TOKENS):
             if "array" in types:
                 out[key] = []
+            elif key not in required and "null" not in types:
+                if missing is not None:
+                    missing.append(key)
             else:
                 out[key] = None
             continue
@@ -166,11 +175,14 @@ def validate_records(kind: str, rows: Iterable[dict], registry: SchemaRegistry,
     known_dmas = set(state.dma_ids)
     for i, raw in enumerate(rows, start=2):  # row 1 is the CSV header
         raw = dict(raw)
+        missing: list[str] = []
         if all(isinstance(v, str) for v in raw.values() if v is not None):
-            rec, errors = coerce_row(raw, schema)
+            rec, errors = coerce_row(raw, schema, missing)
         else:  # already-typed records (API / JSON); still coerce via string round trip
             rec, errors = coerce_row({k: ("" if v is None else ("|".join(v) if isinstance(v, list) else str(v)))
-                                      for k, v in raw.items()}, schema)
+                                      for k, v in raw.items()}, schema, missing)
+        if missing and not errors:
+            report.warnings.append({"row": i, "warning": f"optional field(s) {missing} blank: treated as not reported"})
         if not errors:
             errors = _schema_errors(validator, rec)
         # semantic checks
@@ -328,12 +340,12 @@ def init_sensors_from_events(state: EngineState) -> None:
     if pe.empty:
         return
     for _, ev in pe.sort_values("ts_start").iterrows():
-        sid = ev.get("sensor_id")
+        sid = nz(ev.get("sensor_id"))     # may be NaN when the optional column was blank
         if not sid:
             continue
         state.sensors[sid] = {
             "sensor_id": sid, "dma_id": ev["dma_id"],
-            "feed_status": ev.get("feed_status") or "live",
+            "feed_status": nz(ev.get("feed_status")) or "live",
             "last_live_at": None,      # unknown until a feed-status message arrives
             "source": "pressure_events",
         }

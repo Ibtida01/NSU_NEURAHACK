@@ -28,6 +28,10 @@ Rows that fail are rejected and logged with every reason that applies. They are 
 
 * `data_quality_flags`: a pipe string in the CSV is split into a list. Unknown tokens are rejected.
 * `assignee_role` uses the literal `null`, along with `NULL`, `None` and `""`. All of these become a real null.
+* Some optional fields have a non-nullable schema type (`inflow_kl`, `sla_hours_remaining`, `priority_hint`,
+  `sensor_id`, `feed_status`, `population_est`, `pipe_km_est`, `max_jobs_per_shift`). A blank value there is
+  treated as "not reported": the field is left out and the ingest report carries a warning. The row is kept.
+  A blank required field still rejects the row.
 * Empty `lat/lon`, `dma_id_hint` and `duplicate_of` become null. A half-present or out-of-range coordinate is
   dropped with a warning.
 * `duplicate_of` is set on only some duplicates. The rest are caught by TF-IDF character n-gram similarity, by the
@@ -65,8 +69,8 @@ operation before each DMA's first real row**: 280 rows in total for the 8 DMAs. 
 * **Apparent loss.** Anchor loss × (1 + N(0, 6%)), so it stays small and steady. Inflow = metered + apparent loss.
 * **Night flow.** Anchor × (1 + N(0, 1.2%)), forced to stay below inflow/24 as in the README.
 * **Labelling.** Every generated row has `is_generated=true` and `_source="generated:baseline-gen-1.0.0"`. Real rows
-  are never modified, and a test compares them field by field against the CSV. The full extended table is exported
-  to `data_extended/dma_metrics_extended.csv`.
+  are never modified, and a test compares them field by field against the CSV. The rows are generated in memory
+  on every load; to inspect them, export the full table with `python -m nrw_engine --export-history out.csv`.
 
 **Baseline method.** Each DMA is measured against its own median/MAD over the 28 days that end 3 days before the
 day being judged. The guard days keep slow drifts out of the baseline. Flagged rows (`billing_batch`, `stale`,
