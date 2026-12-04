@@ -98,5 +98,13 @@ def predict_batch(texts: list[str]) -> list[dict]: ...
 
 - **12:10** — Read `TEAM_SYNC.md` (AI handoff: `neura_ai` v3, not in repo). Found `engine/nrw_engine` on `origin/daiyan`. Appended §8 to TEAM_SYNC.md: our routes, adapter plan, open questions. Waiting on which engine to integrate.
 
+- **12:30** — Integrated `engine/nrw_engine` (from `origin/daiyan`, unchanged) as the default intelligence (`USE_MOCK=0`, `ENGINE=nrw`).
+  - `code/backend/app/engine_adapter.py` feeds the engine (starter, batches, uploads, case status changes) and maps `rank()`/`dma_detail()` to the UI contract. It replays persisted state after a restart.
+  - Fixed: UI closures no longer push the engine clock to wall-clock time, which had marked every feed stale.
+  - `/queue` is encoded once per snapshot (40 KB payload).
+  - Frontend: role cards and fusion table use engine evidence text, degraded roles show yellow, decision label and human-decision list are shown, Banglish alert tab added, suggested crew preselected in assign.
+  - Tests: backend pytest (mock + engine) passes, engine's 28 tests pass, tsc and eslint clean, `docker compose up --build` healthy, all pages and API routes 200, batches A–E and INVALID behave as expected.
+  - Load test: 221.8 req/s, 0 errors.
+
 ## In progress / next
-- Next: load-test script, docker compose, README. ML modules to swap in when ready.
+- User visual check of the engine UI. Final review pass. README screenshots, demo rehearsal, backup video. Feature freeze 14:30.

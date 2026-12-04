@@ -15,7 +15,8 @@ export function AssignPanel({ item }: { item: QueueItem }) {
     Number(b.crew_type === item.next_step_crew_type) - Number(a.crew_type === item.next_step_crew_type) ||
     Number(b.status === "available") - Number(a.status === "available"));
   const usable = (c: (typeof crews)[number]) => c.status === "available" && c.active_jobs < c.max_jobs_per_shift;
-  const [crewId, setCrewId] = useState<string | undefined>(sorted.find(usable)?.crew_id);
+  const suggested = crews.find((c) => c.crew_id === item.suggested_crew?.crew_id && usable(c));  // engine suggestion, human approves
+  const [crewId, setCrewId] = useState<string | undefined>(suggested?.crew_id ?? sorted.find(usable)?.crew_id);
   const [reviewed, setReviewed] = useState(false);
   const [busy, setBusy] = useState(false);
 
@@ -55,10 +56,12 @@ export function AssignPanel({ item }: { item: QueueItem }) {
             <span className="text-muted-foreground">
               · {c.status === "available" ? `free · ${c.max_jobs_per_shift - c.active_jobs} slot(s)` : label(c.status)}
               {c.crew_type === item.next_step_crew_type ? " · matches next step" : ""}
+              {c.crew_id === suggested?.crew_id ? " · suggested" : ""}
             </span>
           </label>
         ))}
       </fieldset>
+      {suggested && item.crew_note && <p className="mt-2 text-xs text-muted-foreground">{item.crew_note}</p>}
       {item.review_required && (
         <label className="mt-3 flex items-start gap-2 text-sm">
           <input type="checkbox" checked={reviewed} onChange={(e) => setReviewed(e.target.checked)} className="mt-1 accent-red-500" />

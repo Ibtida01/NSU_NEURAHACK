@@ -22,7 +22,7 @@ def _bn(x) -> str:
 
 
 def render(item: dict, name: str) -> dict:
-    ev = {e["field"]: e for e in item.get("evidence", [])}
+    ev = {e.get("code") or e.get("field"): e for e in item.get("evidence", [])}  # display or contract shape
     en, bn = [f"{name} ({item['dma_id']}): unusual pattern, suspected loss — needs verification."], \
              [f"{name} ({item['dma_id']}) এলাকায় অস্বাভাবিক প্যাটার্ন, সম্ভাব্য পানি অপচয় — যাচাই প্রয়োজন।"]
 
@@ -31,9 +31,9 @@ def render(item: dict, name: str) -> dict:
         pct = round(nf["delta"] * 100)
         en.append(f"Night flow {pct:+d}% vs baseline ({nf['value']} vs {nf['baseline']} kL/h).")
         bn.append(f"রাতে পানির প্রবাহ স্বাভাবিকের চেয়ে {_bn(abs(pct))}% {'বেশি' if pct >= 0 else 'কম'}।")
-    reports = next((e for f, e in ev.items() if f.startswith("unique_reports")), None)
+    window, reports = next(((f, e) for f, e in ev.items() if f and f.startswith("unique_reports")), (None, None))
     if reports:
-        window = reports["field"].rsplit("_", 1)[-1]
+        window = window.rsplit("_", 1)[-1]
         en.append(f"{reports['value']} unique citizen reports in {window}.")
         bn.append(f"গত {_bn(window.rstrip('h'))} ঘণ্টায় {_bn(reports['value'])}টি আলাদা অভিযোগ এসেছে।")
     feed = item.get("feed")

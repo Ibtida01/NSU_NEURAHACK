@@ -135,21 +135,28 @@ _Updated 12:10 (2026-12-04, Asia/Dhaka). Branch `saif` on origin. No ZIP needed:
 | GET /api/cases/{wo_id}/audit | `GET /cases/{id}` (case + audit), `GET /audit/export` |
 | Role failure demo | `POST /ops/roles/{name}`, `POST /ops/fusion`, `POST /ops/db` |
 
-### Integration decision needed
+### Integration status (12:30): `nrw_engine` integrated and default
 
-Two engines exist:
-- `origin/daiyan`: `engine/nrw_engine` (`Engine().load_baseline()`, `rank()`, `replay()`, `disabled_roles`, `force_pipeline_failure`, 28 tests). **In the repo now.**
-- This document describes `neura_ai.Engine` v3 (ZIP, not in the repo).
+Decision: `engine/nrw_engine` from `origin/daiyan` is integrated as is (no engine code changed). `neura_ai` v3 is not in the repo; if it replaces `nrw_engine`, only `code/backend/app/engine_adapter.py` needs to change.
 
-Plan (adapter, no score logic duplicated in backend or JS):
-1. Backend keeps its own ingest, cases, audit, snapshot cache and UI contract.
-2. New `ENGINE=nrw` mode in `pipeline.py`: one `Engine` instance, fed the same files (starter on startup, `replay(id)` on batch ingest, `apply_work_order_update` for E, `ingest_file` on upload). `rank()` result mapped to our queue item shape (factors → role bars, evidence, `explanation_bn/en` → alerts, `hypotheses` → alternatives, `next_step.label`, `suggested_crew`, `caveats`, `degraded`).
-3. Toggles map to `engine.disabled_roles`, `engine.failing_roles`, `engine.force_pipeline_failure`.
-4. Case transitions stay in our SQLite (owner, actor, audit). Engine never assigns.
-5. Mock fixtures remain as `USE_MOCK=1`.
+- Default mode: `USE_MOCK=0`, `ENGINE=nrw`. `USE_MOCK=1` uses static fixtures; empty `ENGINE` loads plug-in role modules.
+- `engine_adapter.py` feeds the engine:
+  - starter data via `load_baseline()` at startup;
+  - `replay(id)` on each scenario batch, and `ingest_invalid_sample()` for INVALID;
+  - `ingest_file` on UI upload;
+  - `apply_work_order_update` whenever a human changes a case status.
+- It maps `rank()` and `dma_detail()` onto our API contract. No score logic is duplicated in the backend or the UI.
+- Role toggles map to `engine.disabled_roles`. "Model unavailable" maps to `engine.force_pipeline_failure`, which switches to the engine's own fallback ranker.
+- After a restart, our persisted DB state is replayed into the fresh engine: ingested batches in order, then human case changes. UI uploads are not replayed yet.
+- **Engine note for the ML team:** `apply_work_order_update` advances the engine clock to `closed_at`. UI closures happen in wall-clock time (2026), which would mark every feed stale. The adapter therefore stamps UI closures at the engine's current data clock. If you change clock handling, tell Saif.
+- Tests:
+  - `code/backend/tests/test_engine.py` covers health, B, C, INVALID, DMA detail, role down, fallback, reset and the closure-clock regression.
+  - `test_api.py` covers mock mode.
+  - The engine's own 28 tests pass on the backend venv.
+- Load test with the engine on: 221.8 req/s, 0 errors, p95 665 ms (`docs/loadtest/results.md`).
 
 ### Open questions for the AI teammates
-1. Which engine do we integrate: `nrw_engine` on `origin/daiyan`, or `neura_ai` v3? If v3, please push it to a branch.
-2. Is `rapidfuzz` the only new dependency? (Will pin it in `code/backend/requirements.txt`.)
+1. ~~Which engine?~~ `nrw_engine` integrated. If v3 should replace it, push it to a branch.
+2. ~~rapidfuzz~~ pinned `rapidfuzz==3.14.7` in `code/backend/requirements.txt`.
 3. Can you supply `docs/validation.json` (`{"rows": [{"label", "value"}], "note"}`) for the System Health card, and the role paragraphs for the Methodology page?
 4. Confirm: generated history is produced inside the engine (no separate CSV for the backend to load)?

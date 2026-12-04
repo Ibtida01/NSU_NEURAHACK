@@ -51,8 +51,9 @@ export default function HealthPage() {
     { name: "Database", value: health.database === "up" ? `Up · snapshot ${bdt(health.last_ranked_at)}` : "Down · read-only", tone: health.database === "up" ? "green" : "red" },
     ...Object.entries(health.roles).map(([r, info]) => ({
       name: `${ROLE_LABEL[r] ?? r} role`,
-      value: info.status === "down" ? `Down · ${info.reason ?? ""}` : r === "hydraulic" && degradedFeeds ? `Degraded · ${degradedFeeds} DMA feed(s) not live` : `Up · ${info.version ?? ""} · ${info.ms ?? "?"} ms`,
-      tone: (info.status === "down" ? "red" : r === "hydraulic" && degradedFeeds ? "yellow" : "green") as Tone,
+      value: info.status === "down" ? `Down · ${info.reason ?? ""}` : info.status === "degraded" ? `Degraded · ${info.reason ?? ""}`
+        : r === "hydraulic" && degradedFeeds ? `Degraded · ${degradedFeeds} DMA feed(s) not live` : `Up · ${info.version ?? ""} · ${info.ms ?? "?"} ms`,
+      tone: (info.status === "down" ? "red" : info.status === "degraded" || (r === "hydraulic" && degradedFeeds) ? "yellow" : "green") as Tone,
     })),
     { name: "Fusion + ranker", value: health.ranker_mode === "fusion" ? `Up · ${health.policy_version}` : `Fallback · ${health.ranker_mode}`, tone: health.ranker_mode === "fusion" ? "green" : "red" },
   ] : [];
@@ -71,7 +72,7 @@ export default function HealthPage() {
             </ToneCard>
           ))}
         </div>
-        <p className="mt-2 text-sm text-muted-foreground">Models: <span className="font-mono">{health?.model_package}</span> · Prometheus metrics at <span className="font-mono">/metrics</span></p>
+        <p className="mt-2 text-sm text-muted-foreground">Models: <span className="font-mono">{health?.model_package}{health?.model_version ? ` ${health.model_version}` : ""}</span> · Prometheus metrics at <span className="font-mono">/metrics</span></p>
       </section>
 
       <section>

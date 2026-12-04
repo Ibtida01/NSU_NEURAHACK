@@ -7,7 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
 from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 
-from . import config, db, ingest, pipeline
+from . import config, db, engine_adapter, ingest, pipeline
 from .api import cases, data, ops, queue
 from .obs import LATENCY, REQUESTS, event
 
@@ -20,6 +20,11 @@ async def lifespan(_: FastAPI):
             ingest.load_starter()
         except FileNotFoundError as exc:  # app still starts; System Health shows 0 rows, upload via /ingest
             event("starter_data_missing", error=str(exc), data_dir=str(config.DATA_DIR))
+    if config.ENGINE == "nrw" and not config.USE_MOCK:
+        if engine_adapter.start():
+            engine_adapter.catch_up()  # restart with a persisted DB: bring the fresh engine to the same state
+        else:
+            event("engine_unavailable", fallback=config.MODEL_PACKAGE)  # plug-in/mock path keeps the app usable
     pipeline.run("startup")
     event("startup", model_package=config.MODEL_PACKAGE, roles=config.ROLES)
     yield

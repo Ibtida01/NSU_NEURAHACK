@@ -1,8 +1,8 @@
 import json
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Response
 
-from .. import config, db, pipeline
+from .. import config, db, engine_adapter, pipeline
 from ..obs import event
 
 router = APIRouter(tags=["queue"])
@@ -16,7 +16,13 @@ async def get_queue():
             pipeline.run("first request")
         except db.DBUnavailable:
             raise HTTPException(503, "no snapshot yet and database unavailable")
-    return {**pipeline.latest, "read_only": db.simulate_failure}
+    key = (id(pipeline.latest), db.simulate_failure)
+    if _encoded[0] != key:  # encode once per snapshot (~40 KB with engine evidence), not once per poll
+        _encoded[:] = [key, json.dumps({**pipeline.latest, "read_only": db.simulate_failure}, default=str).encode()]
+    return Response(_encoded[1], media_type="application/json")
+
+
+_encoded: list = [None, b""]
 
 
 @router.post("/queue/refresh")
@@ -83,7 +89,8 @@ def dma_detail(dma_id: str):
     if not master:
         raise HTTPException(404, f"unknown DMA '{dma_id}'")
     by_dma = lambda entity: [r for r in db.get_records(entity) if r.get("dma_id") == dma_id]  # noqa: E731
-    metrics = sorted(by_dma("dma_metrics"), key=lambda r: r["ts"])
+    eng = engine_adapter.detail(dma_id)  # None when engine is off: fall back to stored rows + plug-in signals
+    metrics = eng["metrics"] if eng else sorted(by_dma("dma_metrics"), key=lambda r: r["ts"])
     return {
         "dma": master,
         "metrics": metrics,
@@ -96,5 +103,5 @@ def dma_detail(dma_id: str):
         "critical_sites": by_dma("critical_sites"),
         "cases": db.q("SELECT * FROM cases WHERE dma_id=? ORDER BY updated_at DESC", (dma_id,)),
         "queue_item": next((i for i in (pipeline.latest or {}).get("items", []) if i["dma_id"] == dma_id), None),
-        "signals": pipeline.signals_for(dma_id),
+        "signals": eng["roles"] if eng else pipeline.signals_for(dma_id),
     }

@@ -1,7 +1,7 @@
 """Incoming data batches (scenario files A–E + the invalid-feed test). Each is ingested on its own."""
 import json
 
-from . import config, db, ingest, pipeline
+from . import config, db, engine_adapter, ingest, pipeline
 from .obs import event
 
 S = "scenarios/"
@@ -49,6 +49,7 @@ def run_batch(batch_id: str) -> dict:
         r = ingest.ingest_file(entity, config.DATA_DIR / rel)
         accepted += r["accepted"]
         rejected += r["rejected"]
+    engine_adapter.replay(batch_id)
     after = _view(pipeline.run(f"batch {batch_id}"))
     changes = [{"dma_id": d, "before": before.get(d), "after": after.get(d)}
                for d in sorted(set(before) | set(after)) if before.get(d) != after.get(d)]

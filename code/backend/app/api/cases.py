@@ -6,7 +6,7 @@ from fastapi import APIRouter, HTTPException
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
-from .. import cases, db, pipeline
+from .. import cases, db, engine_adapter, pipeline
 
 router = APIRouter(tags=["cases"])
 
@@ -68,7 +68,9 @@ def transition(case_id: str, body: Transition):
             reviewed=body.reviewed)
     except cases.CaseError as exc:
         raise HTTPException(409, str(exc))
-    if body.action in ("close", "reopen"):
+    if updated["status"] != case["status"]:
+        engine_adapter.work_order_status(updated)  # engine's impact role sees open/closed work orders
+    if body.action in ("close", "reopen", "escalate"):
         pipeline.run(f"case {case_id} {body.action}")
     return {"case": updated, "audit": cases.history(case_id)}
 

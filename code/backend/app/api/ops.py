@@ -4,7 +4,7 @@ from datetime import datetime
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
-from .. import config, db, ingest, pipeline
+from .. import config, db, engine_adapter, ingest, pipeline
 from ..obs import EVENTS, event
 
 router = APIRouter(tags=["ops"])
@@ -32,7 +32,9 @@ def health():
     return {
         "status": "ok" if ok else "degraded",
         "database": database,
-        "model_package": config.MODEL_PACKAGE,
+        "model_package": snap.get("model_package", config.MODEL_PACKAGE),
+        "model_version": snap.get("model_version"),
+        "engine": "up" if engine_adapter.engine is not None else "not running",
         "ranker_mode": snap.get("ranker_mode"),
         "policy_version": snap.get("policy_version"),
         "last_ranked_at": snap.get("ranked_at"),
@@ -74,6 +76,7 @@ def toggle_db(body: Toggle):
 @router.post("/ops/clock")
 def set_clock(body: Clock):
     pipeline.as_of = body.as_of
+    pipeline.clock_override = body.as_of
     event("clock_set", as_of=body.as_of.isoformat())
     return pipeline.run("clock changed")
 
@@ -100,6 +103,8 @@ def reset():
     pipeline.disabled_roles.clear()
     pipeline.force_fusion_failure = False
     pipeline.as_of = config.AS_OF_DEFAULT
+    pipeline.clock_override = None
     ingest.load_starter()
+    engine_adapter.reset()
     event("reset")
     return pipeline.run("reset to baseline")

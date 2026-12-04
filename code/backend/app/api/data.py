@@ -2,7 +2,7 @@ import json
 
 from fastapi import APIRouter, HTTPException, UploadFile
 
-from .. import batches, db, ingest, pipeline
+from .. import batches, db, engine_adapter, ingest, pipeline
 
 router = APIRouter(tags=["data"])
 MAX_UPLOAD = 5 * 1024 * 1024
@@ -19,6 +19,7 @@ async def upload(entity: str, file: UploadFile):
         result = ingest.ingest_bytes(entity, content, file.filename or "upload")
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise HTTPException(400, f"could not parse file: {exc}")
+    engine_adapter.ingest_bytes(entity, content, file.filename or "upload")
     pipeline.run(f"upload {entity}")
     return result
 

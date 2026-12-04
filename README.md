@@ -64,7 +64,9 @@ flowchart LR
 | Cases | `code/backend/app/cases.py` | Work orders are cases. Status machine from the schema enum, audit row per change, crew capacity check, review gate |
 | Scenarios | `code/backend/app/batches.py` | Scenario files A–E and the invalid feed as separate incoming batches, each with a before/after diff |
 | Observability | `code/backend/app/obs.py` | JSON logs with PII redaction, in-memory event tail, Prometheus counters/histograms |
-| Intelligence | `model/` | Owned by the ML team. Contract: `docs/INTERFACE.md`. `model/mock/` holds static fixtures for UI development |
+| Intelligence | `engine/nrw_engine/` | Owned by the ML team: 4 roles (temporal, hydraulic, reports, impact), policy fusion, fallback ranker, generated history. Docs in `engine/docs/` |
+| Engine adapter | `code/backend/app/engine_adapter.py` | Feeds the engine the same data the backend stores (starter, batches, uploads, case status changes) and maps its queue to the UI contract. No scoring. Replays persisted state after a restart |
+| Mock / plug-ins | `model/mock/` | `USE_MOCK=1` uses static fixtures; `ENGINE=` (empty) loads plug-in role modules per `docs/INTERFACE.md` |
 | UI | `code/frontend/` | Next.js 15, Tailwind 4, shadcn/ui, IBM Plex + Noto Sans Bengali |
 
 ### Resilience behaviour
@@ -128,10 +130,12 @@ Interactive docs at `http://localhost:8000/docs`.
 
 | p50 | p95 | p99 | Errors | Throughput |
 |-----|-----|-----|--------|------------|
-| 139.2 ms | 569.6 ms | 1103.7 ms | 0 (0.0%) | 247.7 req/s (7432 requests) |
+| 148.7 ms | 664.6 ms | 1352.8 ms | 0 (0.0%) | 221.8 req/s (6654 requests) |
 
-Server-side processing (Prometheus `http_request_seconds` for `/queue`) averages about 4 ms per request. With 50 closed-loop
-clients the single worker is CPU-saturated at ~250 req/s, so client latency is mostly queueing. Run in Docker on the dev laptop,
+Measured with the real engine on. Each `/queue` response is about 40 KB (per-role evidence, alerts in three languages), so the
+snapshot is JSON-encoded once per ranking and the cached bytes are served to every poll. Ranking itself happens only when data
+or switches change, never per request. With 50 closed-loop clients the single worker is CPU-saturated, so client latency is
+mostly queueing. Run in Docker on the dev laptop,
 client on the same machine. More workers would need a shared snapshot store (Redis); see Limitations.
 
 ---
@@ -151,7 +155,9 @@ client on the same machine. More workers would need a shared snapshot store (Red
 | Leaflet, react-leaflet | npm | BSD-2 / Hippocratic-2.1 |
 | Map tiles | OpenStreetMap | ODbL (attribution shown on map) |
 | IBM Plex Sans/Mono, Noto Sans Bengali | Google Fonts | SIL OFL 1.1 |
-| ML models / external APIs | [ML team to list] | |
+| rapidfuzz (engine landmark matching) | PyPI | MIT |
+| nrw_engine (intelligence) | Written by the team in this repo (`engine/`) | Team's own |
+| ML models / external APIs | None: the engine is rules + robust statistics on the Data_Pack and generated history | |
 
 No LLM API is called by the platform at present. No API keys are required; any future keys go in `.env` only.
 

@@ -5,6 +5,7 @@ COPY code/backend/requirements.txt code/backend/requirements.txt
 RUN pip install --no-cache-dir -r code/backend/requirements.txt
 COPY code/backend code/backend
 COPY model model
+COPY engine/nrw_engine engine/nrw_engine
 COPY docs docs
 WORKDIR /app/code/backend
 ENV DATA_DIR=/data DB_PATH=/state/app.db PYTHONUNBUFFERED=1

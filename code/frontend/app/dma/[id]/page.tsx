@@ -6,7 +6,7 @@ import { useApp } from "@/components/app-state";
 import { AssignPanel } from "@/components/assign-panel";
 import { CaseActions } from "@/components/case-actions";
 import { Empty, SectionLabel, ToneCard } from "@/components/bits";
-import { API, api, type AuditRow, type Case, type DmaDetail, type Metric, type Signal } from "@/lib/api";
+import { API, api, type AuditRow, type Case, type DmaDetail, type Metric, type RoleSignal } from "@/lib/api";
 import { bdt, confidenceBand, feedDegraded, itemTone, label, ROLE_LABEL, TONE, type Tone } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
@@ -55,12 +55,14 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
 
       {item && (
         <ToneCard tone={tone === "neutral" ? "green" : tone} className="py-4">
+          {item.decision_label && <div className="mb-1 text-lg font-semibold">{item.decision_label}</div>}
           <b className={TONE[tone === "neutral" ? "green" : tone].text}>Confidence: {confidenceBand(item.confidence)} ({item.confidence.toFixed(2)}
             {item.confidence_capped_from != null && `, capped from ${item.confidence_capped_from.toFixed(2)}`}).</b>{" "}
           {item.review_required && `Review required: ${(item.review_reasons ?? []).map(label).join(", ") || "see caveats"}. `}
           {feedDegraded(feed) && `Pressure feed ${feed.feed_status} (last live ${bdt(feed.last_live_at)} BST). `}
           {item.rank_frozen_at && `Rank frozen at ${bdt(item.rank_frozen_at)}. `}
           {item.caveats?.join(" ")}
+          {!!item.human_decisions?.length && <p className="mt-2 text-sm text-muted-foreground">Human decides: {item.human_decisions.join(" · ")}</p>}
         </ToneCard>
       )}
 
@@ -130,7 +132,7 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
             <p className="mt-5 text-sm text-muted-foreground">Humans decide whether to excavate, which crew to send and when to close. The system only suggests.</p>
           </ToneCard>
         )}
-        {item && <AlertCard bn={item.alert_bn} en={item.alert_en} />}
+        {item && <AlertCard bn={item.alert_bn} en={item.alert_en} banglish={item.alert_banglish} />}
       </div>
 
       <ToneCard>
@@ -189,13 +191,13 @@ function Workflow({ c, audit }: { c?: Case; audit: AuditRow[] }) {
   );
 }
 
-function RoleCard({ role, info, data }: { role: string; info: DmaDetail["signals"][string]; data: DmaDetail }) {
-  const s: Signal | undefined = info.signals[0];
+function RoleCard({ role, info, data }: { role: string; info: RoleSignal; data: DmaDetail }) {
   const down = info.status === "down";
   const stale = role === "hydraulic" && feedDegraded(data.feeds[0]);
-  const tone: Tone = down ? "red" : stale ? "yellow" : "neutral";
+  const degraded = stale || info.role_status === "degraded";
+  const tone: Tone = down ? "red" : degraded ? "yellow" : "neutral";
   const t = TONE[tone];
-  const ev = s?.evidence[0];
+  const pattern = info.patterns[0];
   return (
     <ToneCard tone={tone}>
       <div className={cn("text-xs font-medium uppercase tracking-wider", tone === "neutral" ? "text-muted-foreground" : t.text)}>
@@ -203,14 +205,11 @@ function RoleCard({ role, info, data }: { role: string; info: DmaDetail["signals
       </div>
       <div className={cn("mt-2 text-lg font-semibold", t.text)}>
         {down ? "Role down" : stale ? `${label(data.feeds[0].feed_status)} · last live ${bdt(data.feeds[0].last_live_at)}`
-          : s ? label(s.pattern) : "No signal"}
+          : pattern ? label(pattern) : "No signal"}
       </div>
-      {ev && !down && (
-        <p className="mt-1 text-sm">
-          {label(ev.field)}: <b>{String(ev.value)}</b>
-          {ev.baseline != null && ` vs ${ev.baseline}`}{ev.delta != null && ` (${ev.delta > 0 ? "+" : ""}${Math.round(ev.delta * 100)}%)`}
-        </p>
-      )}
+      {!down && info.evidence.slice(0, 2).map((e) => (
+        <p key={e.code + e.text} className="mt-1 text-sm" title={e.fields.join("\n")}>{e.text}</p>
+      ))}
       {role === "temporal" && <Sparkline metrics={data.metrics} />}
       {role === "reports" && (
         <ul className="mt-3 grid gap-2">
@@ -229,9 +228,11 @@ function RoleCard({ role, info, data }: { role: string; info: DmaDetail["signals
           <li>Population ~{data.dma.population_est?.toLocaleString()}</li>
         </ul>
       )}
-      {!!s?.caveats?.length && <p className={cn("mt-3 text-sm", t.sub)}>{s.caveats.join(" · ")}</p>}
+      {!!info.caveats?.length && <p className={cn("mt-3 text-sm", t.sub)}>{info.caveats.join(" · ")}</p>}
       <p className={cn("mt-3 text-sm", tone === "neutral" ? "text-muted-foreground" : t.sub)}>
-        {down ? info.reason : s ? `Score ${s.score.toFixed(2)} · ${confidenceBand(s.confidence)} conf [${s.confidence.toFixed(2)}]` : ""}
+        {down ? info.reason ?? `Role ${info.role_status ?? "down"}`
+          : info.score != null && info.confidence != null
+            ? `Score ${info.score.toFixed(2)} · ${confidenceBand(info.confidence)} conf [${info.confidence.toFixed(2)}]${info.role_status === "degraded" ? " · degraded inputs" : ""}` : ""}
       </p>
     </ToneCard>
   );
@@ -267,14 +268,13 @@ function FusionTable({ data }: { data: DmaDetail }) {
       </thead>
       <tbody>
         {Object.entries(data.signals).map(([r, info]) => {
-          const s = info.signals[0];
           const pts = item.factors.filter((f) => f.role === r).reduce((a, f) => a + f.points, 0);
           const down = info.status === "down";
           const stale = r === "hydraulic" && feedDegraded(data.feeds[0]);
           return (
-            <tr key={r} className={cn("border-t", down ? "text-red-300" : stale && "text-amber-300")}>
+            <tr key={r} className={cn("border-t", down ? "text-red-300" : (stale || info.role_status === "degraded") && "text-amber-300")}>
               <td className="py-2.5">{ROLE_LABEL[r] ?? r}</td>
-              <td>{down ? "Unknown" : s ? `${label(s.pattern)} · ${s.score.toFixed(2)}` : "—"}</td>
+              <td>{down ? "Unknown" : info.score != null ? `${info.patterns[0] ? label(info.patterns[0]) : "No signal"} · ${info.score.toFixed(2)}` : "—"}</td>
               <td>{down ? "role down → excluded" : stale ? `${data.feeds[0].feed_status}` : item.agreement?.[r] ?? "live"}</td>
               <td className="text-right font-mono">[{(pts / total).toFixed(2)}]</td>
             </tr>
@@ -319,23 +319,25 @@ function FalsePositiveForm({ dmaId, pattern }: { dmaId: string; pattern?: string
   );
 }
 
-function AlertCard({ bn, en }: { bn?: string; en?: string }) {
-  const [lang, setLang] = useState<"bn" | "en">("bn");
-  const text = lang === "bn" ? bn : en;
+const ALERT_TABS = { bn: "Alert · বাংলা", en: "Alert · English", banglish: "Banglish" } as const;
+
+function AlertCard({ bn, en, banglish }: { bn?: string; en?: string; banglish?: string }) {
+  const [lang, setLang] = useState<keyof typeof ALERT_TABS>("bn");
+  const text = { bn, en, banglish }[lang];
   return (
     <ToneCard>
       <div className="mb-3 flex items-center justify-between">
         <div className="flex gap-1">
-          {(["bn", "en"] as const).map((l) => (
+          {(Object.keys(ALERT_TABS) as (keyof typeof ALERT_TABS)[]).filter((l) => l !== "banglish" || banglish).map((l) => (
             <button key={l} onClick={() => setLang(l)}
               className={cn("rounded-md px-3 py-1 text-xs uppercase tracking-wider", lang === l ? "bg-secondary" : "text-muted-foreground")}>
-              {l === "bn" ? "Alert · বাংলা" : "Alert · English"}
+              {ALERT_TABS[l]}
             </button>
           ))}
         </div>
         <span className="text-xs text-muted-foreground">cites evidence fields</span>
       </div>
-      <p lang={lang} className="leading-relaxed">{text || "No alert text supplied by the model."}</p>
+      <p lang={lang === "bn" ? "bn" : "en"} className="leading-relaxed">{text || "No alert text supplied by the model."}</p>
       {text && (
         <button className="mt-4 rounded-lg border px-4 py-2 text-sm hover:bg-secondary"
           onClick={() => navigator.clipboard.writeText(text).then(() => toast.success("Copied"), () => toast.error("Copy failed"))}>

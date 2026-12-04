@@ -11,7 +11,7 @@ from datetime import datetime
 
 import pandas as pd
 
-from . import alerts, cases, config, db
+from . import alerts, cases, config, db, engine_adapter
 from .obs import FUSION_RUNS, ROLE_RUNS, ROLE_SECONDS, event
 
 sys.path.insert(0, str(config.ROOT))  # makes the repo-root `model` package importable
@@ -23,7 +23,8 @@ ITEM_KEYS = {"dma_id", "priority_score", "confidence", "review_required", "facto
 
 disabled_roles: set[str] = set()  # toggled from the Ops page (one-role-down demo)
 force_fusion_failure = False     # toggled from the Ops page (fallback-ranker demo)
-as_of: datetime = config.AS_OF_DEFAULT
+as_of: datetime = config.AS_OF_DEFAULT  # clock for the plug-in path
+clock_override: datetime | None = None  # set via /ops/clock; engine otherwise uses its own data clock
 latest: dict | None = None       # last snapshot served by /queue (also the DB-down cache)
 last_signals: dict[str, list | None] = {}
 _pool = ThreadPoolExecutor(max_workers=8)
@@ -40,9 +41,8 @@ def _load(name: str):
 def build_state() -> dict[str, pd.DataFrame]:
     state = {e: pd.DataFrame(db.get_records(e)) for e in STATE_ENTITIES}
     state["work_orders"] = pd.DataFrame(cases.list_cases()).rename(columns={"case_id": "wo_id"})
-    for df in state.values():  # s12: ground_truth_tag is for offline validation only
-        df.drop(columns=["ground_truth_tag"], errors="ignore", inplace=True)
-    return state
+    # s12: ground_truth_tag is for offline validation only
+    return {k: df.drop(columns=["ground_truth_tag"], errors="ignore") for k, df in state.items()}
 
 
 def _run_role(name: str, state: dict) -> tuple[list | None, dict]:
@@ -75,19 +75,16 @@ def _feeds_by_dma(state) -> dict:
     return {} if feeds.empty else {r["dma_id"]: r for r in feeds.to_dict("records")}
 
 
-def run(reason: str) -> dict:
-    """Run all roles + fusion, store and return the new snapshot."""
-    global latest
-    state = build_state()
+def _from_modules(state) -> dict:
+    """Plug-in path: model/<pkg>/roles/* + fusion (mock fixtures or a module-style ML package)."""
     results = {name: _run_role(name, state) for name in config.ROLES}
     signals = {name: sig for name, (sig, _) in results.items()}
     roles = {name: info for name, (_, info) in results.items()}
     gaps = [n for n, sig in signals.items() if sig is None]
     last_signals.clear()
     last_signals.update(signals)
-
     fusion = _load("fusion")
-    mode, items, policy_version = "fusion", None, getattr(fusion, "VERSION", "unknown")
+    mode, items = "fusion", None
     try:
         if force_fusion_failure or fusion is None:
             raise RuntimeError("fusion disabled by operator" if force_fusion_failure else "fusion module failed to load")
@@ -98,6 +95,38 @@ def run(reason: str) -> dict:
     except Exception as exc:
         event("fusion_failed", error=repr(exc)[:200])
         items, mode = _fallback(state)
+    for item in items:
+        item["evidence"] = [normalize_evidence(e) for e in item.get("evidence", [])]
+    return {"mode": mode, "items": items, "roles": roles, "gaps": gaps, "as_of": as_of.isoformat(),
+            "policy_version": getattr(fusion, "VERSION", "unknown"), "model_version": config.MODEL_PACKAGE,
+            "global_ingest_status": _global_status(state), "system_caveats": [], "unmapped_reports": []}
+
+
+def _from_engine(state) -> dict:
+    """nrw_engine path. The engine has its own fallback ranker; if the engine itself throws, serve the last snapshot."""
+    engine_adapter.set_switches(disabled_roles, force_fusion_failure)
+    t0 = time.perf_counter()
+    try:
+        r = engine_adapter.rank(clock_override.isoformat() if clock_override else None)
+        ROLE_SECONDS.labels("engine").observe(time.perf_counter() - t0)
+        for name, info in r["roles"].items():
+            ROLE_RUNS.labels(name, "ok" if info["status"] != "down" else "error").inc()
+        return r
+    except Exception as exc:
+        event("engine_rank_failed", error=repr(exc)[:300])
+        items, mode = _fallback(state)
+        return {"mode": mode, "items": items, "roles": {}, "gaps": [], "as_of": as_of.isoformat(),
+                "policy_version": "unavailable", "model_version": "nrw_engine (failed)",
+                "global_ingest_status": _global_status(state), "system_caveats": ["Intelligence engine failed: last good snapshot served"],
+                "unmapped_reports": []}
+
+
+def run(reason: str) -> dict:
+    """Run the intelligence (engine or plug-in modules), add case/feed context and safety rails, store the snapshot."""
+    global latest
+    state = build_state()
+    r = _from_engine(state) if engine_adapter.engine is not None else _from_modules(state)
+    items, mode, gaps = r["items"], r["mode"], r["gaps"]
     FUSION_RUNS.labels(mode).inc()
 
     previous = {i["dma_id"]: i["rank"] for i in (latest or {}).get("items", [])}
@@ -125,9 +154,11 @@ def run(reason: str) -> dict:
                          if not item.get(k)})
 
     snapshot = {
-        "ranked_at": db.now(), "as_of": as_of.isoformat(), "reason": reason, "ranker_mode": mode,
-        "model_package": config.MODEL_PACKAGE, "policy_version": policy_version, "roles": roles,
-        "role_gaps": gaps, "global_ingest_status": _global_status(state), "items": items,
+        "ranked_at": db.now(), "as_of": r["as_of"], "reason": reason, "ranker_mode": mode,
+        "model_package": "nrw_engine" if engine_adapter.engine is not None else config.MODEL_PACKAGE,
+        "model_version": r.get("model_version"), "policy_version": r["policy_version"], "roles": r["roles"],
+        "role_gaps": gaps, "global_ingest_status": r["global_ingest_status"], "system_caveats": r["system_caveats"],
+        "unmapped_reports": r["unmapped_reports"], "items": items,
     }
     db.q("INSERT INTO snapshots (ts, data) VALUES (?,?)", (snapshot["ranked_at"], json.dumps(snapshot, default=str)))
     latest = snapshot
@@ -197,7 +228,33 @@ def _global_status(state) -> str:
 
 
 def signals_for(dma_id: str) -> dict:
-    """Per-role signals for one DMA from the last run (Workbench)."""
-    return {name: {**(latest or {}).get("roles", {}).get(name, {}),
-                   "signals": [s for s in (sig or []) if s["dma_id"] == dma_id]}
-            for name, sig in last_signals.items()}
+    """Per-role outputs for one DMA: {role: {status, score, confidence, patterns, evidence[{text,...}]}}."""
+    if engine_adapter.engine is not None:
+        d = engine_adapter.detail(dma_id)
+        return d["roles"] if d else {}
+    return _module_signals(dma_id)
+
+
+def _module_signals(dma_id: str) -> dict:
+    out = {}
+    for name, sig in last_signals.items():
+        info = (latest or {}).get("roles", {}).get(name, {})
+        mine = [s for s in (sig or []) if s["dma_id"] == dma_id]
+        out[name] = {"status": info.get("status", "unknown"), "reason": info.get("reason"), "version": info.get("version"),
+                     "score": mine[0]["score"] if mine else None, "confidence": mine[0]["confidence"] if mine else None,
+                     "patterns": [s["pattern"] for s in mine], "caveats": [c for s in mine for c in s.get("caveats", [])],
+                     "evidence": [normalize_evidence(e, name) for s in mine for e in s["evidence"]]}
+    return out
+
+
+def normalize_evidence(e: dict, role: str | None = None) -> dict:
+    """Plug-in contract evidence {field,value,baseline,delta,ts,source} -> display shape {role,code,text,value,fields}."""
+    if "text" in e:
+        return e
+    text = f"{e['field'].replace('_', ' ')}: {e['value']}"
+    if e.get("baseline") is not None:
+        text += f" vs baseline {e['baseline']}"
+    if e.get("delta") is not None:
+        text += f" ({e['delta'] * 100:+.0f}%)"
+    return {"role": role, "code": e["field"], "text": text, "value": e["value"], "baseline": e.get("baseline"),
+            "delta": e.get("delta"), "direction": None, "fields": [f"{e.get('source')}@{e.get('ts')}"]}
