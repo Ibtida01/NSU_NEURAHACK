@@ -436,7 +436,7 @@ Judges read this during Q&A. Static content plus live values from `/health`.
 |--------------------|-----------------|-------|
 | Intelligence & fusion (25) | ≥3 named roles; each role's share of the rank; conflict handling; `confidence` and `review_required` on every item | 1.3, 3.1.3, 3.2 agreement panel, 5.2 fusion trace, 6A |
 | Operator app & case workflow (20) | Ranked queue with factors; evidence; explanation; assign → act → resolve/escalate; audit trail | 3.1, 3.2, 3.3, 4.3, 2.10, 5.8 |
-| Data ingest & scenarios (15) | ≥2 source types loaded; schema validation; rejected rows with reasons; B and C replay; generated history labelled | 5.7, 6 replay, 5.1 generated styling |
+| Data ingest & scenarios (15) | ≥2 source types loaded; schema validation; rejected rows with reasons; B and C ingested step by step; generated history labelled | 5.7, 6 data batches, 5.1 generated styling |
 | Resilience & safe behaviour (15) | Per-DMA degraded mode; fallback ranker badge; human review required before assign; safe wording | 1.2, 1.1 ranker badge, 3.3 review tick, 7, 0 |
 | Deploy, observability, load test (15) | Health per component; event log; metrics; p50/p95 latency and error rate | 6 health, event log, metrics, load test |
 | Documentation (10) | Architecture, data flow, assumptions, limitations | 6A (mirrors README) |
