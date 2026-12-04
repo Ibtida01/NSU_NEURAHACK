@@ -98,7 +98,7 @@ def predict_batch(texts: list[str]) -> list[dict]: ...
 
 - **12:10** — Read `TEAM_SYNC.md` (AI handoff: `neura_ai` v3, not in repo). Found `engine/nrw_engine` on `origin/daiyan`. Appended §8 to TEAM_SYNC.md: our routes, adapter plan, open questions. Waiting on which engine to integrate.
 
-- **12:30** — Integrated `engine/nrw_engine` (from `origin/daiyan`, unchanged) as the default intelligence (`USE_MOCK=0`, `ENGINE=nrw`).
+- **12:26** — Integrated `engine/nrw_engine` (from `origin/daiyan`, unchanged) as the default intelligence (`USE_MOCK=0`, `ENGINE=nrw`).
   - `code/backend/app/engine_adapter.py` feeds the engine (starter, batches, uploads, case status changes) and maps `rank()`/`dma_detail()` to the UI contract. It replays persisted state after a restart.
   - Fixed: UI closures no longer push the engine clock to wall-clock time, which had marked every feed stale.
   - `/queue` is encoded once per snapshot (40 KB payload).

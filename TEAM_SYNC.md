@@ -135,7 +135,7 @@ _Updated 12:10 (2026-12-04, Asia/Dhaka). Branch `saif` on origin. No ZIP needed:
 | GET /api/cases/{wo_id}/audit | `GET /cases/{id}` (case + audit), `GET /audit/export` |
 | Role failure demo | `POST /ops/roles/{name}`, `POST /ops/fusion`, `POST /ops/db` |
 
-### Integration status (12:30): `nrw_engine` integrated and default
+### Integration status (12:26): `nrw_engine` integrated and default
 
 Decision: `engine/nrw_engine` from `origin/daiyan` is integrated as is (no engine code changed). `neura_ai` v3 is not in the repo; if it replaces `nrw_engine`, only `code/backend/app/engine_adapter.py` needs to change.
 
