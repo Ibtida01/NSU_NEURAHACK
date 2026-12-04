@@ -18,7 +18,7 @@ class Clock(BaseModel):
     as_of: datetime
 
 
-@router.get("/health")
+@router.api_route("/health", methods=["GET", "HEAD"])  # HEAD for uptime monitors (UptimeRobot)
 def health():
     try:
         db.q("SELECT 1")

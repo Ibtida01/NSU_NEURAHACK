@@ -14,6 +14,7 @@ def test_end_to_end():
     with TestClient(app) as c:
         h = c.get("/health").json()
         assert h["database"] == "up" and h["ranker_mode"] == "fusion"
+        assert c.head("/health").status_code == 200  # uptime monitors send HEAD
 
         q = c.get("/queue").json()
         assert q["items"][0]["rank"] == 1 and q["role_gaps"] == []

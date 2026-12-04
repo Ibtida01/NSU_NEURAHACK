@@ -137,5 +137,7 @@ def predict_batch(texts: list[str]) -> list[dict]: ...
   - Data_Pack is now committed (user decision) and baked into the backend image at `/data`; compose still mounts it. The problem statement PDF stays ignored.
   - Both Dockerfiles honour `$PORT`. Backend image verified standalone on `PORT=10000`: health ok, 8 queue items.
 
+- **15:08** — UptimeRobot keep-alive for Render. `/health` now answers HEAD as well as GET (uptime monitors send HEAD), with a test. README lists the two monitors and the 750 free-hours limit (two always-on services use about 15 days of it).
+
 ## In progress / next
 - Feature freeze in effect. Demo rehearsal and backup video, then submit by 16:00.

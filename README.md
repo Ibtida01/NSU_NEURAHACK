@@ -42,6 +42,12 @@ One-time setup:
 
 The Data_Pack is baked into the backend image. The free plan has no persistent disk, so SQLite state (cases, ingested batches) resets on each deploy or restart. The engine rebuilds from the Data_Pack baseline. Free services sleep after 15 minutes idle, and the first request takes about a minute to wake them.
 
+Keep-alive with UptimeRobot (free plan, 5-minute checks):
+1. Add an HTTP(s) monitor for `https://nrw-backend.onrender.com/health`. The route answers both GET and HEAD.
+2. Add a second HTTP(s) monitor for `https://nrw-frontend.onrender.com/`.
+
+Render's free plan includes 750 instance hours a month per workspace. Two services kept awake use about 48 hours a day, so the allowance lasts about 15 days. Pause the monitors after judging.
+
 ## Architecture
 
 ```mermaid
