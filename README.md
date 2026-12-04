@@ -126,11 +126,11 @@ Interactive docs at `http://localhost:8000/docs`.
 
 ## Load test
 
-`GET /queue`, 50 concurrent users, 30 s, single uvicorn worker on a laptop CPU. Full report: `docs/loadtest/results.md`.
+`GET /queue`, 50 concurrent users, 30 s, demo mode (single uvicorn worker without `--reload`, production frontend build) on a laptop CPU. The `fusion_runs_total` counter stayed at 1 for the whole run: every request was served from the cached snapshot. Full report: `docs/loadtest/results.md`.
 
 | p50 | p95 | p99 | Errors | Throughput |
 |-----|-----|-----|--------|------------|
-| 140.6 ms | 770.7 ms | 1698.3 ms | 0 (0.0%) | 209.3 req/s (6280 requests) |
+| 127.1 ms | 547.3 ms | 1037.5 ms | 0 (0.0%) | 262.7 req/s (7881 requests) |
 
 Measured with the real engine on. Each `/queue` response is about 40 KB (per-role evidence, alerts in three languages), so the
 snapshot is JSON-encoded once per ranking and the cached bytes are served to every poll. Ranking itself happens only when data
