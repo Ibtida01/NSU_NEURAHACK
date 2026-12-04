@@ -123,5 +123,13 @@ def predict_batch(texts: list[str]) -> list[dict]: ...
   - Screenshots at 1440×900 and 1366×768 come from the cached Playwright chromium headless shell. Fixed after comparison: wrapped table rows, oversized variable dropdowns, map height, unfilled service row, wrapped titles, missing latency unit, report hour bucketing.
   - Bangla ward names are not in the Data_Pack, so the Ward column shows English names only.
 
+- **14:49** — Review fixes, demo-mode load test, and post-freeze check.
+  - Review items: case banner with deduplicated caveats, workflow-accurate case fields, methodology text from `engine/docs`, "Open work order · no flow signal" pattern, pluralised counts, neutral responsible-design box.
+  - Load test in demo mode (uvicorn without reload, `next start`): p50 127.1 ms, p95 547.3 ms, p99 1037.5 ms, 262.7 req/s, 0 errors. `fusion_runs_total` stayed at 1, so no recompute under load. `--workers 4` skipped because engine state lives in one process.
+  - Production `.next` was overwritten by a dev server, which made `/about` and `/dma/*` return 404. Fixed by a clean rebuild. Do not run `next dev` and `next start` from the same folder.
+  - "Degraded" Night flow and Pressure roles came from batch C (stale/offline feeds for GUL-014 and MDP-007) left over from testing. Reset baseline clears it. The data clock only moves on ingest or `/ops/clock`, never with wall time.
+  - Post-freeze one-line change: DMA ids in the queue link to `/dma/<id>`.
+  - Open the app at `localhost:3000`; `127.0.0.1:3000` fails CORS against the backend.
+
 ## In progress / next
-- User visual check of the engine UI. Final review pass. README screenshots, demo rehearsal, backup video. Feature freeze 14:30.
+- Feature freeze in effect. Demo rehearsal and backup video, then submit by 16:00.
