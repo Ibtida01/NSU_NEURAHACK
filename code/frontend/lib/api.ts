@@ -4,7 +4,9 @@ export const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
 // Display shape: the engine sends it directly; plug-in contract evidence is normalized by the backend.
 export type Evidence = { role: string | null; code: string; text: string; value: number | string | null; direction?: string | null; fields: string[]; baseline?: number | null; delta?: number | null };
-export type Factor = { role: string; name: string; value: string; points: number; status?: string };
+export type Factor = { role: string; name: string; value: string; points: number; status?: string; score?: number | null; confidence?: number; weight?: number; contribution?: number | null };
+/** Engine numbers behind one rank (DMA page "how it was combined"). */
+export type Reasoning = { prior: number; impact_floor: number; p_loss: number; p_service: number; attention: number; impact: number | null; priority: number; coverage: number; confidence: number };
 export type SuggestedCrew = { crew_id: string; crew_name: string; crew_type: string; capacity_left_after?: number };
 export type Feed = { sensor_id: string; dma_id: string; feed_status: "live" | "stale" | "offline"; last_live_at: string };
 
@@ -13,14 +15,14 @@ export type QueueItem = {
   priority_score: number; confidence: number; review_required: boolean; review_reasons?: string[];
   patterns?: string[]; factors: Factor[]; agreement?: Record<string, string>;
   next_step?: string; next_step_crew_type?: string;
-  alternatives?: { explanation: string; status: string; reason: string }[];
+  alternatives?: { explanation: string; status: string; reason: string; plausibility?: number }[];
   caveats?: string[]; evidence?: Evidence[];
   impact?: { nrw_kl_day_low?: number; nrw_kl_day_high?: number; population?: number; critical_site_ids?: string[] };
   rank_frozen_at?: string | null; alert_bn?: string; alert_en?: string; summary?: string; rule_fired?: string;
   case_id: string | null; feed: Feed | null; role_gaps: string[];
   confidence_capped_from?: number; alert_source?: string;
   confidence_label?: string; degraded?: boolean; decision_label?: string; alert_banglish?: string;
-  human_decisions?: string[]; suggested_crew?: SuggestedCrew | null; crew_note?: string;
+  human_decisions?: string[]; policy_trace?: { rule: string; reason: string }[]; reasoning?: Reasoning; suggested_crew?: SuggestedCrew | null; crew_note?: string;
 };
 
 export type RoleInfo = { status: "up" | "degraded" | "down" | "unknown"; reason?: string; ms?: number; version?: string; signals?: number };

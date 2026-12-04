@@ -106,5 +106,14 @@ def predict_batch(texts: list[str]) -> list[dict]: ...
   - Tests: backend pytest (mock + engine) passes, engine's 28 tests pass, tsc and eslint clean, `docker compose up --build` healthy, all pages and API routes 200, batches A–E and INVALID behave as expected.
   - Load test: 221.8 req/s, 0 errors.
 
+- **12:45** — DMA page redesigned as "Why this rank" in four numbered steps:
+  1. What each role found: status badge, strength and trust meters, full evidence list with up/down markers.
+  2. How the findings were combined: the engine's real log-odds effect per role, then leak probability × impact multiplier = priority, plus a plain explanation of confidence. Frozen ranks in Scenario C are explained.
+  3. Rules applied, in order (policy trace), with the result, the safe next step and whether review is needed.
+  4. Other explanations, shown as plausibility bars.
+  - The old "weight" column (weight × score) did not match the engine formula and is gone.
+  - The adapter now passes the engine's `p_loss`, `attention`, `priority`, `coverage` and per-role contributions as is.
+  - The queue factor bar now shows positive log-odds shares.
+
 ## In progress / next
 - User visual check of the engine UI. Final review pass. README screenshots, demo rehearsal, backup video. Feature freeze 14:30.

@@ -19,13 +19,16 @@ CONFLICT_ROLES = {"reports_vs_meters": ("reports", "temporal"), "flow_vs_pressur
 DOWN = {"missing", "error", "disabled"}
 
 engine = None  # nrw_engine.Engine instance, or None when the engine is unavailable
+FUSION: dict = {}  # engine's published fusion constants (prior, impact_floor), for display only
 
 
 def start() -> bool:
     """Create the engine and load the baseline. Returns False (and logs) if it cannot start."""
-    global engine
+    global engine  # noqa: PLW0603
     try:
         from nrw_engine import Engine
+        from nrw_engine.config import FUSION as fusion_constants
+        FUSION.update(fusion_constants)
         engine = Engine(data_dir=config.DATA_DIR)
         engine.load_baseline()
         event("engine_started", version=getattr(sys.modules.get("nrw_engine.config"), "MODEL_VERSION", "?"))
@@ -111,10 +114,13 @@ def to_item(q: dict) -> dict:
     conflicted = {r for c in q.get("conflicts", []) for r in CONFLICT_ROLES.get(c.get("type"), ())}
     for role, f in (q.get("factors") or {}).items():
         down = f.get("status") in DOWN
+        contrib = f.get("contribution_logodds")  # engine's signed push toward "physical loss"; None for impact
         factors.append({"role": role, "name": ROLE_NAMES.get(role, role),
-                        "value": f"score {f['score']:.2f} · conf {f['confidence']:.2f} · {f['status']}",
-                        "points": 0.0 if down else round(f.get("weight", 0) * f.get("score", 0) * 100, 1),
-                        "status": f.get("status")})
+                        "value": f"score {f['score'] or 0:.2f} · conf {f['confidence']:.2f} · {f['status']}",
+                        # queue bar = share of evidence pushing toward loss; impact scales priority instead
+                        "points": 0.0 if down or contrib is None else round(max(contrib, 0) * 10, 1),
+                        "status": f.get("status"), "score": f.get("score"), "confidence": f.get("confidence"),
+                        "weight": f.get("weight"), "contribution": contrib})
         agreement[role] = "conflicts" if role in conflicted else f.get("status", "ok")
     band = q.get("nrw_band_kl_day") or [None, None]
     trace = q.get("policy_trace") or []
@@ -133,7 +139,8 @@ def to_item(q: dict) -> dict:
         "next_step": (q.get("next_step") or {}).get("label"),
         "next_step_crew_type": (q.get("next_step") or {}).get("crew_type"),
         "alternatives": [{"explanation": h["hypothesis"].replace("_", " ").capitalize(),
-                          "status": f"plausibility {h['plausibility']:.2f}", "reason": h.get("why", "")}
+                          "status": f"plausibility {h['plausibility']:.2f}", "reason": h.get("why", ""),
+                          "plausibility": h["plausibility"]}
                          for h in q.get("hypotheses", [])],
         "caveats": q.get("caveats", []),
         "evidence": [_evidence(e) for e in q.get("evidence", [])],
@@ -150,6 +157,12 @@ def to_item(q: dict) -> dict:
         "suggested_crew": q.get("suggested_crew"),
         "crew_note": q.get("crew_note"),
         "data_freshness": q.get("data_freshness"),
+        "policy_trace": trace,
+        # engine's own numbers behind the rank, shown as-is on the DMA page (no recomputation here)
+        "reasoning": {"prior": FUSION.get("prior"), "impact_floor": FUSION.get("impact_floor"),
+                      "p_loss": q.get("p_loss"), "p_service": q.get("p_service"), "attention": q.get("attention"),
+                      "impact": (q.get("factors") or {}).get("impact", {}).get("score"), "priority": q.get("priority"),
+                      "coverage": q.get("coverage"), "confidence": q.get("confidence_value")},
     }
 
 

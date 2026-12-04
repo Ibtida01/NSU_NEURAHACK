@@ -6,8 +6,8 @@ import { useApp } from "@/components/app-state";
 import { AssignPanel } from "@/components/assign-panel";
 import { CaseActions } from "@/components/case-actions";
 import { Empty, SectionLabel, ToneCard } from "@/components/bits";
-import { API, api, type AuditRow, type Case, type DmaDetail, type Metric, type RoleSignal } from "@/lib/api";
-import { bdt, confidenceBand, feedDegraded, itemTone, label, ROLE_LABEL, TONE, type Tone } from "@/lib/ui";
+import { API, api, type AuditRow, type Case, type DmaDetail, type Evidence, type Metric, type QueueItem, type Reasoning, type RoleSignal } from "@/lib/api";
+import { bdt, confidenceBand, feedDegraded, itemTone, label, ROLE_COLOR, ROLE_LABEL, TONE, type Tone } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 export default function CasePage({ params }: { params: Promise<{ id: string }> }) {
@@ -46,7 +46,7 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
           <Link href="/" className="text-sm text-blue-300 underline underline-offset-4">← Queue</Link>
           <h1 className="mt-2 text-3xl font-semibold">{data.dma.dma_id} · {data.dma.name}</h1>
           <p className="text-muted-foreground">
-            {c ? `Case ${c.case_id}` : "No case yet"}{item ? ` · Rank ${item.rank} · ${item.patterns?.map(label).join(" + ")}` : " · not in queue"}
+            {c ? `Case ${c.case_id}` : "No case yet"}{item ? ` · Rank ${item.rank} · Priority ${Math.round(item.priority_score)}/100` : " · not in queue"}
           </p>
         </div>
         {c && role !== "analyst" && <CaseActions c={c} />}
@@ -102,38 +102,38 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
         </section>
       )}
 
-      <section>
-        <SectionLabel>Evidence by intelligence role</SectionLabel>
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-          {Object.entries(data.signals).map(([r, info]) => (
-            <RoleCard key={r} role={r} info={info} data={data} />
-          ))}
+      <section className="grid gap-6">
+        <div>
+          <h2 className="text-xl font-semibold">Why this rank</h2>
+          <p className="text-sm text-muted-foreground">Read top to bottom: what each role found, how the findings were combined, which rules decided, and what else was considered.</p>
         </div>
+
+        <Step n={1} title="What each intelligence role found" hint="Each role looks at one kind of data on its own. Strength = how strongly its data points to a problem. Trust = how reliable that data is right now.">
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            {Object.entries(data.signals).map(([r, info]) => <RoleCard key={r} role={r} info={info} data={data} />)}
+          </div>
+        </Step>
+
+        {item && (
+          <Step n={2} title="How the findings were combined" hint="Each role moves the leak probability up or down. Strong, trusted findings move it more. Impact then scales the priority.">
+            {item.reasoning ? <Combine item={item} r={item.reasoning} /> : <FusionTable data={data} />}
+          </Step>
+        )}
+
+        {item && (
+          <Step n={3} title="Rules applied, in order" hint="Safety rules decide the label, the next step, and when a human must review. Every rule that fired is listed.">
+            <Rules item={item} />
+          </Step>
+        )}
+
+        {item && !!item.alternatives?.length && (
+          <Step n={4} title="Other explanations considered" hint="The system keeps competing explanations visible so the operator can challenge the top one.">
+            <Alternatives alts={item.alternatives} />
+          </Step>
+        )}
       </section>
 
-      <div className="grid gap-6 xl:grid-cols-[1.3fr_1fr]">
-        {item && (
-          <ToneCard>
-            <SectionLabel>Fusion · how the roles were combined</SectionLabel>
-            <FusionTable data={data} />
-            {item.rule_fired && (
-              <div className="mt-5 rounded-lg border border-blue-500/50 bg-blue-950/40 p-4 text-sm">
-                <b>Rule fired:</b> {item.rule_fired}
-              </div>
-            )}
-            {!!item.alternatives?.length && (
-              <>
-                <SectionLabel className="mt-6">Alternatives considered</SectionLabel>
-                <ul className="grid gap-1 text-sm">
-                  {item.alternatives.map((a) => <li key={a.explanation}>{a.explanation}: {a.status}, {a.reason}</li>)}
-                </ul>
-              </>
-            )}
-            <p className="mt-5 text-sm text-muted-foreground">Humans decide whether to excavate, which crew to send and when to close. The system only suggests.</p>
-          </ToneCard>
-        )}
-        {item && <AlertCard bn={item.alert_bn} en={item.alert_en} banglish={item.alert_banglish} />}
-      </div>
+      {item && <AlertCard bn={item.alert_bn} en={item.alert_en} banglish={item.alert_banglish} />}
 
       <ToneCard>
         <div className="mb-3 flex items-center justify-between">
@@ -191,49 +191,226 @@ function Workflow({ c, audit }: { c?: Case; audit: AuditRow[] }) {
   );
 }
 
+function Step({ n, title, hint, children }: { n: number; title: string; hint: string; children: React.ReactNode }) {
+  return (
+    <div className="grid gap-3">
+      <div className="flex items-start gap-3">
+        <span className="grid size-7 shrink-0 place-items-center rounded-full bg-blue-500/20 font-mono text-sm text-blue-200">{n}</span>
+        <div>
+          <h3 className="font-semibold">{title}</h3>
+          <p className="text-sm text-muted-foreground">{hint}</p>
+        </div>
+      </div>
+      {children}
+    </div>
+  );
+}
+
+/** Labelled 0..1 bar. */
+function Meter({ name, value, color = "bg-blue-400" }: { name: string; value: number | null | undefined; color?: string }) {
+  const v = value ?? 0;
+  return (
+    <div className="grid grid-cols-[4.5rem_1fr_2.5rem] items-center gap-2 text-xs">
+      <span className="text-muted-foreground">{name}</span>
+      <span className="h-1.5 overflow-hidden rounded-full bg-muted"><span className={cn("block h-full rounded-full", color)} style={{ width: `${v * 100}%` }} /></span>
+      <span className="text-right font-mono">{value == null ? "—" : v.toFixed(2)}</span>
+    </div>
+  );
+}
+
+function EvidenceLine({ e }: { e: Evidence }) {
+  const up = e.direction === "+", down = e.direction === "-";
+  return (
+    <li className="flex gap-2 text-sm leading-snug" title={e.fields.join("\n")}>
+      <span aria-hidden className={cn("mt-0.5 shrink-0 font-mono text-xs", up ? "text-red-300" : down ? "text-emerald-300" : "text-muted-foreground")}>
+        {up ? "▲" : down ? "▼" : "•"}
+      </span>
+      <span>{e.text}</span>
+    </li>
+  );
+}
+
 function RoleCard({ role, info, data }: { role: string; info: RoleSignal; data: DmaDetail }) {
   const down = info.status === "down";
   const stale = role === "hydraulic" && feedDegraded(data.feeds[0]);
   const degraded = stale || info.role_status === "degraded";
   const tone: Tone = down ? "red" : degraded ? "yellow" : "neutral";
   const t = TONE[tone];
-  const pattern = info.patterns[0];
+  const [main, ...others] = info.patterns;
+  const band = data.queue_item?.impact;
   return (
-    <ToneCard tone={tone}>
-      <div className={cn("text-xs font-medium uppercase tracking-wider", tone === "neutral" ? "text-muted-foreground" : t.text)}>
-        {ROLE_LABEL[role] ?? role} · {role}
+    <ToneCard tone={tone} className="flex flex-col gap-3">
+      <div className="flex items-center justify-between gap-2">
+        <span className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+          <span className={cn("size-2.5 rounded-sm", ROLE_COLOR[role] ?? "bg-zinc-500")} />{ROLE_LABEL[role] ?? role}
+        </span>
+        <span className={cn("rounded px-1.5 py-0.5 text-[11px] uppercase", down ? "bg-red-500/20 text-red-200" : degraded ? "bg-amber-500/20 text-amber-200" : "bg-emerald-500/15 text-emerald-200")}>
+          {down ? "down" : degraded ? "degraded" : "ok"}
+        </span>
       </div>
-      <div className={cn("mt-2 text-lg font-semibold", t.text)}>
-        {down ? "Role down" : stale ? `${label(data.feeds[0].feed_status)} · last live ${bdt(data.feeds[0].last_live_at)}`
-          : pattern ? label(pattern) : "No signal"}
+      <div className={cn("text-lg font-semibold leading-tight", t.text)}>
+        {down ? "No input — excluded" : stale ? `Feed ${data.feeds[0].feed_status}` : main ? label(main) : "Nothing unusual"}
       </div>
-      {!down && info.evidence.slice(0, 2).map((e) => (
-        <p key={e.code + e.text} className="mt-1 text-sm" title={e.fields.join("\n")}>{e.text}</p>
-      ))}
-      {role === "temporal" && <Sparkline metrics={data.metrics} />}
-      {role === "reports" && (
-        <ul className="mt-3 grid gap-2">
-          {data.reports.slice(-3).map((r) => (
-            <li key={r.report_id} className={cn("rounded-lg bg-black/25 px-3 py-2 text-sm", r.duplicate_of && "text-muted-foreground")}>
-              “{r.text}” <span className="text-xs text-muted-foreground">· {r.channel}{r.duplicate_of ? ` · dup of ${r.duplicate_of}` : ""}</span>
+      {!down && (
+        <div className="grid gap-1">
+          <Meter name="Strength" value={info.score} />
+          <Meter name="Trust" value={info.confidence} color="bg-zinc-300" />
+        </div>
+      )}
+      {down ? <p className={cn("text-sm", t.sub)}>{info.reason ?? `Role ${info.role_status ?? "down"}`}. Fusion continues without it.</p> : (
+        <ul className="grid gap-2 border-t pt-3">
+          {info.evidence.map((e, i) => <EvidenceLine key={i} e={e} />)}
+          {info.evidence.length === 0 && <li className="text-sm text-muted-foreground">No evidence above baseline.</li>}
+        </ul>
+      )}
+      {stale && <p className={cn("text-sm", t.sub)}>Last live {bdt(data.feeds[0].last_live_at)} BST. Readings kept with their own time; trust lowered.</p>}
+      {role === "temporal" && !down && <Sparkline metrics={data.metrics} />}
+      {role === "reports" && !down && data.reports.length > 0 && (
+        <ul className="grid gap-1.5">
+          {data.reports.slice(-2).map((r) => (
+            <li key={r.report_id} className={cn("rounded-md bg-black/25 px-2.5 py-1.5 text-xs", r.duplicate_of && "text-muted-foreground")}>
+              “{r.text}” <span className="text-muted-foreground">· {r.channel}{r.duplicate_of ? " · duplicate" : ""}</span>
             </li>
           ))}
-          {data.reports.length === 0 && <li className="text-sm text-muted-foreground">No reports linked to this DMA.</li>}
         </ul>
       )}
-      {role === "impact" && (
-        <ul className="mt-3 grid gap-1 text-sm">
-          {data.queue_item?.impact?.nrw_kl_day_high != null && <li>NRW band {data.queue_item.impact.nrw_kl_day_low}–{data.queue_item.impact.nrw_kl_day_high} kL/day</li>}
-          {data.critical_sites.map((x) => <li key={x.site_id}>{label(x.site_type)}: {x.name}</li>)}
-          <li>Population ~{data.dma.population_est?.toLocaleString()}</li>
-        </ul>
+      {role === "impact" && band?.nrw_kl_day_high != null && (
+        <p className="text-sm">Estimated loss <b>{band.nrw_kl_day_low}–{band.nrw_kl_day_high}</b> kL/day</p>
       )}
-      {!!info.caveats?.length && <p className={cn("mt-3 text-sm", t.sub)}>{info.caveats.join(" · ")}</p>}
-      <p className={cn("mt-3 text-sm", tone === "neutral" ? "text-muted-foreground" : t.sub)}>
-        {down ? info.reason ?? `Role ${info.role_status ?? "down"}`
-          : info.score != null && info.confidence != null
-            ? `Score ${info.score.toFixed(2)} · ${confidenceBand(info.confidence)} conf [${info.confidence.toFixed(2)}]${info.role_status === "degraded" ? " · degraded inputs" : ""}` : ""}
-      </p>
+      {!!others.length && !down && (
+        <div className="mt-auto flex flex-wrap gap-1 pt-1">
+          {others.map((p) => <span key={p} className="rounded bg-secondary px-1.5 py-0.5 text-[11px] text-muted-foreground">{label(p)}</span>)}
+        </div>
+      )}
+      {!!info.caveats?.length && <p className={cn("text-xs", t.sub)}>{info.caveats.join(" · ")}</p>}
+    </ToneCard>
+  );
+}
+
+const pct = (x: number) => `${Math.round(x * 100)}%`;
+
+/** Engine's own numbers: log-odds push per role, leak probability, impact multiplier, priority. */
+function Combine({ item, r }: { item: QueueItem; r: Reasoning }) {
+  const rows = item.factors.filter((f) => f.role !== "impact");
+  const scale = Math.max(1, ...rows.map((f) => Math.abs(f.contribution ?? 0)));
+  const mult = r.impact_floor + (1 - r.impact_floor) * (r.impact ?? 0.3);
+  const adjusted = Math.abs(r.attention * mult - r.priority) > 0.005;
+  const frozen = !!item.rank_frozen_at;  // stale data: engine keeps the last good priority instead of re-ranking
+  const viaService = !frozen && Math.abs(r.attention - 0.8 * r.p_service) < 1e-3 && r.attention > r.p_loss;
+  return (
+    <ToneCard className="grid gap-6">
+      <table className="w-full text-left text-sm">
+        <thead className="text-xs uppercase tracking-wider text-muted-foreground">
+          <tr><th className="py-2 pr-4 font-medium">Role</th><th className="pr-4 font-medium">Strength</th><th className="pr-4 font-medium">Trust</th><th className="pr-4 font-medium">Weight</th><th className="font-medium">Effect on leak probability</th></tr>
+        </thead>
+        <tbody>
+          {rows.map((f) => {
+            const c = f.contribution ?? 0, excluded = f.contribution == null || ["missing", "error", "disabled"].includes(f.status ?? "");
+            return (
+              <tr key={f.role} className="border-t">
+                <td className="py-3 pr-4"><span className="inline-flex items-center gap-2"><span className={cn("size-2.5 rounded-sm", ROLE_COLOR[f.role])} />{f.name}</span></td>
+                <td className="pr-4 font-mono">{f.score?.toFixed(2) ?? "—"}</td>
+                <td className="pr-4 font-mono">{f.confidence?.toFixed(2) ?? "—"}</td>
+                <td className="pr-4 font-mono">{f.weight?.toFixed(2) ?? "—"}</td>
+                <td className="w-[45%]">
+                  {excluded ? <span className="text-amber-300">excluded ({f.status}) — no effect</span> : (
+                    <div className="flex items-center gap-3">
+                      <div className="relative h-2 flex-1 rounded-full bg-muted">
+                        <span className="absolute inset-y-0 left-1/2 w-px bg-zinc-500" />
+                        <span className={cn("absolute inset-y-0 rounded-full", c >= 0 ? "left-1/2 bg-red-400" : "right-1/2 bg-emerald-400")}
+                          style={{ width: `${(Math.abs(c) / scale) * 50}%` }} />
+                      </div>
+                      <span className="w-32 text-xs">{Math.abs(c) < 0.05 ? "no real effect" : `${c > 0 ? "raises" : "lowers"} (${c > 0 ? "+" : ""}${c.toFixed(2)})`}</span>
+                    </div>
+                  )}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      <p className="-mt-3 text-xs text-muted-foreground">Effect = weight × trust × how far the role’s strength is from the starting assumption (log-odds). Red raises, green lowers.</p>
+
+      <div className="grid items-stretch gap-3 lg:grid-cols-[1fr_auto_1fr_auto_1fr]">
+        <MathBox title="Leak probability" value={pct(r.p_loss)}>
+          Starts at {pct(r.prior)} (typical DMA), moved by the roles above.
+          {viaService && <> Local service problem ({pct(r.p_service)}) weighs more, so attention uses {r.attention.toFixed(2)}.</>}
+          {frozen && <> Lower now because stale data has low trust.</>}
+        </MathBox>
+        <span className="hidden self-center text-2xl text-muted-foreground lg:block">×</span>
+        <MathBox title="Impact multiplier" value={`× ${mult.toFixed(2)}`}>
+          From impact score {r.impact?.toFixed(2) ?? "n/a"} (people served, critical sites). Range × {r.impact_floor.toFixed(2)} to × 1.00.
+        </MathBox>
+        <span className="hidden self-center text-2xl text-muted-foreground lg:block">=</span>
+        <MathBox title="Priority" value={`${Math.round(r.priority * 100)} / 100`} strong>
+          {frozen ? <>Held at the last trusted value since {bdt(item.rank_frozen_at!)} BST: stale data must not move the rank.</>
+            : adjusted ? <>Adjusted by a rule from {Math.round(r.attention * mult * 100)} (see step 3).</> : <>{r.attention.toFixed(2)} × {mult.toFixed(2)} = {r.priority.toFixed(2)}. Queue is sorted by this.</>}
+        </MathBox>
+      </div>
+
+      <div className="rounded-lg border bg-black/20 p-4 text-sm">
+        <b>Confidence {r.confidence.toFixed(2)} ({confidenceBand(r.confidence)})</b> — how sure the system is about this rank, not how big the leak is.
+        It rises when trusted data covers the DMA (coverage {r.coverage.toFixed(2)}) and when the leak probability is clear-cut (far from 50%).
+        {item.confidence_capped_from != null && <> Capped from {item.confidence_capped_from.toFixed(2)} because a feed is stale.</>}
+      </div>
+    </ToneCard>
+  );
+}
+
+function MathBox({ title, value, strong, children }: { title: string; value: string; strong?: boolean; children: React.ReactNode }) {
+  return (
+    <div className={cn("rounded-lg border p-4", strong ? "border-blue-500/50 bg-blue-950/40" : "bg-black/20")}>
+      <div className="text-xs uppercase tracking-wider text-muted-foreground">{title}</div>
+      <div className="mt-1 font-mono text-2xl font-semibold">{value}</div>
+      <p className="mt-1 text-xs text-muted-foreground">{children}</p>
+    </div>
+  );
+}
+
+const RULE_TONE = (rule: string): Tone =>
+  rule === "HUMAN_REVIEW" ? "red" : /DEGRADED|GAP|CONFLICT|WITHOUT|DEDUP|ARTIFACT/.test(rule) ? "yellow" : "neutral";
+
+function Rules({ item }: { item: QueueItem }) {
+  const trace = item.policy_trace ?? (item.rule_fired ? [{ rule: "RULE", reason: item.rule_fired }] : []);
+  return (
+    <ToneCard className="grid gap-4">
+      <ol className="grid gap-2">
+        {trace.map((t, i) => {
+          const tone = RULE_TONE(t.rule);
+          return (
+            <li key={i} className={cn("flex gap-3 rounded-lg border px-4 py-3 text-sm", tone === "red" ? "border-red-500/40 bg-red-950/30" : tone === "yellow" ? "border-amber-500/40 bg-amber-950/20" : "bg-black/20")}>
+              <span className="font-mono text-muted-foreground">{i + 1}</span>
+              <div>
+                <div className="font-medium">{label(t.rule.toLowerCase())}</div>
+                <div className="text-muted-foreground">{t.reason}</div>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+      <dl className="grid gap-3 text-sm sm:grid-cols-3">
+        <div><dt className="text-xs uppercase tracking-wider text-muted-foreground">Result</dt><dd className="font-medium">{item.decision_label ?? "—"}</dd></div>
+        <div><dt className="text-xs uppercase tracking-wider text-muted-foreground">Safe next step</dt><dd className="font-medium">{item.next_step ?? "—"}</dd></div>
+        <div><dt className="text-xs uppercase tracking-wider text-muted-foreground">Human review</dt><dd className={cn("font-medium", item.review_required && "text-red-300")}>{item.review_required ? "Required before assigning" : "Not required"}</dd></div>
+      </dl>
+      <p className="text-xs text-muted-foreground">No automatic dispatch. Humans decide whether to excavate, which crew to send and when to close.</p>
+    </ToneCard>
+  );
+}
+
+function Alternatives({ alts }: { alts: NonNullable<QueueItem["alternatives"]> }) {
+  return (
+    <ToneCard className="grid gap-3">
+      {alts.map((a, i) => (
+        <div key={a.explanation} className="grid gap-1 sm:grid-cols-[12rem_1fr_3rem] sm:items-center sm:gap-4">
+          <span className={cn("text-sm", i === 0 ? "font-semibold" : "text-muted-foreground")}>{a.explanation}{i === 0 && " · most likely"}</span>
+          <div>
+            <div className="h-2 overflow-hidden rounded-full bg-muted"><div className={cn("h-full rounded-full", i === 0 ? "bg-blue-400" : "bg-zinc-500")} style={{ width: `${(a.plausibility ?? 0) * 100}%` }} /></div>
+            <div className="mt-0.5 text-xs text-muted-foreground">{a.reason}</div>
+          </div>
+          <span className="text-right font-mono text-sm">{a.plausibility != null ? pct(a.plausibility) : a.status}</span>
+        </div>
+      ))}
     </ToneCard>
   );
 }
@@ -258,10 +435,12 @@ function Sparkline({ metrics }: { metrics: Metric[] }) {
   );
 }
 
+/** Plug-in / mock path: no engine reasoning numbers, show factor shares. */
 function FusionTable({ data }: { data: DmaDetail }) {
   const item = data.queue_item!;
   const total = item.factors.reduce((s, f) => s + Math.max(f.points, 0), 0) || 1;
   return (
+    <ToneCard>
     <table className="w-full text-left text-sm">
       <thead className="text-xs uppercase tracking-wider text-muted-foreground">
         <tr><th className="py-2">Role</th><th>Signal</th><th>Data</th><th className="text-right">Weight</th></tr>
@@ -282,6 +461,7 @@ function FusionTable({ data }: { data: DmaDetail }) {
         })}
       </tbody>
     </table>
+    </ToneCard>
   );
 }
 
