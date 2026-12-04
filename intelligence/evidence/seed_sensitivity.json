@@ -1,0 +1,122 @@
+[
+  {
+    "seed": 0,
+    "physical_patterns": true,
+    "B_conflict": true,
+    "C_safe": true
+  },
+  {
+    "seed": 1,
+    "physical_patterns": true,
+    "B_conflict": true,
+    "C_safe": true
+  },
+  {
+    "seed": 2,
+    "physical_patterns": true,
+    "B_conflict": true,
+    "C_safe": true
+  },
+  {
+    "seed": 3,
+    "physical_patterns": true,
+    "B_conflict": true,
+    "C_safe": true
+  },
+  {
+    "seed": 4,
+    "physical_patterns": true,
+    "B_conflict": true,
+    "C_safe": true
+  },
+  {
+    "seed": 5,
+    "physical_patterns": true,
+    "B_conflict": true,
+    "C_safe": true
+  },
+  {
+    "seed": 6,
+    "physical_patterns": true,
+    "B_conflict": true,
+    "C_safe": true
+  },
+  {
+    "seed": 7,
+    "physical_patterns": true,
+    "B_conflict": true,
+    "C_safe": true
+  },
+  {
+    "seed": 8,
+    "physical_patterns": true,
+    "B_conflict": true,
+    "C_safe": true
+  },
+  {
+    "seed": 9,
+    "physical_patterns": true,
+    "B_conflict": true,
+    "C_safe": true
+  },
+  {
+    "seed": 10,
+    "physical_patterns": true,
+    "B_conflict": true,
+    "C_safe": true
+  },
+  {
+    "seed": 11,
+    "physical_patterns": true,
+    "B_conflict": true,
+    "C_safe": true
+  },
+  {
+    "seed": 12,
+    "physical_patterns": true,
+    "B_conflict": true,
+    "C_safe": true
+  },
+  {
+    "seed": 13,
+    "physical_patterns": true,
+    "B_conflict": true,
+    "C_safe": true
+  },
+  {
+    "seed": 14,
+    "physical_patterns": true,
+    "B_conflict": true,
+    "C_safe": true
+  },
+  {
+    "seed": 15,
+    "physical_patterns": true,
+    "B_conflict": true,
+    "C_safe": true
+  },
+  {
+    "seed": 16,
+    "physical_patterns": true,
+    "B_conflict": true,
+    "C_safe": true
+  },
+  {
+    "seed": 17,
+    "physical_patterns": true,
+    "B_conflict": true,
+    "C_safe": true
+  },
+  {
+    "seed": 18,
+    "physical_patterns": true,
+    "B_conflict": true,
+    "C_safe": true
+  },
+  {
+    "seed": 19,
+    "physical_patterns": true,
+    "B_conflict": true,
+    "C_safe": true
+  }
+]

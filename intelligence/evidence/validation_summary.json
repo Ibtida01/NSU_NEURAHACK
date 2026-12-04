@@ -1,0 +1,207 @@
+{
+  "passed": 47,
+  "total": 47,
+  "checks": [
+    {
+      "test": "all 8 DMA records loaded",
+      "pass": true
+    },
+    {
+      "test": "starter input valid",
+      "pass": true
+    },
+    {
+      "test": "17 original metrics preserved in raw files and 336 generated rows",
+      "pass": true
+    },
+    {
+      "test": "ground truth stripped from inference",
+      "pass": true
+    },
+    {
+      "test": "all DMAs meaningful historical window",
+      "pass": true
+    },
+    {
+      "test": "known suspected loss supported by temporal role",
+      "pass": true
+    },
+    {
+      "test": "one compatible available crew",
+      "pass": true
+    },
+    {
+      "test": "no autonomous dispatch",
+      "pass": true
+    },
+    {
+      "test": "A replay no rejected valid rows",
+      "pass": true
+    },
+    {
+      "test": "A replay idempotent",
+      "pass": true
+    },
+    {
+      "test": "B replay no rejected valid rows",
+      "pass": true
+    },
+    {
+      "test": "B replay idempotent",
+      "pass": true
+    },
+    {
+      "test": "C replay no rejected valid rows",
+      "pass": true
+    },
+    {
+      "test": "C replay idempotent",
+      "pass": true
+    },
+    {
+      "test": "D replay no rejected valid rows",
+      "pass": true
+    },
+    {
+      "test": "D replay idempotent",
+      "pass": true
+    },
+    {
+      "test": "E replay no rejected valid rows",
+      "pass": true
+    },
+    {
+      "test": "E replay idempotent",
+      "pass": true
+    },
+    {
+      "test": "E closure preserves owner and notes",
+      "pass": true
+    },
+    {
+      "test": "E closure audit present",
+      "pass": true
+    },
+    {
+      "test": "BC replay no rejected valid rows",
+      "pass": true
+    },
+    {
+      "test": "BC replay idempotent",
+      "pass": true
+    },
+    {
+      "test": "A negative gap flagged billing and no physical claim",
+      "pass": true
+    },
+    {
+      "test": "B maps missing hints and dedups",
+      "pass": true
+    },
+    {
+      "test": "B increases verification priority without leak verdict",
+      "pass": true
+    },
+    {
+      "test": "C DMA-GUL-014 original reading and timestamp preserved",
+      "pass": true
+    },
+    {
+      "test": "C DMA-GUL-014 lower confidence, no crew",
+      "pass": true
+    },
+    {
+      "test": "C DMA-MDP-007 original reading and timestamp preserved",
+      "pass": true
+    },
+    {
+      "test": "C DMA-MDP-007 lower confidence, no crew",
+      "pass": true
+    },
+    {
+      "test": "C DHN unaffected by other DMAs stale",
+      "pass": true
+    },
+    {
+      "test": "D both causes",
+      "pass": true
+    },
+    {
+      "test": "E priority refresh after closure",
+      "pass": true
+    },
+    {
+      "test": "BC both protections retained",
+      "pass": true
+    },
+    {
+      "test": "all six invalid rows rejected",
+      "pass": true
+    },
+    {
+      "test": "temporal failure safe and changes rank score",
+      "pass": true
+    },
+    {
+      "test": "hydraulic failure safe and changes rank score",
+      "pass": true
+    },
+    {
+      "test": "citizen failure safe and changes rank score",
+      "pass": true
+    },
+    {
+      "test": "impact failure safe and changes rank score",
+      "pass": true
+    },
+    {
+      "test": "all roles unavailable manual SLA queue",
+      "pass": true
+    },
+    {
+      "test": "holdout DMA-BRD-005",
+      "pass": true
+    },
+    {
+      "test": "holdout DMA-UTT-011",
+      "pass": true
+    },
+    {
+      "test": "Bangla, English, Banglish intent",
+      "pass": true
+    },
+    {
+      "test": "ambiguous Mirpur not guessed",
+      "pass": true
+    },
+    {
+      "test": "explicit mapping conflict not guessed",
+      "pass": true
+    },
+    {
+      "test": "human case lifecycle",
+      "pass": true
+    },
+    {
+      "test": "all 20 baseline seeds retain B/C and physical detection",
+      "pass": true
+    },
+    {
+      "test": "local concurrency no errors",
+      "pass": true
+    }
+  ],
+  "benchmark": {
+    "scope": "local in-process rank() only, not deployed API",
+    "requests": 120,
+    "concurrency": 4,
+    "errors": 0,
+    "elapsed_seconds": 0.975,
+    "throughput_per_second": 123.02,
+    "p50_ms": 18.24,
+    "p95_ms": 98.6,
+    "p99_ms": 161.19,
+    "python": "3.13.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  }
+}

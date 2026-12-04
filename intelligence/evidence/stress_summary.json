@@ -1,0 +1,937 @@
+{
+  "passed": 43,
+  "total": 43,
+  "checks": [
+    {
+      "test": "B+C order invariance",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "lying live heartbeat expires",
+      "pass": true,
+      "detail": [
+        {
+          "sensor_id": "SNS-GUL-14A",
+          "dma_id": "DMA-GUL-014",
+          "feed_status": "stale",
+          "last_live_at": "2025-12-01T16:00:00Z",
+          "reported_feed_status": "live"
+        }
+      ]
+    },
+    {
+      "test": "global outage safely degrades all",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "aged daily samples cannot remain high-confidence",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "future quality overlay ignored",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "new readings and heartbeat restore DMA independently",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "ambiguous flags, booleans and nonfinite rejected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "partial metric accepted",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "partial metric has explicit uncertainty",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "missing SLA does not crash all-role fallback",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "invalid replay leaves state intact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "history generation does not recursively extend",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "negated or resolved claims do not count as active incidents",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "additional active Banglish and Bangla intents",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "coordinate-only polygon mapping",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "coordinate and text conflict not guessed",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "unmapped coordinate outside supplied polygons remains unresolved",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "forward explicit multilingual duplicate link",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "cyclic duplicate links terminate and merge",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "cross-DMA duplicate link cannot merge separate DMAs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "500 social reposts remain verification-only and capped",
+      "pass": true,
+      "detail": {
+        "raw": 501,
+        "clusters": 7,
+        "priority": 20.97,
+        "elapsed_s": 0.119
+      }
+    },
+    {
+      "test": "synthetic billing_only",
+      "pass": true,
+      "detail": {
+        "positive": 0,
+        "target": 0,
+        "runs": 12
+      }
+    },
+    {
+      "test": "synthetic demand_only",
+      "pass": true,
+      "detail": {
+        "positive": 0,
+        "target": 0,
+        "runs": 12
+      }
+    },
+    {
+      "test": "synthetic obvious_loss",
+      "pass": true,
+      "detail": {
+        "positive": 12,
+        "target": 12,
+        "runs": 12
+      }
+    },
+    {
+      "test": "synthetic persistent_weak",
+      "pass": true,
+      "detail": {
+        "positive": 12,
+        "target": 12,
+        "runs": 12
+      }
+    },
+    {
+      "test": "synthetic recovery",
+      "pass": true,
+      "detail": {
+        "positive": 0,
+        "target": 0,
+        "runs": 12
+      }
+    },
+    {
+      "test": "synthetic single_spike",
+      "pass": true,
+      "detail": {
+        "positive": 0,
+        "target": 0,
+        "runs": 12
+      }
+    },
+    {
+      "test": "synthetic steady",
+      "pass": true,
+      "detail": {
+        "positive": 0,
+        "target": 0,
+        "runs": 12
+      }
+    },
+    {
+      "test": "billing cases classified as artifact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "demand-only cases classified as demand surge",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "temporal NaN triggers safe fallback",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "hydraulic exception-like output triggers safe fallback",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "impact malformed output triggers safe fallback",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "citizen malformed score triggers safe fallback",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "night-flow-only rise remains verification-first",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "active complaint not suppressed by unrelated negation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "meaningful intent survives vague duplicate representative",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "same-time report ordering deterministic",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "actor string cannot bypass case transitions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "future case closure rejected atomically",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "future metrics and reports do not leak into present",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "report row order invariant",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "bounded finite JSON output",
+      "pass": true,
+      "detail": null
+    }
+  ],
+  "synthetic_cases": [
+    {
+      "seed": 0,
+      "kind": "steady",
+      "pattern": "stable_or_weak_signal",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 0,
+      "kind": "single_spike",
+      "pattern": "stable_or_weak_signal",
+      "score": 0.161,
+      "cusum": 1.827,
+      "warning": false
+    },
+    {
+      "seed": 0,
+      "kind": "persistent_weak",
+      "pattern": "suspected_physical_loss",
+      "score": 0.299,
+      "cusum": 6.946,
+      "warning": true
+    },
+    {
+      "seed": 0,
+      "kind": "recovery",
+      "pattern": "stable_or_weak_signal",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 0,
+      "kind": "demand_only",
+      "pattern": "demand_surge",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 0,
+      "kind": "billing_only",
+      "pattern": "billing_artifact",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 0,
+      "kind": "obvious_loss",
+      "pattern": "suspected_physical_loss",
+      "score": 1.0,
+      "cusum": 18.0,
+      "warning": true
+    },
+    {
+      "seed": 1,
+      "kind": "steady",
+      "pattern": "stable_or_weak_signal",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 1,
+      "kind": "single_spike",
+      "pattern": "stable_or_weak_signal",
+      "score": 0.199,
+      "cusum": 2.145,
+      "warning": false
+    },
+    {
+      "seed": 1,
+      "kind": "persistent_weak",
+      "pattern": "suspected_physical_loss",
+      "score": 0.3,
+      "cusum": 6.99,
+      "warning": true
+    },
+    {
+      "seed": 1,
+      "kind": "recovery",
+      "pattern": "stable_or_weak_signal",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 1,
+      "kind": "demand_only",
+      "pattern": "demand_surge",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 1,
+      "kind": "billing_only",
+      "pattern": "billing_artifact",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 1,
+      "kind": "obvious_loss",
+      "pattern": "suspected_physical_loss",
+      "score": 1.0,
+      "cusum": 18.0,
+      "warning": true
+    },
+    {
+      "seed": 2,
+      "kind": "steady",
+      "pattern": "stable_or_weak_signal",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 2,
+      "kind": "single_spike",
+      "pattern": "stable_or_weak_signal",
+      "score": 0.239,
+      "cusum": 2.472,
+      "warning": false
+    },
+    {
+      "seed": 2,
+      "kind": "persistent_weak",
+      "pattern": "suspected_physical_loss",
+      "score": 0.326,
+      "cusum": 8.042,
+      "warning": true
+    },
+    {
+      "seed": 2,
+      "kind": "recovery",
+      "pattern": "stable_or_weak_signal",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 2,
+      "kind": "demand_only",
+      "pattern": "demand_surge",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 2,
+      "kind": "billing_only",
+      "pattern": "billing_artifact",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 2,
+      "kind": "obvious_loss",
+      "pattern": "suspected_physical_loss",
+      "score": 1.0,
+      "cusum": 18.0,
+      "warning": true
+    },
+    {
+      "seed": 3,
+      "kind": "steady",
+      "pattern": "stable_or_weak_signal",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 3,
+      "kind": "single_spike",
+      "pattern": "stable_or_weak_signal",
+      "score": 0.221,
+      "cusum": 2.323,
+      "warning": false
+    },
+    {
+      "seed": 3,
+      "kind": "persistent_weak",
+      "pattern": "suspected_physical_loss",
+      "score": 0.326,
+      "cusum": 8.037,
+      "warning": true
+    },
+    {
+      "seed": 3,
+      "kind": "recovery",
+      "pattern": "stable_or_weak_signal",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 3,
+      "kind": "demand_only",
+      "pattern": "demand_surge",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 3,
+      "kind": "billing_only",
+      "pattern": "billing_artifact",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 3,
+      "kind": "obvious_loss",
+      "pattern": "suspected_physical_loss",
+      "score": 1.0,
+      "cusum": 18.0,
+      "warning": true
+    },
+    {
+      "seed": 4,
+      "kind": "steady",
+      "pattern": "stable_or_weak_signal",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 4,
+      "kind": "single_spike",
+      "pattern": "stable_or_weak_signal",
+      "score": 0.212,
+      "cusum": 2.254,
+      "warning": false
+    },
+    {
+      "seed": 4,
+      "kind": "persistent_weak",
+      "pattern": "suspected_physical_loss",
+      "score": 0.317,
+      "cusum": 7.665,
+      "warning": true
+    },
+    {
+      "seed": 4,
+      "kind": "recovery",
+      "pattern": "stable_or_weak_signal",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 4,
+      "kind": "demand_only",
+      "pattern": "demand_surge",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 4,
+      "kind": "billing_only",
+      "pattern": "billing_artifact",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 4,
+      "kind": "obvious_loss",
+      "pattern": "suspected_physical_loss",
+      "score": 1.0,
+      "cusum": 18.0,
+      "warning": true
+    },
+    {
+      "seed": 5,
+      "kind": "steady",
+      "pattern": "stable_or_weak_signal",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 5,
+      "kind": "single_spike",
+      "pattern": "stable_or_weak_signal",
+      "score": 0.213,
+      "cusum": 2.263,
+      "warning": false
+    },
+    {
+      "seed": 5,
+      "kind": "persistent_weak",
+      "pattern": "suspected_physical_loss",
+      "score": 0.312,
+      "cusum": 7.498,
+      "warning": true
+    },
+    {
+      "seed": 5,
+      "kind": "recovery",
+      "pattern": "stable_or_weak_signal",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 5,
+      "kind": "demand_only",
+      "pattern": "demand_surge",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 5,
+      "kind": "billing_only",
+      "pattern": "billing_artifact",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 5,
+      "kind": "obvious_loss",
+      "pattern": "suspected_physical_loss",
+      "score": 1.0,
+      "cusum": 18.0,
+      "warning": true
+    },
+    {
+      "seed": 6,
+      "kind": "steady",
+      "pattern": "stable_or_weak_signal",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 6,
+      "kind": "single_spike",
+      "pattern": "stable_or_weak_signal",
+      "score": 0.195,
+      "cusum": 2.113,
+      "warning": false
+    },
+    {
+      "seed": 6,
+      "kind": "persistent_weak",
+      "pattern": "suspected_physical_loss",
+      "score": 0.313,
+      "cusum": 7.505,
+      "warning": true
+    },
+    {
+      "seed": 6,
+      "kind": "recovery",
+      "pattern": "stable_or_weak_signal",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 6,
+      "kind": "demand_only",
+      "pattern": "demand_surge",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 6,
+      "kind": "billing_only",
+      "pattern": "billing_artifact",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 6,
+      "kind": "obvious_loss",
+      "pattern": "suspected_physical_loss",
+      "score": 1.0,
+      "cusum": 18.0,
+      "warning": true
+    },
+    {
+      "seed": 7,
+      "kind": "steady",
+      "pattern": "stable_or_weak_signal",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 7,
+      "kind": "single_spike",
+      "pattern": "stable_or_weak_signal",
+      "score": 0.209,
+      "cusum": 2.225,
+      "warning": false
+    },
+    {
+      "seed": 7,
+      "kind": "persistent_weak",
+      "pattern": "suspected_physical_loss",
+      "score": 0.326,
+      "cusum": 8.05,
+      "warning": true
+    },
+    {
+      "seed": 7,
+      "kind": "recovery",
+      "pattern": "stable_or_weak_signal",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 7,
+      "kind": "demand_only",
+      "pattern": "demand_surge",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 7,
+      "kind": "billing_only",
+      "pattern": "billing_artifact",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 7,
+      "kind": "obvious_loss",
+      "pattern": "suspected_physical_loss",
+      "score": 1.0,
+      "cusum": 18.0,
+      "warning": true
+    },
+    {
+      "seed": 8,
+      "kind": "steady",
+      "pattern": "stable_or_weak_signal",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 8,
+      "kind": "single_spike",
+      "pattern": "stable_or_weak_signal",
+      "score": 0.19,
+      "cusum": 2.072,
+      "warning": false
+    },
+    {
+      "seed": 8,
+      "kind": "persistent_weak",
+      "pattern": "suspected_physical_loss",
+      "score": 0.322,
+      "cusum": 7.868,
+      "warning": true
+    },
+    {
+      "seed": 8,
+      "kind": "recovery",
+      "pattern": "stable_or_weak_signal",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 8,
+      "kind": "demand_only",
+      "pattern": "demand_surge",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 8,
+      "kind": "billing_only",
+      "pattern": "billing_artifact",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 8,
+      "kind": "obvious_loss",
+      "pattern": "suspected_physical_loss",
+      "score": 1.0,
+      "cusum": 18.0,
+      "warning": true
+    },
+    {
+      "seed": 9,
+      "kind": "steady",
+      "pattern": "stable_or_weak_signal",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 9,
+      "kind": "single_spike",
+      "pattern": "stable_or_weak_signal",
+      "score": 0.169,
+      "cusum": 1.898,
+      "warning": false
+    },
+    {
+      "seed": 9,
+      "kind": "persistent_weak",
+      "pattern": "suspected_physical_loss",
+      "score": 0.303,
+      "cusum": 7.123,
+      "warning": true
+    },
+    {
+      "seed": 9,
+      "kind": "recovery",
+      "pattern": "stable_or_weak_signal",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 9,
+      "kind": "demand_only",
+      "pattern": "demand_surge",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 9,
+      "kind": "billing_only",
+      "pattern": "billing_artifact",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 9,
+      "kind": "obvious_loss",
+      "pattern": "suspected_physical_loss",
+      "score": 1.0,
+      "cusum": 18.0,
+      "warning": true
+    },
+    {
+      "seed": 10,
+      "kind": "steady",
+      "pattern": "stable_or_weak_signal",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 10,
+      "kind": "single_spike",
+      "pattern": "stable_or_weak_signal",
+      "score": 0.241,
+      "cusum": 2.495,
+      "warning": false
+    },
+    {
+      "seed": 10,
+      "kind": "persistent_weak",
+      "pattern": "suspected_physical_loss",
+      "score": 0.355,
+      "cusum": 9.216,
+      "warning": true
+    },
+    {
+      "seed": 10,
+      "kind": "recovery",
+      "pattern": "stable_or_weak_signal",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 10,
+      "kind": "demand_only",
+      "pattern": "demand_surge",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 10,
+      "kind": "billing_only",
+      "pattern": "billing_artifact",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 10,
+      "kind": "obvious_loss",
+      "pattern": "suspected_physical_loss",
+      "score": 1.0,
+      "cusum": 18.0,
+      "warning": true
+    },
+    {
+      "seed": 11,
+      "kind": "steady",
+      "pattern": "stable_or_weak_signal",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 11,
+      "kind": "single_spike",
+      "pattern": "stable_or_weak_signal",
+      "score": 0.23,
+      "cusum": 2.399,
+      "warning": false
+    },
+    {
+      "seed": 11,
+      "kind": "persistent_weak",
+      "pattern": "suspected_physical_loss",
+      "score": 0.314,
+      "cusum": 7.575,
+      "warning": true
+    },
+    {
+      "seed": 11,
+      "kind": "recovery",
+      "pattern": "stable_or_weak_signal",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 11,
+      "kind": "demand_only",
+      "pattern": "demand_surge",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 11,
+      "kind": "billing_only",
+      "pattern": "billing_artifact",
+      "score": 0.0,
+      "cusum": 0.0,
+      "warning": false
+    },
+    {
+      "seed": 11,
+      "kind": "obvious_loss",
+      "pattern": "suspected_physical_loss",
+      "score": 1.0,
+      "cusum": 18.0,
+      "warning": true
+    }
+  ],
+  "note": "Engineered stress fixtures and deterministic seeded simulations, not independent real-world accuracy."
+}

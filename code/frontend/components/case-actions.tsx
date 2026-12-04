@@ -36,9 +36,9 @@ export function CaseActions({ c, onDone }: { c: Case; onDone?: () => void }) {
     <div className="flex flex-col items-end gap-3">
       <div className="flex flex-wrap justify-end gap-2">
         {c.status === "assigned" && <button className={btn} disabled={disabled} onClick={() => send("acknowledge")}>Acknowledge</button>}
-        {c.status !== "closed" && <button className={btn} disabled={disabled} onClick={() => setMode("escalate")}>Escalate…</button>}
-        {c.status !== "closed" && <button className={btn} disabled={disabled} onClick={() => setMode("close")}>Close…</button>}
-        {c.status === "closed" && <button className={btn} disabled={disabled} onClick={() => send("reopen")}>Reopen</button>}
+        {c.status !== "closed" && c.status !== "escalated" && <button className={btn} disabled={disabled} onClick={() => setMode("escalate")}>Escalate…</button>}
+        {(c.status === "in_progress" || c.status === "escalated") && <button className={btn} disabled={disabled} onClick={() => setMode("close")}>Close…</button>}
+
         <button className={btn} disabled={disabled} onClick={() => setMode("note")}>Add note</button>
       </div>
       {mode && (

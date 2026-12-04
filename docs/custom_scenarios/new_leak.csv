@@ -1,0 +1,2 @@
+dma_id,ts,metered_consumption_kl,night_flow_kl_h,inflow_kl,data_quality_flags
+DMA-BRD-005,2025-12-02T00:00:00Z,378,15,500,ok

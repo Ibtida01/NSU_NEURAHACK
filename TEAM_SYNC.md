@@ -1,6 +1,6 @@
 # NeuraHack 2026 — team synchronization and integration handoff
 
-Status: AI/ML v3 standalone; backend/frontend ZIP not received as of this handoff. All dates in the fixtures are simulated UTC in 2025. The hackathon is in 2026. Do not use wall-clock time for fixture freshness.
+Status: AI/ML v4 merged standalone; backend/frontend ZIP not received as of this handoff. All dates in the fixtures are simulated UTC in 2025. The hackathon is in 2026. Do not use wall-clock time for fixture freshness.
 
 ## 1. What the platform does
 
@@ -106,57 +106,41 @@ Live demo suggestion: base -> open top evidence -> human assign/act -> reset -> 
 
 Share this document plus the ZIP. Agree on stack adapter, data revision and clock semantics, scenario/reset isolation, authoritative storage, case endpoints, evidence response size, fallback handling, actual deployed route for load test, and final demo ownership. Send complete frontend/backend ZIP before integration. Do not manually rewrite core algorithms or score fields in frontend. Core v3 is tested standalone; final integration not yet verified. Use `ADVERSARIAL_RESULTS.md` for observed outcomes and limitations.
 
----
+## v4 merged handoff (supersedes earlier v3-only integration recommendations)
 
-## 8. Developer side (Saif) — status and integration plan
+The production authority is still `neura_ai.Engine` (v4). The teammate's `nrw_engine` is retained as an optional read-only second opinion and comparison implementation, not a concurrent ranking authority. See MERGE_REVIEW.md. Do not combine two uncalibrated probabilities or let the auxiliary model bypass freshness, crew, or human review gates.
 
-_Updated 12:10 (2026-12-04, Asia/Dhaka). Branch `saif` on origin. No ZIP needed: everything is in git._
+```python
+from neura_ai.service import IntelligenceService, RevisionConflict
+svc = IntelligenceService(data_dir="Data_Pack")
+queue = svc.rank()                        # compact cached result + revision
+rev = queue["revision"]
+svc.replay("BC", expected=rev)            # one serialized in-process transaction
+queue = svc.rank()
+rev = queue["revision"]
+card = svc.dma_detail("DMA-DHN-003", expected=rev)
+page = svc.report_evidence("DMA-DHN-003", offset=0, limit=100, expected=rev)
+```
 
-### What exists (all on `origin/saif`)
-
-| Area | Where | State |
+| Operation | Python method | Backend responsibility |
 |---|---|---|
-| Backend API | `code/backend/app/` (FastAPI, SQLite) | Working on mock fixtures. Ingest + schema validation + reject log, cases + audit (durable SQLite), scenario batches A–E + INVALID, reset, failure toggles, `/health`, `/metrics` (Prometheus), JSON event log with PII redaction |
-| Frontend | `code/frontend/` (Next.js 15, Tailwind, shadcn) | Command Center (queue + factor bars + assign), Case page `/dma/{id}` (evidence by role, fusion table, alternatives, BN/EN alert, ownership, audit + CSV), Map `/map` (synthetic-data notice, only provided polygons), System Health, Methodology |
-| Deploy | `docker-compose.yml` | `docker compose up --build` verified. Data_Pack mounted from `problem-set/data/Data_Pack` |
-| Load test | `scripts/loadtest.py` → `docs/loadtest/` | `GET /queue`, 50 users × 30 s: ~248 req/s, 0 errors, p95 ~570 ms client / ~4 ms server |
-| Docs | `README.md`, `docs/INTERFACE.md`, `docs/JUDGE_QA.md`, `docs/DEMO_SCRIPT.md`, `docs/REVIEW_CHECKLIST.md` | |
+| Read queue | `rank(compact=True, expected=None)` | Return compact result by default; ETag/revision |
+| Evidence | `dma_detail(dma_id, expected=rev)` | Map unknown DMA to 404 |
+| Report members | `report_evidence(dma_id, offset, limit, expected=rev)` | Pagination, auth; retrieve authorized raw report text separately |
+| Unmapped | `unmapped_evidence(offset, limit, expected=rev)` | Human review workflow |
+| Scenario | `replay('A' or 'BC', expected=rev)` | Role/auth check; persistent transaction and audit |
+| Ingest | `ingest(entity, records, source, expected=rev)` | Payload size limits, schema checks, persistence |
+| Case | `update_work_order(update, actor, expected=rev)` | Derive actor from authenticated user; durable case events |
+| Demo time | `set_clock(timestamp, expected=rev)` | Trusted replay clock only; never client arbitrary time in production |
+| Role fault | `set_disabled_roles([...], expected=rev)` | Admin/demo only |
+| Fault state | `mark_unavailable(reason)` | Call on real dependency failure; do not leak sensitive errors |
+| Recovery | `recover(expected=rev)` | Verify underlying DB/source restored before calling |
+| Reset | `reset(expected=rev)` | Isolated demo session only; never erase production audit |
+| Health | `health()` | Separate liveness, database readiness, and worker health |
+| Audit | `audit()` | Persistent append-only audit and access controls |
 
-### Actual routes (use these, not the illustrative ones in §3)
+Every response has revision metadata. Translate `RevisionConflict` to HTTP 409; refresh client state instead of replaying a stale action blindly. Each successful command increments the service revision (including no-op scenario replays), while failed commands leave the prior revision intact. Revision is process-local; durable multi-worker coordination needs DB transactions or a single writer and externally versioned snapshots. Writes are blocked when stale; `recover` only recomputes the in-memory snapshot and cannot verify external infrastructure. `rank(compact=False)` is diagnostic only, not the regular list endpoint. Evidence page members have a `cluster_intent` rather than a claim about each individual report's meaning. Use `policy_trace`, `hypotheses`, `evidence_refs`, `explanation_banglish` in the drawer. All hypotheses are qualitative, not calibrated probabilities. The service does not persist state across restarts and is not yet wired into the teammate's actual server.
 
-| Your suggestion | Our route |
-|---|---|
-| GET /api/priorities | `GET /queue` (cached snapshot, served from memory, works when DB is down) |
-| GET /api/priorities/{dma}/evidence | `GET /dma/{dma_id}` |
-| POST /api/ingest/{entity} | `POST /ingest/{entity}` (multipart file) |
-| POST /api/scenarios/{id} | `POST /batches/{A..E\|INVALID}/ingest` (BC = ingest B then C, no reset in between) |
-| POST /api/demo/reset | `POST /ops/reset` |
-| POST /api/cases/{wo_id}/transition | `POST /cases/{id}/transition` (`assign`, `acknowledge`, `escalate`, `close`, `reopen`, `note`) |
-| GET /api/cases/{wo_id}/audit | `GET /cases/{id}` (case + audit), `GET /audit/export` |
-| Role failure demo | `POST /ops/roles/{name}`, `POST /ops/fusion`, `POST /ops/db` |
 
-### Integration status (12:26): `nrw_engine` integrated and default
-
-Decision: `engine/nrw_engine` from `origin/daiyan` is integrated as is (no engine code changed). `neura_ai` v3 is not in the repo; if it replaces `nrw_engine`, only `code/backend/app/engine_adapter.py` needs to change.
-
-- Default mode: `USE_MOCK=0`, `ENGINE=nrw`. `USE_MOCK=1` uses static fixtures; empty `ENGINE` loads plug-in role modules.
-- `engine_adapter.py` feeds the engine:
-  - starter data via `load_baseline()` at startup;
-  - `replay(id)` on each scenario batch, and `ingest_invalid_sample()` for INVALID;
-  - `ingest_file` on UI upload;
-  - `apply_work_order_update` whenever a human changes a case status.
-- It maps `rank()` and `dma_detail()` onto our API contract. No score logic is duplicated in the backend or the UI.
-- Role toggles map to `engine.disabled_roles`. "Model unavailable" maps to `engine.force_pipeline_failure`, which switches to the engine's own fallback ranker.
-- After a restart, our persisted DB state is replayed into the fresh engine: ingested batches in order, then human case changes. UI uploads are not replayed yet.
-- **Engine note for the ML team:** `apply_work_order_update` advances the engine clock to `closed_at`. UI closures happen in wall-clock time (2026), which would mark every feed stale. The adapter therefore stamps UI closures at the engine's current data clock. If you change clock handling, tell Saif.
-- Tests:
-  - `code/backend/tests/test_engine.py` covers health, B, C, INVALID, DMA detail, role down, fallback, reset and the closure-clock regression.
-  - `test_api.py` covers mock mode.
-  - The engine's own 28 tests pass on the backend venv.
-- Load test with the engine on: 221.8 req/s, 0 errors, p95 665 ms (`docs/loadtest/results.md`).
-
-### Open questions for the AI teammates
-1. ~~Which engine?~~ `nrw_engine` integrated. If v3 should replace it, push it to a branch.
-2. ~~rapidfuzz~~ pinned `rapidfuzz==3.14.7` in `code/backend/requirements.txt`.
-3. Can you supply `docs/validation.json` (`{"rows": [{"label", "value"}], "note"}`) for the System Health card, and the role paragraphs for the Methodology page?
-4. Confirm: generated history is produced inside the engine (no separate CSV for the backend to load)?
+## V4.1 compatibility update
+Production policy version is 4.1.0. Existing ranking and service interfaces are unchanged. `recent_repairs` is an additive list of recent human-recorded leak repair closures (48-hour display window), with `wo_id`, `closed_at`, `resolution_code`, and `assignee_role`; never interpret it as proof that a new anomaly is impossible. See `FINAL_PEER_REVIEW.md` and `AI_ENGINE_CONTEXT.md` before integration. Freeze the new release using `python verify_engine.py .`. Keep v4.0.0 as rollback, and do not combine source files or run two independent authoritative rankers.

@@ -1,0 +1,13 @@
+{
+  "scope": "local in-process rank() only, not deployed API",
+  "requests": 120,
+  "concurrency": 4,
+  "errors": 0,
+  "elapsed_seconds": 0.975,
+  "throughput_per_second": 123.02,
+  "p50_ms": 18.24,
+  "p95_ms": 98.6,
+  "p99_ms": 161.19,
+  "python": "3.13.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+}

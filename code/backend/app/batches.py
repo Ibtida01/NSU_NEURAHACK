@@ -1,5 +1,7 @@
 """Incoming data batches (scenario files A–E + the invalid-feed test). Each is ingested on its own."""
 import json
+import csv
+import io
 
 from . import config, db, engine_adapter, ingest, pipeline
 from .obs import event
@@ -18,6 +20,9 @@ BATCHES = {
     "E": {"name": "Work order closed; metrics normalize", "expect": "Case closed in audit; rank refresh",
           "files": [("work_order_update", S + "scenario_e_case_closure/work_order_update.json"),
                     ("dma_metrics", S + "scenario_e_case_closure/dma_metrics_normalize.csv")]},
+    "BC": {"name":"Report flood + stale pressure", "expect":"Combined conflicts and degraded feed", "files":[]},
+    "FLOOD_C": {"name":"10,000 adversarial reports + pressure outage", "expect":"Verification only; compact queue and stale feed", "files":[]},
+    "MASS_INVALID": {"name":"5,000 adversarial invalid records", "expect":"Reject all; preserve rank", "files":[]},
     "INVALID": {"name": "Invalid metrics feed", "expect": "All bad rows rejected and logged",
                 "files": [("dma_metrics", "samples/invalid_ingest.csv")]},
 }
@@ -44,12 +49,23 @@ def _view(snapshot) -> dict:
 def run_batch(batch_id: str) -> dict:
     b = BATCHES[batch_id]
     before = _view(pipeline.latest or pipeline.run("baseline"))
-    accepted = rejected = 0
-    for entity, rel in b["files"]:
-        r = ingest.ingest_file(entity, config.DATA_DIR / rel)
-        accepted += r["accepted"]
-        rejected += r["rejected"]
-    engine_adapter.replay(batch_id)
+    if engine_adapter.engine is not None:
+        if batch_id in ("FLOOD_C","MASS_INVALID"):
+            filename="report_flood.jsonl" if batch_id=="FLOOD_C" else "invalid_metrics.jsonl"
+            entity="citizen_reports" if batch_id=="FLOOD_C" else "dma_metrics"
+            rows=[json.loads(x) for x in (config.ROOT/"intelligence/evidence/adversarial"/filename).read_text().splitlines()]
+            if batch_id=="FLOOD_C": engine_adapter.replay("BC")
+            result=engine_adapter.command("ingest",{"entity":entity,"rows":rows,"source":filename})["result"]
+            engine_adapter.project(entity)
+            for error in result["rejected"]: ingest._reject(entity,filename,error["row"]+1,[error["reason"]],{})
+            accepted=result["accepted"];rejected=len(result["rejected"])
+        else:
+            result=engine_adapter.replay(batch_id); accepted=result['accepted']; rejected=result['rejected']
+    else:
+        accepted = rejected = 0
+        for entity, rel in b["files"]:
+            r = ingest.ingest_file(entity, config.DATA_DIR / rel)
+            accepted += r["accepted"]; rejected += r["rejected"]
     after = _view(pipeline.run(f"batch {batch_id}"))
     changes = [{"dma_id": d, "before": before.get(d), "after": after.get(d)}
                for d in sorted(set(before) | set(after)) if before.get(d) != after.get(d)]

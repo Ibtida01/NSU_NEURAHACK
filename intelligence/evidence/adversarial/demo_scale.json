@@ -1,0 +1,108 @@
+{
+  "master": {
+    "accepted": 128,
+    "rejected": [],
+    "unchanged": 0
+  },
+  "metrics": {
+    "accepted": 5504,
+    "rejected": [],
+    "unchanged": 0
+  },
+  "case": "scale",
+  "policy_version": "3.0.0",
+  "as_of": "2025-12-01T18:00:00Z",
+  "dma_count": 136,
+  "auto_dispatch": false,
+  "elapsed_seconds": 0.301,
+  "top_queue": [
+    {
+      "rank": 1,
+      "dma_id": "DMA-GUL-014",
+      "priority_score": 73.37,
+      "confidence": 0.804,
+      "pattern": "suspected_physical_loss",
+      "next_step": "acoustic_survey",
+      "degraded": false,
+      "mode": "normal",
+      "review_required": true
+    },
+    {
+      "rank": 2,
+      "dma_id": "DMA-MDP-007",
+      "priority_score": 60.45,
+      "confidence": 0.738,
+      "pattern": "suspected_physical_loss",
+      "next_step": "acoustic_survey",
+      "degraded": false,
+      "mode": "normal",
+      "review_required": true
+    },
+    {
+      "rank": 3,
+      "dma_id": "DMA-TST-124",
+      "priority_score": 43.58,
+      "confidence": 0.5,
+      "pattern": "suspected_physical_loss",
+      "next_step": "verification",
+      "degraded": false,
+      "mode": "normal",
+      "review_required": true
+    },
+    {
+      "rank": 4,
+      "dma_id": "DMA-TST-120",
+      "priority_score": 43.53,
+      "confidence": 0.5,
+      "pattern": "suspected_physical_loss",
+      "next_step": "verification",
+      "degraded": false,
+      "mode": "normal",
+      "review_required": true
+    },
+    {
+      "rank": 5,
+      "dma_id": "DMA-TST-116",
+      "priority_score": 43.48,
+      "confidence": 0.5,
+      "pattern": "suspected_physical_loss",
+      "next_step": "verification",
+      "degraded": false,
+      "mode": "normal",
+      "review_required": true
+    },
+    {
+      "rank": 6,
+      "dma_id": "DMA-TST-112",
+      "priority_score": 43.45,
+      "confidence": 0.5,
+      "pattern": "suspected_physical_loss",
+      "next_step": "verification",
+      "degraded": false,
+      "mode": "normal",
+      "review_required": true
+    },
+    {
+      "rank": 7,
+      "dma_id": "DMA-TST-108",
+      "priority_score": 43.4,
+      "confidence": 0.5,
+      "pattern": "suspected_physical_loss",
+      "next_step": "verification",
+      "degraded": false,
+      "mode": "normal",
+      "review_required": true
+    },
+    {
+      "rank": 8,
+      "dma_id": "DMA-TST-104",
+      "priority_score": 43.36,
+      "confidence": 0.5,
+      "pattern": "suspected_physical_loss",
+      "next_step": "verification",
+      "degraded": false,
+      "mode": "normal",
+      "review_required": true
+    }
+  ]
+}

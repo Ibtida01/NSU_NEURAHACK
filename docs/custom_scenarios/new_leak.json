@@ -1,0 +1,25 @@
+{
+  "name": "new_leak",
+  "focus": [
+    "DMA-BRD-005"
+  ],
+  "steps": [
+    {
+      "op": "ingest",
+      "entity": "dma_metrics",
+      "csv": "new_leak.csv",
+      "label": "Store new observation (not yet current)"
+    },
+    {
+      "op": "clock",
+      "timestamp": "2025-12-02T01:00:00Z",
+      "checks": [
+        {
+          "dma_id": "DMA-BRD-005",
+          "path": "pattern",
+          "equals": "suspected_physical_loss"
+        }
+      ]
+    }
+  ]
+}

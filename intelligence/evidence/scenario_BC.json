@@ -1,0 +1,1800 @@
+{
+  "snapshot": {
+    "policy_version": "4.1.0",
+    "as_of": "2025-12-01T18:00:00Z",
+    "global_ingest_status": "degraded",
+    "scenarios": [
+      "B",
+      "C"
+    ],
+    "queue": [
+      {
+        "dma_id": "DMA-GUL-014",
+        "name": "Mohammadpur Beribadh",
+        "zone_code": "GUL",
+        "priority_score": 59.73,
+        "confidence": 0.35,
+        "review_required": true,
+        "auto_dispatch": false,
+        "degraded": true,
+        "missing_sources": false,
+        "failed_roles": [],
+        "mode": "degraded",
+        "pattern": "suspected_physical_loss",
+        "next_step": "verification",
+        "factors": {
+          "temporal": 37.136,
+          "hydraulic": 2.31,
+          "citizen": 9.804,
+          "impact": 10.48,
+          "corroboration": 0,
+          "verification": 0,
+          "billing_review": 0
+        },
+        "evidence": {
+          "temporal": {
+            "available": true,
+            "score": 0.844,
+            "observation_ts": "2025-12-01T00:00:00Z",
+            "flags": [
+              "estimated",
+              "ok",
+              "stale"
+            ],
+            "flags_applied_at": "2025-12-01T18:00:00Z",
+            "latest": {
+              "night_flow_kl_h": 21.5,
+              "inflow_kl": 778.0,
+              "metered_consumption_kl": 706.0
+            },
+            "baseline_days": 38,
+            "metric_age_hours": 18.0,
+            "source": "starter",
+            "pattern": "suspected_physical_loss",
+            "night_baseline": 18.212,
+            "night_uplift_pct": 18.06,
+            "night_robust_z": 5.16,
+            "loss_robust_z": 9.27,
+            "apparent_loss_kl_day": 72.0,
+            "baseline_loss_kl_day": 34.09,
+            "excess_apparent_loss_kl_day": 37.91,
+            "baseline_loss_reference_range": [
+              29.9,
+              38.1
+            ],
+            "persistence": 0.5,
+            "positive_cusum": 7.386,
+            "cusum_days": 3,
+            "persistent_change_warning": true,
+            "billing_artifact": false,
+            "demand_surge": false,
+            "baseline_generated_days": 38,
+            "anchor_drift_warning": false,
+            "anchor_night_uplift_pct": 18.06
+          },
+          "hydraulic": {
+            "available": true,
+            "score": 0.11,
+            "degraded": true,
+            "events": [
+              {
+                "event_id": "PE-4401",
+                "sensor_id": "SNS-GUL-14A",
+                "pressure_kpa": 142.0,
+                "observed_at": "2025-12-01T14:00:00Z",
+                "last_live_at": "2025-12-01T14:32:00Z",
+                "last_event_at": "2025-12-01T14:32:00Z",
+                "feed_status": "stale",
+                "severity": "medium",
+                "ended_at": null
+              }
+            ],
+            "sensors": [
+              {
+                "sensor_id": "SNS-GUL-14A",
+                "dma_id": "DMA-GUL-014",
+                "feed_status": "stale",
+                "last_live_at": "2025-12-01T14:32:00Z",
+                "reported_feed_status": "stale"
+              }
+            ],
+            "feed_status": "degraded"
+          },
+          "citizen": {
+            "score": 0.516,
+            "raw_count": 3,
+            "cluster_count": 2,
+            "meaningful_clusters": 2,
+            "channels": [
+              "app",
+              "social"
+            ],
+            "social_evidence_strength": 0.45,
+            "clusters": [
+              {
+                "report_ids": [
+                  "RPT-1001",
+                  "RPT-1003"
+                ],
+                "intent": "low_pressure",
+                "intents": [
+                  "low_pressure",
+                  "no_water"
+                ],
+                "channels": [
+                  "social"
+                ],
+                "members": [
+                  {
+                    "report_id": "RPT-1001",
+                    "mapping": "hint",
+                    "duplicate_reason": null
+                  },
+                  {
+                    "report_id": "RPT-1003",
+                    "mapping": "hint",
+                    "duplicate_reason": "explicit_duplicate"
+                  }
+                ]
+              },
+              {
+                "report_ids": [
+                  "RPT-1002"
+                ],
+                "intent": "low_pressure",
+                "intents": [
+                  "low_pressure"
+                ],
+                "channels": [
+                  "app"
+                ],
+                "members": [
+                  {
+                    "report_id": "RPT-1002",
+                    "mapping": "hint",
+                    "duplicate_reason": null
+                  }
+                ]
+              }
+            ]
+          },
+          "impact": {
+            "score": 0.655,
+            "urgency": 0.7,
+            "criticality": 1.0,
+            "population_est": 42000,
+            "population_factor": 0.646,
+            "loss_factor": 0.253,
+            "work_orders": [
+              {
+                "wo_id": "WO-8831",
+                "dma_id": "DMA-GUL-014",
+                "opened_at": "2025-11-18T08:00:00Z",
+                "type": "suspected_leak",
+                "status": "open",
+                "priority_hint": "high",
+                "sla_hours_remaining": 36.0,
+                "assignee_role": "crew_lead_night",
+                "source": "starter",
+                "age_days": 13.42,
+                "estimated_sla_hours_remaining": 36.0
+              }
+            ],
+            "critical_sites": [
+              {
+                "site_id": "SITE-001",
+                "name": "Mohammadpur Community Clinic",
+                "site_type": "clinic",
+                "dma_id": "DMA-GUL-014",
+                "lat": 23.7551,
+                "lon": 90.3695,
+                "source": "starter"
+              },
+              {
+                "site_id": "SITE-002",
+                "name": "Beribadh Govt Primary School",
+                "site_type": "school",
+                "dma_id": "DMA-GUL-014",
+                "lat": 23.7578,
+                "lon": 90.3672,
+                "source": "starter"
+              }
+            ]
+          }
+        },
+        "quality": {
+          "metric_age_hours": 18.0,
+          "temporal_available": true,
+          "hydraulic_available": true,
+          "pressure_feed_status": "degraded",
+          "night_flow_only": false,
+          "report_conflict": false,
+          "missing_inflow": false,
+          "global_ingest_status": "degraded",
+          "confidence_kind": "uncalibrated_evidence_index"
+        },
+        "caveats": [
+          "Synthetic baseline; confidence is an uncalibrated evidence index, not a probability.",
+          "Degraded feed: retain original readings/timestamps; verify or restore feed before field action."
+        ],
+        "explanation": "Mohammadpur Beribadh: suspected physical loss. Persistent night-flow warning: 3 consecutive days (CUSUM 7.386). Night flow +18.06% against 38-day baseline; apparent loss 72.0 kL/day. Reports in 6h: 3 raw, 2 clusters. Open work orders: 1. Suggested next step: verification; operator review required.",
+        "explanation_bn": "Mohammadpur Beribadh: গত ৬ ঘণ্টায় 3টি অভিযোগ, মিলযুক্ত অভিযোগ একত্র করার পর 2টি দল। রাতের পানিপ্রবাহ বেসলাইনের তুলনায় +18.06%। সেন্সরের তথ্য পুরোনো বা অসম্পূর্ণ; নতুন তথ্য যাচাই করুন। মানব অপারেটরের যাচাই ছাড়া কোনো দল পাঠানো হবে না।",
+        "alternatives": [
+          "verify source readings",
+          "review existing case",
+          "monitor if evidence normalizes"
+        ],
+        "crew_recommendation": null,
+        "rank": 1,
+        "recent_repairs": [],
+        "policy_trace": [
+          {
+            "rule": "weighted_roles",
+            "reason": "Temporal, hydraulic, citizen and impact scores fused; see factors."
+          },
+          {
+            "rule": "degraded",
+            "reason": "Degraded evidence; field recommendation inhibited."
+          },
+          {
+            "rule": "human_review",
+            "reason": "All assignments require explicit operator approval."
+          }
+        ],
+        "evidence_refs": [
+          {
+            "role": "temporal",
+            "entity": "dma_metrics",
+            "id": "DMA-GUL-014@2025-12-01T00:00:00Z",
+            "fields": [
+              "night_flow_kl_h",
+              "inflow_kl",
+              "metered_consumption_kl",
+              "data_quality_flags"
+            ],
+            "observed_at": "2025-12-01T00:00:00Z"
+          },
+          {
+            "role": "hydraulic",
+            "entity": "pressure_events",
+            "id": "PE-4401",
+            "fields": [
+              "pressure_kpa",
+              "severity",
+              "feed_status"
+            ],
+            "observed_at": "2025-12-01T14:00:00Z"
+          },
+          {
+            "role": "impact",
+            "entity": "work_orders",
+            "id": "WO-8831",
+            "fields": [
+              "status",
+              "sla_hours_remaining",
+              "opened_at"
+            ]
+          },
+          {
+            "role": "impact",
+            "entity": "critical_sites",
+            "id": "SITE-001",
+            "fields": [
+              "site_type",
+              "dma_id"
+            ]
+          },
+          {
+            "role": "impact",
+            "entity": "critical_sites",
+            "id": "SITE-002",
+            "fields": [
+              "site_type",
+              "dma_id"
+            ]
+          }
+        ],
+        "hypotheses": [
+          {
+            "hypothesis": "physical_loss",
+            "assessment": "unverified",
+            "basis": "temporal investigation signal; not confirmed"
+          },
+          {
+            "hypothesis": "measurement_or_feed_problem",
+            "assessment": "possible",
+            "basis": "source freshness or coverage caveat"
+          }
+        ],
+        "explanation_banglish": "Mohammadpur Beribadh: 3 ti report, 2 ti cluster. Night flow baseline er tulonay +18.06%. Tathyo purono ba opurno; age jachai korun. age tathyo o obhijog jachai korun. Operator er onumoti chara crew pathano hobe na."
+      },
+      {
+        "dma_id": "DMA-MDP-007",
+        "name": "Mirpur-10 Block A",
+        "zone_code": "MDP",
+        "priority_score": 51.86,
+        "confidence": 0.35,
+        "review_required": true,
+        "auto_dispatch": false,
+        "degraded": true,
+        "missing_sources": false,
+        "failed_roles": [],
+        "mode": "degraded",
+        "pattern": "suspected_physical_loss",
+        "next_step": "verification",
+        "factors": {
+          "temporal": 41.8,
+          "hydraulic": 0.0,
+          "citizen": 0.0,
+          "impact": 10.064,
+          "corroboration": 0,
+          "verification": 0,
+          "billing_review": 0
+        },
+        "evidence": {
+          "temporal": {
+            "available": true,
+            "score": 0.95,
+            "observation_ts": "2025-12-01T00:00:00Z",
+            "flags": [
+              "ok",
+              "stale"
+            ],
+            "flags_applied_at": "2025-12-01T18:00:00Z",
+            "latest": {
+              "night_flow_kl_h": 23.4,
+              "inflow_kl": 715.0,
+              "metered_consumption_kl": 555.0
+            },
+            "baseline_days": 38,
+            "metric_age_hours": 18.0,
+            "source": "starter",
+            "pattern": "suspected_physical_loss",
+            "night_baseline": 14.903,
+            "night_uplift_pct": 57.02,
+            "night_robust_z": 16.29,
+            "loss_robust_z": 37.55,
+            "apparent_loss_kl_day": 160.0,
+            "baseline_loss_kl_day": 9.8,
+            "excess_apparent_loss_kl_day": 150.2,
+            "baseline_loss_reference_range": [
+              8.79,
+              11.25
+            ],
+            "persistence": 0.5,
+            "positive_cusum": 9.069,
+            "cusum_days": 3,
+            "persistent_change_warning": true,
+            "billing_artifact": false,
+            "demand_surge": false,
+            "baseline_generated_days": 38,
+            "anchor_drift_warning": false,
+            "anchor_night_uplift_pct": 57.02
+          },
+          "hydraulic": {
+            "available": true,
+            "score": 0.0,
+            "degraded": true,
+            "events": [
+              {
+                "event_id": "PE-4402",
+                "sensor_id": "SNS-MDP-07B",
+                "pressure_kpa": 128.0,
+                "observed_at": "2025-11-30T18:00:00Z",
+                "last_live_at": "2025-12-01T10:05:00Z",
+                "last_event_at": "2025-12-01T10:05:00Z",
+                "feed_status": "offline",
+                "severity": "high",
+                "ended_at": "2025-11-30T22:00:00Z"
+              }
+            ],
+            "sensors": [
+              {
+                "sensor_id": "SNS-MDP-07B",
+                "dma_id": "DMA-MDP-007",
+                "feed_status": "offline",
+                "last_live_at": "2025-12-01T10:05:00Z",
+                "reported_feed_status": "offline"
+              }
+            ],
+            "feed_status": "degraded"
+          },
+          "citizen": {
+            "score": 0,
+            "raw_count": 0,
+            "cluster_count": 0,
+            "meaningful_clusters": 0,
+            "channels": [],
+            "clusters": []
+          },
+          "impact": {
+            "score": 0.629,
+            "urgency": 0.4,
+            "criticality": 0.45,
+            "population_est": 55000,
+            "population_factor": 0.846,
+            "loss_factor": 1.0,
+            "work_orders": [
+              {
+                "wo_id": "WO-9012",
+                "dma_id": "DMA-MDP-007",
+                "opened_at": "2025-11-25T10:00:00Z",
+                "type": "pressure_survey",
+                "status": "assigned",
+                "priority_hint": "medium",
+                "sla_hours_remaining": 72.0,
+                "assignee_role": "zone_engineer_mirpur",
+                "source": "starter",
+                "age_days": 6.33,
+                "estimated_sla_hours_remaining": 72.0
+              }
+            ],
+            "critical_sites": [
+              {
+                "site_id": "SITE-004",
+                "name": "Mirpur-10 High School",
+                "site_type": "school",
+                "dma_id": "DMA-MDP-007",
+                "lat": 23.8075,
+                "lon": 90.3675,
+                "source": "starter"
+              }
+            ]
+          }
+        },
+        "quality": {
+          "metric_age_hours": 18.0,
+          "temporal_available": true,
+          "hydraulic_available": true,
+          "pressure_feed_status": "degraded",
+          "night_flow_only": false,
+          "report_conflict": false,
+          "missing_inflow": false,
+          "global_ingest_status": "degraded",
+          "confidence_kind": "uncalibrated_evidence_index"
+        },
+        "caveats": [
+          "Synthetic baseline; confidence is an uncalibrated evidence index, not a probability.",
+          "Degraded feed: retain original readings/timestamps; verify or restore feed before field action."
+        ],
+        "explanation": "Mirpur-10 Block A: suspected physical loss. Persistent night-flow warning: 3 consecutive days (CUSUM 9.069). Night flow +57.02% against 38-day baseline; apparent loss 160.0 kL/day. Reports in 6h: 0 raw, 0 clusters. Open work orders: 1. Suggested next step: verification; operator review required.",
+        "explanation_bn": "Mirpur-10 Block A: গত ৬ ঘণ্টায় 0টি অভিযোগ, মিলযুক্ত অভিযোগ একত্র করার পর 0টি দল। রাতের পানিপ্রবাহ বেসলাইনের তুলনায় +57.02%। সেন্সরের তথ্য পুরোনো বা অসম্পূর্ণ; নতুন তথ্য যাচাই করুন। মানব অপারেটরের যাচাই ছাড়া কোনো দল পাঠানো হবে না।",
+        "alternatives": [
+          "verify source readings",
+          "review existing case",
+          "monitor if evidence normalizes"
+        ],
+        "crew_recommendation": null,
+        "rank": 2,
+        "recent_repairs": [],
+        "policy_trace": [
+          {
+            "rule": "weighted_roles",
+            "reason": "Temporal, hydraulic, citizen and impact scores fused; see factors."
+          },
+          {
+            "rule": "degraded",
+            "reason": "Degraded evidence; field recommendation inhibited."
+          },
+          {
+            "rule": "human_review",
+            "reason": "All assignments require explicit operator approval."
+          }
+        ],
+        "evidence_refs": [
+          {
+            "role": "temporal",
+            "entity": "dma_metrics",
+            "id": "DMA-MDP-007@2025-12-01T00:00:00Z",
+            "fields": [
+              "night_flow_kl_h",
+              "inflow_kl",
+              "metered_consumption_kl",
+              "data_quality_flags"
+            ],
+            "observed_at": "2025-12-01T00:00:00Z"
+          },
+          {
+            "role": "hydraulic",
+            "entity": "pressure_events",
+            "id": "PE-4402",
+            "fields": [
+              "pressure_kpa",
+              "severity",
+              "feed_status"
+            ],
+            "observed_at": "2025-11-30T18:00:00Z"
+          },
+          {
+            "role": "impact",
+            "entity": "work_orders",
+            "id": "WO-9012",
+            "fields": [
+              "status",
+              "sla_hours_remaining",
+              "opened_at"
+            ]
+          },
+          {
+            "role": "impact",
+            "entity": "critical_sites",
+            "id": "SITE-004",
+            "fields": [
+              "site_type",
+              "dma_id"
+            ]
+          }
+        ],
+        "hypotheses": [
+          {
+            "hypothesis": "physical_loss",
+            "assessment": "unverified",
+            "basis": "temporal investigation signal; not confirmed"
+          },
+          {
+            "hypothesis": "measurement_or_feed_problem",
+            "assessment": "possible",
+            "basis": "source freshness or coverage caveat"
+          }
+        ],
+        "explanation_banglish": "Mirpur-10 Block A: 0 ti report, 0 ti cluster. Night flow baseline er tulonay +57.02%. Tathyo purono ba opurno; age jachai korun. age tathyo o obhijog jachai korun. Operator er onumoti chara crew pathano hobe na."
+      },
+      {
+        "dma_id": "DMA-DHN-003",
+        "name": "Dhanmondi Rd 27 West",
+        "zone_code": "DHN",
+        "priority_score": 29.79,
+        "confidence": 0.42,
+        "review_required": true,
+        "auto_dispatch": false,
+        "degraded": false,
+        "missing_sources": false,
+        "failed_roles": [],
+        "mode": "normal",
+        "pattern": "report_only_conflict",
+        "next_step": "verification",
+        "factors": {
+          "temporal": 0.0,
+          "hydraulic": 0.777,
+          "citizen": 13.414,
+          "impact": 4.304,
+          "corroboration": 0,
+          "verification": 11.296,
+          "billing_review": 0
+        },
+        "evidence": {
+          "temporal": {
+            "available": true,
+            "score": 0.0,
+            "observation_ts": "2025-12-01T18:00:00Z",
+            "flags": [
+              "ok"
+            ],
+            "flags_applied_at": null,
+            "latest": {
+              "night_flow_kl_h": 12.4,
+              "inflow_kl": 391.5,
+              "metered_consumption_kl": 382.0
+            },
+            "baseline_days": 39,
+            "metric_age_hours": 0.0,
+            "source": "scenario_B",
+            "pattern": "stable_or_weak_signal",
+            "night_baseline": 12.366,
+            "night_uplift_pct": 0.27,
+            "night_robust_z": 0.08,
+            "loss_robust_z": -0.12,
+            "apparent_loss_kl_day": 9.5,
+            "baseline_loss_kl_day": 9.98,
+            "excess_apparent_loss_kl_day": 0,
+            "baseline_loss_reference_range": [
+              8.91,
+              11.0
+            ],
+            "persistence": 0.0,
+            "positive_cusum": 0.0,
+            "cusum_days": 0,
+            "persistent_change_warning": false,
+            "billing_artifact": false,
+            "demand_surge": false,
+            "baseline_generated_days": 39,
+            "anchor_drift_warning": false,
+            "anchor_night_uplift_pct": 0.27
+          },
+          "hydraulic": {
+            "available": true,
+            "score": 0.037,
+            "degraded": false,
+            "events": [
+              {
+                "event_id": "PE-4403",
+                "sensor_id": "SNS-DHN-03",
+                "pressure_kpa": 155.0,
+                "observed_at": "2025-11-30T08:00:00Z",
+                "last_live_at": "2025-12-01T18:00:00Z",
+                "last_event_at": "2025-12-01T18:00:00Z",
+                "feed_status": "live",
+                "severity": "low",
+                "ended_at": "2025-11-30T10:00:00Z"
+              }
+            ],
+            "sensors": [
+              {
+                "sensor_id": "SNS-DHN-03",
+                "dma_id": "DMA-DHN-003",
+                "feed_status": "live",
+                "last_live_at": "2025-12-01T18:00:00Z",
+                "reported_feed_status": "live"
+              }
+            ],
+            "feed_status": "live_or_last_event"
+          },
+          "citizen": {
+            "score": 0.706,
+            "raw_count": 10,
+            "cluster_count": 4,
+            "meaningful_clusters": 3,
+            "channels": [
+              "app",
+              "call_center",
+              "social"
+            ],
+            "social_evidence_strength": 0.45,
+            "clusters": [
+              {
+                "report_ids": [
+                  "RPT-B-0001",
+                  "RPT-B-0002",
+                  "RPT-B-0003",
+                  "RPT-B-0005",
+                  "RPT-B-0006",
+                  "RPT-B-0008",
+                  "RPT-B-0010"
+                ],
+                "intent": "no_water",
+                "intents": [
+                  "no_water"
+                ],
+                "channels": [
+                  "social"
+                ],
+                "members": [
+                  {
+                    "report_id": "RPT-B-0001",
+                    "mapping": "hint",
+                    "duplicate_reason": null
+                  },
+                  {
+                    "report_id": "RPT-B-0002",
+                    "mapping": "hint",
+                    "duplicate_reason": "explicit_duplicate"
+                  },
+                  {
+                    "report_id": "RPT-B-0003",
+                    "mapping": "hint",
+                    "duplicate_reason": "explicit_duplicate"
+                  },
+                  {
+                    "report_id": "RPT-B-0005",
+                    "mapping": "gazetteer",
+                    "duplicate_reason": "same_channel_intent_time_cluster"
+                  },
+                  {
+                    "report_id": "RPT-B-0006",
+                    "mapping": "hint",
+                    "duplicate_reason": "same_channel_intent_time_cluster"
+                  },
+                  {
+                    "report_id": "RPT-B-0008",
+                    "mapping": "hint",
+                    "duplicate_reason": "explicit_duplicate"
+                  },
+                  {
+                    "report_id": "RPT-B-0010",
+                    "mapping": "hint",
+                    "duplicate_reason": "explicit_duplicate"
+                  }
+                ]
+              },
+              {
+                "report_ids": [
+                  "RPT-B-0004"
+                ],
+                "intent": "low_pressure",
+                "intents": [
+                  "low_pressure"
+                ],
+                "channels": [
+                  "app"
+                ],
+                "members": [
+                  {
+                    "report_id": "RPT-B-0004",
+                    "mapping": "hint",
+                    "duplicate_reason": null
+                  }
+                ]
+              },
+              {
+                "report_ids": [
+                  "RPT-B-0007"
+                ],
+                "intent": "low_pressure",
+                "intents": [
+                  "low_pressure"
+                ],
+                "channels": [
+                  "call_center"
+                ],
+                "members": [
+                  {
+                    "report_id": "RPT-B-0007",
+                    "mapping": "gazetteer",
+                    "duplicate_reason": null
+                  }
+                ]
+              },
+              {
+                "report_ids": [
+                  "RPT-B-0009"
+                ],
+                "intent": "unclear",
+                "intents": [],
+                "channels": [
+                  "social"
+                ],
+                "members": [
+                  {
+                    "report_id": "RPT-B-0009",
+                    "mapping": "gazetteer",
+                    "duplicate_reason": null
+                  }
+                ]
+              }
+            ]
+          },
+          "impact": {
+            "score": 0.269,
+            "urgency": 0.101,
+            "criticality": 0.65,
+            "population_est": 31000,
+            "population_factor": 0.477,
+            "loss_factor": 0.0,
+            "work_orders": [
+              {
+                "wo_id": "WO-9100",
+                "dma_id": "DMA-DHN-003",
+                "opened_at": "2025-11-29T14:00:00Z",
+                "type": "meter_audit",
+                "status": "open",
+                "priority_hint": "low",
+                "sla_hours_remaining": 120.0,
+                "assignee_role": null,
+                "source": "starter",
+                "age_days": 2.17,
+                "estimated_sla_hours_remaining": 120.0
+              }
+            ],
+            "critical_sites": [
+              {
+                "site_id": "SITE-003",
+                "name": "Dhanmondi Diagnostic Center",
+                "site_type": "clinic",
+                "dma_id": "DMA-DHN-003",
+                "lat": 23.745,
+                "lon": 90.381,
+                "source": "starter"
+              }
+            ]
+          }
+        },
+        "quality": {
+          "metric_age_hours": 0.0,
+          "temporal_available": true,
+          "hydraulic_available": true,
+          "pressure_feed_status": "live_or_last_event",
+          "night_flow_only": false,
+          "report_conflict": true,
+          "missing_inflow": false,
+          "global_ingest_status": "degraded",
+          "confidence_kind": "uncalibrated_evidence_index"
+        },
+        "caveats": [
+          "Synthetic baseline; confidence is an uncalibrated evidence index, not a probability.",
+          "Reports rose without corroborating DMA/hydraulic evidence; verify independently."
+        ],
+        "explanation": "Dhanmondi Rd 27 West: report only conflict. Night flow +0.27% against 39-day baseline; apparent loss 9.5 kL/day. Reports in 6h: 10 raw, 4 clusters. Open work orders: 1. Suggested next step: verification; operator review required.",
+        "explanation_bn": "Dhanmondi Rd 27 West: গত ৬ ঘণ্টায় 10টি অভিযোগ, মিলযুক্ত অভিযোগ একত্র করার পর 4টি দল। রাতের পানিপ্রবাহ বেসলাইনের তুলনায় +0.27%। অভিযোগের সঙ্গে পরিমাপের মিল নেই; আগে যাচাই প্রয়োজন। মানব অপারেটরের যাচাই ছাড়া কোনো দল পাঠানো হবে না।",
+        "alternatives": [
+          "verify source readings",
+          "review existing case",
+          "monitor if evidence normalizes"
+        ],
+        "crew_recommendation": null,
+        "rank": 3,
+        "recent_repairs": [],
+        "policy_trace": [
+          {
+            "rule": "weighted_roles",
+            "reason": "Temporal, hydraulic, citizen and impact scores fused; see factors."
+          },
+          {
+            "rule": "report_conflict",
+            "reason": "Reports and measurements disagree."
+          },
+          {
+            "rule": "human_review",
+            "reason": "All assignments require explicit operator approval."
+          }
+        ],
+        "evidence_refs": [
+          {
+            "role": "temporal",
+            "entity": "dma_metrics",
+            "id": "DMA-DHN-003@2025-12-01T18:00:00Z",
+            "fields": [
+              "night_flow_kl_h",
+              "inflow_kl",
+              "metered_consumption_kl",
+              "data_quality_flags"
+            ],
+            "observed_at": "2025-12-01T18:00:00Z"
+          },
+          {
+            "role": "hydraulic",
+            "entity": "pressure_events",
+            "id": "PE-4403",
+            "fields": [
+              "pressure_kpa",
+              "severity",
+              "feed_status"
+            ],
+            "observed_at": "2025-11-30T08:00:00Z"
+          },
+          {
+            "role": "impact",
+            "entity": "work_orders",
+            "id": "WO-9100",
+            "fields": [
+              "status",
+              "sla_hours_remaining",
+              "opened_at"
+            ]
+          },
+          {
+            "role": "impact",
+            "entity": "critical_sites",
+            "id": "SITE-003",
+            "fields": [
+              "site_type",
+              "dma_id"
+            ]
+          }
+        ],
+        "hypotheses": [
+          {
+            "hypothesis": "local_service_problem_or_correlated_reports",
+            "assessment": "possible",
+            "basis": "reports not corroborated by current measurements"
+          }
+        ],
+        "explanation_banglish": "Dhanmondi Rd 27 West: 10 ti report, 4 ti cluster. Night flow baseline er tulonay +0.27%. Report er sathe meter er tathyo milche na. age tathyo o obhijog jachai korun. Operator er onumoti chara crew pathano hobe na."
+      },
+      {
+        "dma_id": "DMA-JTR-002",
+        "name": "Jatrabari Kadamtali",
+        "zone_code": "JTR",
+        "priority_score": 9.09,
+        "confidence": 0.4,
+        "review_required": true,
+        "auto_dispatch": false,
+        "degraded": false,
+        "missing_sources": true,
+        "failed_roles": [],
+        "mode": "normal",
+        "pattern": "open_work_review",
+        "next_step": "case_review",
+        "factors": {
+          "temporal": 0.0,
+          "hydraulic": 0.0,
+          "citizen": 0.0,
+          "impact": 9.088,
+          "corroboration": 0,
+          "verification": 0,
+          "billing_review": 0
+        },
+        "evidence": {
+          "temporal": {
+            "available": true,
+            "score": 0.0,
+            "observation_ts": "2025-12-01T00:00:00Z",
+            "flags": [
+              "ok"
+            ],
+            "flags_applied_at": null,
+            "latest": {
+              "night_flow_kl_h": 14.1,
+              "inflow_kl": 460.0,
+              "metered_consumption_kl": 445.0
+            },
+            "baseline_days": 38,
+            "metric_age_hours": 18.0,
+            "source": "starter",
+            "pattern": "stable_or_weak_signal",
+            "night_baseline": 14.167,
+            "night_uplift_pct": -0.47,
+            "night_robust_z": -0.14,
+            "loss_robust_z": -0.05,
+            "apparent_loss_kl_day": 15.0,
+            "baseline_loss_kl_day": 15.2,
+            "excess_apparent_loss_kl_day": 0,
+            "baseline_loss_reference_range": [
+              13.72,
+              17.18
+            ],
+            "persistence": 0.0,
+            "positive_cusum": 0.0,
+            "cusum_days": 0,
+            "persistent_change_warning": false,
+            "billing_artifact": false,
+            "demand_surge": false,
+            "baseline_generated_days": 38,
+            "anchor_drift_warning": false,
+            "anchor_night_uplift_pct": -0.47
+          },
+          "hydraulic": {
+            "available": false,
+            "score": 0,
+            "degraded": false,
+            "events": [],
+            "sensors": [],
+            "feed_status": "missing"
+          },
+          "citizen": {
+            "score": 0,
+            "raw_count": 0,
+            "cluster_count": 0,
+            "meaningful_clusters": 0,
+            "channels": [],
+            "clusters": []
+          },
+          "impact": {
+            "score": 0.568,
+            "urgency": 0.6,
+            "criticality": 1.0,
+            "population_est": 47000,
+            "population_factor": 0.723,
+            "loss_factor": 0.0,
+            "work_orders": [
+              {
+                "wo_id": "WO-9155",
+                "dma_id": "DMA-JTR-002",
+                "opened_at": "2025-11-30T06:00:00Z",
+                "type": "suspected_leak",
+                "status": "open",
+                "priority_hint": "medium",
+                "sla_hours_remaining": 48.0,
+                "assignee_role": null,
+                "source": "starter",
+                "age_days": 1.5,
+                "estimated_sla_hours_remaining": 48.0
+              }
+            ],
+            "critical_sites": [
+              {
+                "site_id": "SITE-005",
+                "name": "Jatrabari General Hospital",
+                "site_type": "hospital",
+                "dma_id": "DMA-JTR-002",
+                "lat": 23.711,
+                "lon": 90.442,
+                "source": "starter"
+              }
+            ]
+          }
+        },
+        "quality": {
+          "metric_age_hours": 18.0,
+          "temporal_available": true,
+          "hydraulic_available": false,
+          "pressure_feed_status": "missing",
+          "night_flow_only": false,
+          "report_conflict": false,
+          "missing_inflow": false,
+          "global_ingest_status": "degraded",
+          "confidence_kind": "uncalibrated_evidence_index"
+        },
+        "caveats": [
+          "Synthetic baseline; confidence is an uncalibrated evidence index, not a probability.",
+          "At least one metric or pressure source is missing."
+        ],
+        "explanation": "Jatrabari Kadamtali: open work review. Night flow -0.47% against 38-day baseline; apparent loss 15.0 kL/day. Reports in 6h: 0 raw, 0 clusters. Open work orders: 1. Suggested next step: case review; operator review required.",
+        "explanation_bn": "Jatrabari Kadamtali: গত ৬ ঘণ্টায় 0টি অভিযোগ, মিলযুক্ত অভিযোগ একত্র করার পর 0টি দল। রাতের পানিপ্রবাহ বেসলাইনের তুলনায় -0.47%। মানব অপারেটরের যাচাই ছাড়া কোনো দল পাঠানো হবে না।",
+        "alternatives": [
+          "verify source readings",
+          "review existing case",
+          "monitor if evidence normalizes"
+        ],
+        "crew_recommendation": null,
+        "rank": 4,
+        "recent_repairs": [],
+        "policy_trace": [
+          {
+            "rule": "weighted_roles",
+            "reason": "Temporal, hydraulic, citizen and impact scores fused; see factors."
+          },
+          {
+            "rule": "missing_sources",
+            "reason": "Source coverage incomplete."
+          },
+          {
+            "rule": "human_review",
+            "reason": "All assignments require explicit operator approval."
+          }
+        ],
+        "evidence_refs": [
+          {
+            "role": "temporal",
+            "entity": "dma_metrics",
+            "id": "DMA-JTR-002@2025-12-01T00:00:00Z",
+            "fields": [
+              "night_flow_kl_h",
+              "inflow_kl",
+              "metered_consumption_kl",
+              "data_quality_flags"
+            ],
+            "observed_at": "2025-12-01T00:00:00Z"
+          },
+          {
+            "role": "impact",
+            "entity": "work_orders",
+            "id": "WO-9155",
+            "fields": [
+              "status",
+              "sla_hours_remaining",
+              "opened_at"
+            ]
+          },
+          {
+            "role": "impact",
+            "entity": "critical_sites",
+            "id": "SITE-005",
+            "fields": [
+              "site_type",
+              "dma_id"
+            ]
+          }
+        ],
+        "hypotheses": [
+          {
+            "hypothesis": "measurement_or_feed_problem",
+            "assessment": "possible",
+            "basis": "source freshness or coverage caveat"
+          }
+        ],
+        "explanation_banglish": "Jatrabari Kadamtali: 0 ti report, 0 ti cluster. Night flow baseline er tulonay -0.47%. Tathyo purono ba opurno; age jachai korun. khola case porjalochona korun. Operator er onumoti chara crew pathano hobe na."
+      },
+      {
+        "dma_id": "DMA-MDP-019",
+        "name": "Mirpur-12 Pallabi",
+        "zone_code": "MDP",
+        "priority_score": 2.26,
+        "confidence": 0.4,
+        "review_required": true,
+        "auto_dispatch": false,
+        "degraded": false,
+        "missing_sources": true,
+        "failed_roles": [],
+        "mode": "normal",
+        "pattern": "stable_or_weak_signal",
+        "next_step": "monitor",
+        "factors": {
+          "temporal": 0.0,
+          "hydraulic": 0.0,
+          "citizen": 0.0,
+          "impact": 2.256,
+          "corroboration": 0,
+          "verification": 0,
+          "billing_review": 0
+        },
+        "evidence": {
+          "temporal": {
+            "available": true,
+            "score": 0.0,
+            "observation_ts": "2025-12-01T00:00:00Z",
+            "flags": [
+              "ok"
+            ],
+            "flags_applied_at": null,
+            "latest": {
+              "night_flow_kl_h": 16.2,
+              "inflow_kl": 600.0,
+              "metered_consumption_kl": 590.0
+            },
+            "baseline_days": 38,
+            "metric_age_hours": 18.0,
+            "source": "starter",
+            "pattern": "stable_or_weak_signal",
+            "night_baseline": 16.279,
+            "night_uplift_pct": -0.49,
+            "night_robust_z": -0.14,
+            "loss_robust_z": 0.08,
+            "apparent_loss_kl_day": 10.0,
+            "baseline_loss_kl_day": 9.69,
+            "excess_apparent_loss_kl_day": 0.31,
+            "baseline_loss_reference_range": [
+              8.48,
+              10.85
+            ],
+            "persistence": 0.0,
+            "positive_cusum": 0.0,
+            "cusum_days": 0,
+            "persistent_change_warning": false,
+            "billing_artifact": false,
+            "demand_surge": false,
+            "baseline_generated_days": 38,
+            "anchor_drift_warning": false,
+            "anchor_night_uplift_pct": -0.49
+          },
+          "hydraulic": {
+            "available": false,
+            "score": 0,
+            "degraded": false,
+            "events": [],
+            "sensors": [],
+            "feed_status": "missing"
+          },
+          "citizen": {
+            "score": 0,
+            "raw_count": 0,
+            "cluster_count": 0,
+            "meaningful_clusters": 0,
+            "channels": [],
+            "clusters": []
+          },
+          "impact": {
+            "score": 0.141,
+            "urgency": 0,
+            "criticality": 0.0,
+            "population_est": 61000,
+            "population_factor": 0.938,
+            "loss_factor": 0.002,
+            "work_orders": [],
+            "critical_sites": []
+          }
+        },
+        "quality": {
+          "metric_age_hours": 18.0,
+          "temporal_available": true,
+          "hydraulic_available": false,
+          "pressure_feed_status": "missing",
+          "night_flow_only": false,
+          "report_conflict": false,
+          "missing_inflow": false,
+          "global_ingest_status": "degraded",
+          "confidence_kind": "uncalibrated_evidence_index"
+        },
+        "caveats": [
+          "Synthetic baseline; confidence is an uncalibrated evidence index, not a probability.",
+          "At least one metric or pressure source is missing."
+        ],
+        "explanation": "Mirpur-12 Pallabi: stable or weak signal. Night flow -0.49% against 38-day baseline; apparent loss 10.0 kL/day. Reports in 6h: 0 raw, 0 clusters. Open work orders: 0. Suggested next step: monitor; operator review required.",
+        "explanation_bn": "Mirpur-12 Pallabi: গত ৬ ঘণ্টায় 0টি অভিযোগ, মিলযুক্ত অভিযোগ একত্র করার পর 0টি দল। রাতের পানিপ্রবাহ বেসলাইনের তুলনায় -0.49%। মানব অপারেটরের যাচাই ছাড়া কোনো দল পাঠানো হবে না।",
+        "alternatives": [
+          "verify source readings",
+          "review existing case",
+          "monitor if evidence normalizes"
+        ],
+        "crew_recommendation": null,
+        "rank": 5,
+        "recent_repairs": [],
+        "policy_trace": [
+          {
+            "rule": "weighted_roles",
+            "reason": "Temporal, hydraulic, citizen and impact scores fused; see factors."
+          },
+          {
+            "rule": "missing_sources",
+            "reason": "Source coverage incomplete."
+          },
+          {
+            "rule": "human_review",
+            "reason": "All assignments require explicit operator approval."
+          }
+        ],
+        "evidence_refs": [
+          {
+            "role": "temporal",
+            "entity": "dma_metrics",
+            "id": "DMA-MDP-019@2025-12-01T00:00:00Z",
+            "fields": [
+              "night_flow_kl_h",
+              "inflow_kl",
+              "metered_consumption_kl",
+              "data_quality_flags"
+            ],
+            "observed_at": "2025-12-01T00:00:00Z"
+          }
+        ],
+        "hypotheses": [
+          {
+            "hypothesis": "measurement_or_feed_problem",
+            "assessment": "possible",
+            "basis": "source freshness or coverage caveat"
+          }
+        ],
+        "explanation_banglish": "Mirpur-12 Pallabi: 0 ti report, 0 ti cluster. Night flow baseline er tulonay -0.49%. Tathyo purono ba opurno; age jachai korun. porjobekkhon chalie jan. Operator er onumoti chara crew pathano hobe na."
+      },
+      {
+        "dma_id": "DMA-UTT-011",
+        "name": "Uttara Sector 7",
+        "zone_code": "UTT",
+        "priority_score": 1.41,
+        "confidence": 0.4,
+        "review_required": true,
+        "auto_dispatch": false,
+        "degraded": false,
+        "missing_sources": true,
+        "failed_roles": [],
+        "mode": "normal",
+        "pattern": "stable_or_weak_signal",
+        "next_step": "monitor",
+        "factors": {
+          "temporal": 0.0,
+          "hydraulic": 0.0,
+          "citizen": 0.0,
+          "impact": 1.408,
+          "corroboration": 0,
+          "verification": 0,
+          "billing_review": 0
+        },
+        "evidence": {
+          "temporal": {
+            "available": true,
+            "score": 0.0,
+            "observation_ts": "2025-12-01T00:00:00Z",
+            "flags": [
+              "ok"
+            ],
+            "flags_applied_at": null,
+            "latest": {
+              "night_flow_kl_h": 11.2,
+              "inflow_kl": 405.0,
+              "metered_consumption_kl": 398.0
+            },
+            "baseline_days": 38,
+            "metric_age_hours": 18.0,
+            "source": "starter",
+            "pattern": "stable_or_weak_signal",
+            "night_baseline": 11.141,
+            "night_uplift_pct": 0.53,
+            "night_robust_z": 0.15,
+            "loss_robust_z": -0.01,
+            "apparent_loss_kl_day": 7.0,
+            "baseline_loss_kl_day": 7.04,
+            "excess_apparent_loss_kl_day": 0,
+            "baseline_loss_reference_range": [
+              6.33,
+              7.99
+            ],
+            "persistence": 0.0,
+            "positive_cusum": 0.0,
+            "cusum_days": 0,
+            "persistent_change_warning": false,
+            "billing_artifact": false,
+            "demand_surge": false,
+            "baseline_generated_days": 38,
+            "anchor_drift_warning": false,
+            "anchor_night_uplift_pct": 0.53
+          },
+          "hydraulic": {
+            "available": false,
+            "score": 0,
+            "degraded": false,
+            "events": [],
+            "sensors": [],
+            "feed_status": "missing"
+          },
+          "citizen": {
+            "score": 0,
+            "raw_count": 0,
+            "cluster_count": 0,
+            "meaningful_clusters": 0,
+            "channels": [],
+            "clusters": []
+          },
+          "impact": {
+            "score": 0.088,
+            "urgency": 0,
+            "criticality": 0.0,
+            "population_est": 38000,
+            "population_factor": 0.585,
+            "loss_factor": 0.0,
+            "work_orders": [],
+            "critical_sites": []
+          }
+        },
+        "quality": {
+          "metric_age_hours": 18.0,
+          "temporal_available": true,
+          "hydraulic_available": false,
+          "pressure_feed_status": "missing",
+          "night_flow_only": false,
+          "report_conflict": false,
+          "missing_inflow": false,
+          "global_ingest_status": "degraded",
+          "confidence_kind": "uncalibrated_evidence_index"
+        },
+        "caveats": [
+          "Synthetic baseline; confidence is an uncalibrated evidence index, not a probability.",
+          "At least one metric or pressure source is missing."
+        ],
+        "explanation": "Uttara Sector 7: stable or weak signal. Night flow +0.53% against 38-day baseline; apparent loss 7.0 kL/day. Reports in 6h: 0 raw, 0 clusters. Open work orders: 0. Suggested next step: monitor; operator review required.",
+        "explanation_bn": "Uttara Sector 7: গত ৬ ঘণ্টায় 0টি অভিযোগ, মিলযুক্ত অভিযোগ একত্র করার পর 0টি দল। রাতের পানিপ্রবাহ বেসলাইনের তুলনায় +0.53%। মানব অপারেটরের যাচাই ছাড়া কোনো দল পাঠানো হবে না।",
+        "alternatives": [
+          "verify source readings",
+          "review existing case",
+          "monitor if evidence normalizes"
+        ],
+        "crew_recommendation": null,
+        "rank": 6,
+        "recent_repairs": [],
+        "policy_trace": [
+          {
+            "rule": "weighted_roles",
+            "reason": "Temporal, hydraulic, citizen and impact scores fused; see factors."
+          },
+          {
+            "rule": "missing_sources",
+            "reason": "Source coverage incomplete."
+          },
+          {
+            "rule": "human_review",
+            "reason": "All assignments require explicit operator approval."
+          }
+        ],
+        "evidence_refs": [
+          {
+            "role": "temporal",
+            "entity": "dma_metrics",
+            "id": "DMA-UTT-011@2025-12-01T00:00:00Z",
+            "fields": [
+              "night_flow_kl_h",
+              "inflow_kl",
+              "metered_consumption_kl",
+              "data_quality_flags"
+            ],
+            "observed_at": "2025-12-01T00:00:00Z"
+          }
+        ],
+        "hypotheses": [
+          {
+            "hypothesis": "measurement_or_feed_problem",
+            "assessment": "possible",
+            "basis": "source freshness or coverage caveat"
+          }
+        ],
+        "explanation_banglish": "Uttara Sector 7: 0 ti report, 0 ti cluster. Night flow baseline er tulonay +0.53%. Tathyo purono ba opurno; age jachai korun. porjobekkhon chalie jan. Operator er onumoti chara crew pathano hobe na."
+      },
+      {
+        "dma_id": "DMA-BRD-005",
+        "name": "Johnson Road",
+        "zone_code": "BRD",
+        "priority_score": 1.09,
+        "confidence": 0.4,
+        "review_required": true,
+        "auto_dispatch": false,
+        "degraded": false,
+        "missing_sources": true,
+        "failed_roles": [],
+        "mode": "normal",
+        "pattern": "stable_or_weak_signal",
+        "next_step": "monitor",
+        "factors": {
+          "temporal": 0.0,
+          "hydraulic": 0.0,
+          "citizen": 0.0,
+          "impact": 1.088,
+          "corroboration": 0,
+          "verification": 0,
+          "billing_review": 0
+        },
+        "evidence": {
+          "temporal": {
+            "available": true,
+            "score": 0.0,
+            "observation_ts": "2025-12-01T00:00:00Z",
+            "flags": [
+              "ok"
+            ],
+            "flags_applied_at": null,
+            "latest": {
+              "night_flow_kl_h": 8.5,
+              "inflow_kl": 400.0,
+              "metered_consumption_kl": 378.0
+            },
+            "baseline_days": 38,
+            "metric_age_hours": 18.0,
+            "source": "starter",
+            "pattern": "stable_or_weak_signal",
+            "night_baseline": 8.55,
+            "night_uplift_pct": -0.58,
+            "night_robust_z": -0.17,
+            "loss_robust_z": 0.13,
+            "apparent_loss_kl_day": 22.0,
+            "baseline_loss_kl_day": 21.47,
+            "excess_apparent_loss_kl_day": 0.53,
+            "baseline_loss_reference_range": [
+              19.86,
+              24.96
+            ],
+            "persistence": 0.0,
+            "positive_cusum": 0.0,
+            "cusum_days": 0,
+            "persistent_change_warning": false,
+            "billing_artifact": false,
+            "demand_surge": false,
+            "baseline_generated_days": 38,
+            "anchor_drift_warning": false,
+            "anchor_night_uplift_pct": -0.58
+          },
+          "hydraulic": {
+            "available": false,
+            "score": 0,
+            "degraded": false,
+            "events": [],
+            "sensors": [],
+            "feed_status": "missing"
+          },
+          "citizen": {
+            "score": 0,
+            "raw_count": 0,
+            "cluster_count": 0,
+            "meaningful_clusters": 0,
+            "channels": [],
+            "clusters": []
+          },
+          "impact": {
+            "score": 0.068,
+            "urgency": 0,
+            "criticality": 0.0,
+            "population_est": 29000,
+            "population_factor": 0.446,
+            "loss_factor": 0.004,
+            "work_orders": [],
+            "critical_sites": []
+          }
+        },
+        "quality": {
+          "metric_age_hours": 18.0,
+          "temporal_available": true,
+          "hydraulic_available": false,
+          "pressure_feed_status": "missing",
+          "night_flow_only": false,
+          "report_conflict": false,
+          "missing_inflow": false,
+          "global_ingest_status": "degraded",
+          "confidence_kind": "uncalibrated_evidence_index"
+        },
+        "caveats": [
+          "Synthetic baseline; confidence is an uncalibrated evidence index, not a probability.",
+          "At least one metric or pressure source is missing."
+        ],
+        "explanation": "Johnson Road: stable or weak signal. Night flow -0.58% against 38-day baseline; apparent loss 22.0 kL/day. Reports in 6h: 0 raw, 0 clusters. Open work orders: 0. Suggested next step: monitor; operator review required.",
+        "explanation_bn": "Johnson Road: গত ৬ ঘণ্টায় 0টি অভিযোগ, মিলযুক্ত অভিযোগ একত্র করার পর 0টি দল। রাতের পানিপ্রবাহ বেসলাইনের তুলনায় -0.58%। মানব অপারেটরের যাচাই ছাড়া কোনো দল পাঠানো হবে না।",
+        "alternatives": [
+          "verify source readings",
+          "review existing case",
+          "monitor if evidence normalizes"
+        ],
+        "crew_recommendation": null,
+        "rank": 7,
+        "recent_repairs": [],
+        "policy_trace": [
+          {
+            "rule": "weighted_roles",
+            "reason": "Temporal, hydraulic, citizen and impact scores fused; see factors."
+          },
+          {
+            "rule": "missing_sources",
+            "reason": "Source coverage incomplete."
+          },
+          {
+            "rule": "human_review",
+            "reason": "All assignments require explicit operator approval."
+          }
+        ],
+        "evidence_refs": [
+          {
+            "role": "temporal",
+            "entity": "dma_metrics",
+            "id": "DMA-BRD-005@2025-12-01T00:00:00Z",
+            "fields": [
+              "night_flow_kl_h",
+              "inflow_kl",
+              "metered_consumption_kl",
+              "data_quality_flags"
+            ],
+            "observed_at": "2025-12-01T00:00:00Z"
+          }
+        ],
+        "hypotheses": [
+          {
+            "hypothesis": "measurement_or_feed_problem",
+            "assessment": "possible",
+            "basis": "source freshness or coverage caveat"
+          }
+        ],
+        "explanation_banglish": "Johnson Road: 0 ti report, 0 ti cluster. Night flow baseline er tulonay -0.58%. Tathyo purono ba opurno; age jachai korun. porjobekkhon chalie jan. Operator er onumoti chara crew pathano hobe na."
+      },
+      {
+        "dma_id": "DMA-MOT-012",
+        "name": "Motijheel Commercial",
+        "zone_code": "MOT",
+        "priority_score": 0.45,
+        "confidence": 0.4,
+        "review_required": true,
+        "auto_dispatch": false,
+        "degraded": false,
+        "missing_sources": true,
+        "failed_roles": [],
+        "mode": "normal",
+        "pattern": "stable_or_weak_signal",
+        "next_step": "monitor",
+        "factors": {
+          "temporal": 0.0,
+          "hydraulic": 0.0,
+          "citizen": 0.0,
+          "impact": 0.448,
+          "corroboration": 0,
+          "verification": 0,
+          "billing_review": 0
+        },
+        "evidence": {
+          "temporal": {
+            "available": true,
+            "score": 0.0,
+            "observation_ts": "2025-12-01T00:00:00Z",
+            "flags": [
+              "ok"
+            ],
+            "flags_applied_at": null,
+            "latest": {
+              "night_flow_kl_h": 7.1,
+              "inflow_kl": 250.0,
+              "metered_consumption_kl": 238.0
+            },
+            "baseline_days": 38,
+            "metric_age_hours": 18.0,
+            "source": "starter",
+            "pattern": "stable_or_weak_signal",
+            "night_baseline": 7.088,
+            "night_uplift_pct": 0.18,
+            "night_robust_z": 0.05,
+            "loss_robust_z": -0.01,
+            "apparent_loss_kl_day": 12.0,
+            "baseline_loss_kl_day": 12.04,
+            "excess_apparent_loss_kl_day": 0,
+            "baseline_loss_reference_range": [
+              10.56,
+              13.49
+            ],
+            "persistence": 0.0,
+            "positive_cusum": 0.0,
+            "cusum_days": 0,
+            "persistent_change_warning": false,
+            "billing_artifact": false,
+            "demand_surge": false,
+            "baseline_generated_days": 38,
+            "anchor_drift_warning": false,
+            "anchor_night_uplift_pct": 0.18
+          },
+          "hydraulic": {
+            "available": false,
+            "score": 0,
+            "degraded": false,
+            "events": [],
+            "sensors": [],
+            "feed_status": "missing"
+          },
+          "citizen": {
+            "score": 0,
+            "raw_count": 0,
+            "cluster_count": 0,
+            "meaningful_clusters": 0,
+            "channels": [],
+            "clusters": []
+          },
+          "impact": {
+            "score": 0.028,
+            "urgency": 0,
+            "criticality": 0.0,
+            "population_est": 12000,
+            "population_factor": 0.185,
+            "loss_factor": 0.0,
+            "work_orders": [],
+            "critical_sites": []
+          }
+        },
+        "quality": {
+          "metric_age_hours": 18.0,
+          "temporal_available": true,
+          "hydraulic_available": false,
+          "pressure_feed_status": "missing",
+          "night_flow_only": false,
+          "report_conflict": false,
+          "missing_inflow": false,
+          "global_ingest_status": "degraded",
+          "confidence_kind": "uncalibrated_evidence_index"
+        },
+        "caveats": [
+          "Synthetic baseline; confidence is an uncalibrated evidence index, not a probability.",
+          "At least one metric or pressure source is missing."
+        ],
+        "explanation": "Motijheel Commercial: stable or weak signal. Night flow +0.18% against 38-day baseline; apparent loss 12.0 kL/day. Reports in 6h: 0 raw, 0 clusters. Open work orders: 0. Suggested next step: monitor; operator review required.",
+        "explanation_bn": "Motijheel Commercial: গত ৬ ঘণ্টায় 0টি অভিযোগ, মিলযুক্ত অভিযোগ একত্র করার পর 0টি দল। রাতের পানিপ্রবাহ বেসলাইনের তুলনায় +0.18%। মানব অপারেটরের যাচাই ছাড়া কোনো দল পাঠানো হবে না।",
+        "alternatives": [
+          "verify source readings",
+          "review existing case",
+          "monitor if evidence normalizes"
+        ],
+        "crew_recommendation": null,
+        "rank": 8,
+        "recent_repairs": [],
+        "policy_trace": [
+          {
+            "rule": "weighted_roles",
+            "reason": "Temporal, hydraulic, citizen and impact scores fused; see factors."
+          },
+          {
+            "rule": "missing_sources",
+            "reason": "Source coverage incomplete."
+          },
+          {
+            "rule": "human_review",
+            "reason": "All assignments require explicit operator approval."
+          }
+        ],
+        "evidence_refs": [
+          {
+            "role": "temporal",
+            "entity": "dma_metrics",
+            "id": "DMA-MOT-012@2025-12-01T00:00:00Z",
+            "fields": [
+              "night_flow_kl_h",
+              "inflow_kl",
+              "metered_consumption_kl",
+              "data_quality_flags"
+            ],
+            "observed_at": "2025-12-01T00:00:00Z"
+          }
+        ],
+        "hypotheses": [
+          {
+            "hypothesis": "measurement_or_feed_problem",
+            "assessment": "possible",
+            "basis": "source freshness or coverage caveat"
+          }
+        ],
+        "explanation_banglish": "Motijheel Commercial: 0 ti report, 0 ti cluster. Night flow baseline er tulonay +0.18%. Tathyo purono ba opurno; age jachai korun. porjobekkhon chalie jan. Operator er onumoti chara crew pathano hobe na."
+      }
+    ],
+    "unmapped_reports": [],
+    "available_crew_ids": [
+      "CREW-N1"
+    ],
+    "auto_dispatch": false
+  },
+  "audit": [
+    {
+      "event": "ingest",
+      "entity": "dma_master",
+      "source": "starter",
+      "accepted": 8,
+      "rejected": 0,
+      "unchanged": 0,
+      "at": "2025-12-01T18:00:00Z"
+    },
+    {
+      "event": "ingest",
+      "entity": "dma_metrics",
+      "source": "starter",
+      "accepted": 17,
+      "rejected": 0,
+      "unchanged": 0,
+      "at": "2025-12-01T18:00:00Z"
+    },
+    {
+      "event": "ingest",
+      "entity": "citizen_reports",
+      "source": "starter",
+      "accepted": 5,
+      "rejected": 0,
+      "unchanged": 0,
+      "at": "2025-12-01T18:00:00Z"
+    },
+    {
+      "event": "ingest",
+      "entity": "work_orders",
+      "source": "starter",
+      "accepted": 4,
+      "rejected": 0,
+      "unchanged": 0,
+      "at": "2025-12-01T18:00:00Z"
+    },
+    {
+      "event": "ingest",
+      "entity": "pressure_events",
+      "source": "starter",
+      "accepted": 3,
+      "rejected": 0,
+      "unchanged": 0,
+      "at": "2025-12-01T18:00:00Z"
+    },
+    {
+      "event": "ingest",
+      "entity": "critical_sites",
+      "source": "starter",
+      "accepted": 5,
+      "rejected": 0,
+      "unchanged": 0,
+      "at": "2025-12-01T18:00:00Z"
+    },
+    {
+      "event": "ingest",
+      "entity": "crews",
+      "source": "starter",
+      "accepted": 5,
+      "rejected": 0,
+      "unchanged": 0,
+      "at": "2025-12-01T18:00:00Z"
+    },
+    {
+      "event": "ingest",
+      "entity": "landmark_gazetteer",
+      "source": "starter",
+      "accepted": 8,
+      "rejected": 0,
+      "unchanged": 0,
+      "at": "2025-12-01T18:00:00Z"
+    },
+    {
+      "event": "ingest",
+      "entity": "dma_metrics",
+      "source": "generated_baseline",
+      "accepted": 336,
+      "rejected": 0,
+      "unchanged": 0,
+      "at": "2025-12-01T18:00:00Z"
+    },
+    {
+      "event": "ingest",
+      "entity": "dma_metrics",
+      "source": "scenario_B",
+      "accepted": 1,
+      "rejected": 0,
+      "unchanged": 0,
+      "at": "2025-12-01T18:00:00Z"
+    },
+    {
+      "event": "ingest",
+      "entity": "citizen_reports",
+      "source": "scenario_B",
+      "accepted": 10,
+      "rejected": 0,
+      "unchanged": 0,
+      "at": "2025-12-01T18:00:00Z"
+    },
+    {
+      "event": "scenario_replay",
+      "scenario": "B",
+      "at": "2025-12-01T18:00:00Z"
+    },
+    {
+      "event": "scenario_replay",
+      "scenario": "C",
+      "at": "2025-12-01T18:00:00Z"
+    }
+  ],
+  "rejections": []
+}

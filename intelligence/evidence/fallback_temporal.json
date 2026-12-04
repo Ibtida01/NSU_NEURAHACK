@@ -1,0 +1,1272 @@
+{
+  "policy_version": "4.1.0",
+  "as_of": "2025-12-01T18:00:00Z",
+  "global_ingest_status": "ok",
+  "scenarios": [],
+  "queue": [
+    {
+      "dma_id": "DMA-GUL-014",
+      "name": "Mohammadpur Beribadh",
+      "zone_code": "GUL",
+      "priority_score": 30.83,
+      "confidence": 0.3,
+      "review_required": true,
+      "auto_dispatch": false,
+      "degraded": true,
+      "missing_sources": true,
+      "failed_roles": [
+        "temporal"
+      ],
+      "mode": "fallback",
+      "pattern": "hydraulic_stress",
+      "next_step": "verification",
+      "factors": {
+        "temporal": 0.0,
+        "hydraulic": 11.55,
+        "citizen": 9.804,
+        "impact": 9.472,
+        "corroboration": 0,
+        "verification": 0,
+        "billing_review": 0
+      },
+      "evidence": {
+        "temporal": {
+          "score": 0,
+          "available": false,
+          "pattern": "role_unavailable"
+        },
+        "hydraulic": {
+          "available": true,
+          "score": 0.55,
+          "degraded": false,
+          "events": [
+            {
+              "event_id": "PE-4401",
+              "sensor_id": "SNS-GUL-14A",
+              "pressure_kpa": 142.0,
+              "observed_at": "2025-12-01T14:00:00Z",
+              "last_live_at": null,
+              "last_event_at": "2025-12-01T14:00:00Z",
+              "feed_status": "live",
+              "severity": "medium",
+              "ended_at": null
+            }
+          ],
+          "sensors": [],
+          "feed_status": "live_or_last_event"
+        },
+        "citizen": {
+          "score": 0.516,
+          "raw_count": 3,
+          "cluster_count": 2,
+          "meaningful_clusters": 2,
+          "channels": [
+            "app",
+            "social"
+          ],
+          "social_evidence_strength": 0.45,
+          "clusters": [
+            {
+              "report_ids": [
+                "RPT-1001",
+                "RPT-1003"
+              ],
+              "intent": "low_pressure",
+              "intents": [
+                "low_pressure",
+                "no_water"
+              ],
+              "channels": [
+                "social"
+              ],
+              "members": [
+                {
+                  "report_id": "RPT-1001",
+                  "mapping": "hint",
+                  "duplicate_reason": null
+                },
+                {
+                  "report_id": "RPT-1003",
+                  "mapping": "hint",
+                  "duplicate_reason": "explicit_duplicate"
+                }
+              ]
+            },
+            {
+              "report_ids": [
+                "RPT-1002"
+              ],
+              "intent": "low_pressure",
+              "intents": [
+                "low_pressure"
+              ],
+              "channels": [
+                "app"
+              ],
+              "members": [
+                {
+                  "report_id": "RPT-1002",
+                  "mapping": "hint",
+                  "duplicate_reason": null
+                }
+              ]
+            }
+          ]
+        },
+        "impact": {
+          "score": 0.592,
+          "urgency": 0.7,
+          "criticality": 1.0,
+          "population_est": 42000,
+          "population_factor": 0.646,
+          "loss_factor": 0.0,
+          "work_orders": [
+            {
+              "wo_id": "WO-8831",
+              "dma_id": "DMA-GUL-014",
+              "opened_at": "2025-11-18T08:00:00Z",
+              "type": "suspected_leak",
+              "status": "open",
+              "priority_hint": "high",
+              "sla_hours_remaining": 36.0,
+              "assignee_role": "crew_lead_night",
+              "source": "starter",
+              "age_days": 13.42,
+              "estimated_sla_hours_remaining": 36.0
+            }
+          ],
+          "critical_sites": [
+            {
+              "site_id": "SITE-001",
+              "name": "Mohammadpur Community Clinic",
+              "site_type": "clinic",
+              "dma_id": "DMA-GUL-014",
+              "lat": 23.7551,
+              "lon": 90.3695,
+              "source": "starter"
+            },
+            {
+              "site_id": "SITE-002",
+              "name": "Beribadh Govt Primary School",
+              "site_type": "school",
+              "dma_id": "DMA-GUL-014",
+              "lat": 23.7578,
+              "lon": 90.3672,
+              "source": "starter"
+            }
+          ]
+        }
+      },
+      "quality": {
+        "metric_age_hours": null,
+        "temporal_available": false,
+        "hydraulic_available": true,
+        "pressure_feed_status": "live_or_last_event",
+        "night_flow_only": false,
+        "report_conflict": false,
+        "missing_inflow": true,
+        "global_ingest_status": "ok",
+        "confidence_kind": "uncalibrated_evidence_index"
+      },
+      "caveats": [
+        "Synthetic baseline; confidence is an uncalibrated evidence index, not a probability.",
+        "At least one metric or pressure source is missing.",
+        "Fallback: unavailable roles temporal",
+        "Temporal baseline unavailable or insufficient."
+      ],
+      "explanation": "Mohammadpur Beribadh: hydraulic stress. Reports in 6h: 3 raw, 2 clusters. Open work orders: 1. Suggested next step: verification; operator review required.",
+      "explanation_bn": "Mohammadpur Beribadh: গত ৬ ঘণ্টায় 3টি অভিযোগ, মিলযুক্ত অভিযোগ একত্র করার পর 2টি দল। মানব অপারেটরের যাচাই ছাড়া কোনো দল পাঠানো হবে না।",
+      "alternatives": [
+        "verify source readings",
+        "review existing case",
+        "monitor if evidence normalizes"
+      ],
+      "crew_recommendation": null,
+      "rank": 1,
+      "recent_repairs": [],
+      "policy_trace": [
+        {
+          "rule": "weighted_roles",
+          "reason": "Temporal, hydraulic, citizen and impact scores fused; see factors."
+        },
+        {
+          "rule": "missing_sources",
+          "reason": "Source coverage incomplete."
+        },
+        {
+          "rule": "degraded",
+          "reason": "Degraded evidence; field recommendation inhibited."
+        },
+        {
+          "rule": "role_failure",
+          "reason": "Unavailable intelligence role; manual review required."
+        },
+        {
+          "rule": "human_review",
+          "reason": "All assignments require explicit operator approval."
+        }
+      ],
+      "evidence_refs": [
+        {
+          "role": "hydraulic",
+          "entity": "pressure_events",
+          "id": "PE-4401",
+          "fields": [
+            "pressure_kpa",
+            "severity",
+            "feed_status"
+          ],
+          "observed_at": "2025-12-01T14:00:00Z"
+        },
+        {
+          "role": "impact",
+          "entity": "work_orders",
+          "id": "WO-8831",
+          "fields": [
+            "status",
+            "sla_hours_remaining",
+            "opened_at"
+          ]
+        },
+        {
+          "role": "impact",
+          "entity": "critical_sites",
+          "id": "SITE-001",
+          "fields": [
+            "site_type",
+            "dma_id"
+          ]
+        },
+        {
+          "role": "impact",
+          "entity": "critical_sites",
+          "id": "SITE-002",
+          "fields": [
+            "site_type",
+            "dma_id"
+          ]
+        }
+      ],
+      "hypotheses": [
+        {
+          "hypothesis": "measurement_or_feed_problem",
+          "assessment": "possible",
+          "basis": "source freshness or coverage caveat"
+        },
+        {
+          "hypothesis": "hydraulic_stress",
+          "assessment": "supported_signal",
+          "basis": "pressure evidence, not proof of cause"
+        }
+      ],
+      "explanation_banglish": "Mohammadpur Beribadh: 3 ti report, 2 ti cluster. Tathyo purono ba opurno; age jachai korun. age tathyo o obhijog jachai korun. Operator er onumoti chara crew pathano hobe na."
+    },
+    {
+      "dma_id": "DMA-MDP-007",
+      "name": "Mirpur-10 Block A",
+      "zone_code": "MDP",
+      "priority_score": 12.28,
+      "confidence": 0.3,
+      "review_required": true,
+      "auto_dispatch": false,
+      "degraded": true,
+      "missing_sources": true,
+      "failed_roles": [
+        "temporal"
+      ],
+      "mode": "fallback",
+      "pattern": "hydraulic_stress",
+      "next_step": "verification",
+      "factors": {
+        "temporal": 0.0,
+        "hydraulic": 6.216,
+        "citizen": 0.0,
+        "impact": 6.064,
+        "corroboration": 0,
+        "verification": 0,
+        "billing_review": 0
+      },
+      "evidence": {
+        "temporal": {
+          "score": 0,
+          "available": false,
+          "pattern": "role_unavailable"
+        },
+        "hydraulic": {
+          "available": true,
+          "score": 0.296,
+          "degraded": false,
+          "events": [
+            {
+              "event_id": "PE-4402",
+              "sensor_id": "SNS-MDP-07B",
+              "pressure_kpa": 128.0,
+              "observed_at": "2025-11-30T18:00:00Z",
+              "last_live_at": null,
+              "last_event_at": "2025-11-30T22:00:00Z",
+              "feed_status": "live",
+              "severity": "high",
+              "ended_at": "2025-11-30T22:00:00Z"
+            }
+          ],
+          "sensors": [],
+          "feed_status": "live_or_last_event"
+        },
+        "citizen": {
+          "score": 0,
+          "raw_count": 0,
+          "cluster_count": 0,
+          "meaningful_clusters": 0,
+          "channels": [],
+          "clusters": []
+        },
+        "impact": {
+          "score": 0.379,
+          "urgency": 0.4,
+          "criticality": 0.45,
+          "population_est": 55000,
+          "population_factor": 0.846,
+          "loss_factor": 0.0,
+          "work_orders": [
+            {
+              "wo_id": "WO-9012",
+              "dma_id": "DMA-MDP-007",
+              "opened_at": "2025-11-25T10:00:00Z",
+              "type": "pressure_survey",
+              "status": "assigned",
+              "priority_hint": "medium",
+              "sla_hours_remaining": 72.0,
+              "assignee_role": "zone_engineer_mirpur",
+              "source": "starter",
+              "age_days": 6.33,
+              "estimated_sla_hours_remaining": 72.0
+            }
+          ],
+          "critical_sites": [
+            {
+              "site_id": "SITE-004",
+              "name": "Mirpur-10 High School",
+              "site_type": "school",
+              "dma_id": "DMA-MDP-007",
+              "lat": 23.8075,
+              "lon": 90.3675,
+              "source": "starter"
+            }
+          ]
+        }
+      },
+      "quality": {
+        "metric_age_hours": null,
+        "temporal_available": false,
+        "hydraulic_available": true,
+        "pressure_feed_status": "live_or_last_event",
+        "night_flow_only": false,
+        "report_conflict": false,
+        "missing_inflow": true,
+        "global_ingest_status": "ok",
+        "confidence_kind": "uncalibrated_evidence_index"
+      },
+      "caveats": [
+        "Synthetic baseline; confidence is an uncalibrated evidence index, not a probability.",
+        "At least one metric or pressure source is missing.",
+        "Fallback: unavailable roles temporal",
+        "Temporal baseline unavailable or insufficient."
+      ],
+      "explanation": "Mirpur-10 Block A: hydraulic stress. Reports in 6h: 0 raw, 0 clusters. Open work orders: 1. Suggested next step: verification; operator review required.",
+      "explanation_bn": "Mirpur-10 Block A: গত ৬ ঘণ্টায় 0টি অভিযোগ, মিলযুক্ত অভিযোগ একত্র করার পর 0টি দল। মানব অপারেটরের যাচাই ছাড়া কোনো দল পাঠানো হবে না।",
+      "alternatives": [
+        "verify source readings",
+        "review existing case",
+        "monitor if evidence normalizes"
+      ],
+      "crew_recommendation": null,
+      "rank": 2,
+      "recent_repairs": [],
+      "policy_trace": [
+        {
+          "rule": "weighted_roles",
+          "reason": "Temporal, hydraulic, citizen and impact scores fused; see factors."
+        },
+        {
+          "rule": "missing_sources",
+          "reason": "Source coverage incomplete."
+        },
+        {
+          "rule": "degraded",
+          "reason": "Degraded evidence; field recommendation inhibited."
+        },
+        {
+          "rule": "role_failure",
+          "reason": "Unavailable intelligence role; manual review required."
+        },
+        {
+          "rule": "human_review",
+          "reason": "All assignments require explicit operator approval."
+        }
+      ],
+      "evidence_refs": [
+        {
+          "role": "hydraulic",
+          "entity": "pressure_events",
+          "id": "PE-4402",
+          "fields": [
+            "pressure_kpa",
+            "severity",
+            "feed_status"
+          ],
+          "observed_at": "2025-11-30T18:00:00Z"
+        },
+        {
+          "role": "impact",
+          "entity": "work_orders",
+          "id": "WO-9012",
+          "fields": [
+            "status",
+            "sla_hours_remaining",
+            "opened_at"
+          ]
+        },
+        {
+          "role": "impact",
+          "entity": "critical_sites",
+          "id": "SITE-004",
+          "fields": [
+            "site_type",
+            "dma_id"
+          ]
+        }
+      ],
+      "hypotheses": [
+        {
+          "hypothesis": "measurement_or_feed_problem",
+          "assessment": "possible",
+          "basis": "source freshness or coverage caveat"
+        },
+        {
+          "hypothesis": "hydraulic_stress",
+          "assessment": "supported_signal",
+          "basis": "pressure evidence, not proof of cause"
+        }
+      ],
+      "explanation_banglish": "Mirpur-10 Block A: 0 ti report, 0 ti cluster. Tathyo purono ba opurno; age jachai korun. age tathyo o obhijog jachai korun. Operator er onumoti chara crew pathano hobe na."
+    },
+    {
+      "dma_id": "DMA-JTR-002",
+      "name": "Jatrabari Kadamtali",
+      "zone_code": "JTR",
+      "priority_score": 9.09,
+      "confidence": 0.3,
+      "review_required": true,
+      "auto_dispatch": false,
+      "degraded": true,
+      "missing_sources": true,
+      "failed_roles": [
+        "temporal"
+      ],
+      "mode": "fallback",
+      "pattern": "open_work_review",
+      "next_step": "verification",
+      "factors": {
+        "temporal": 0.0,
+        "hydraulic": 0.0,
+        "citizen": 0.0,
+        "impact": 9.088,
+        "corroboration": 0,
+        "verification": 0,
+        "billing_review": 0
+      },
+      "evidence": {
+        "temporal": {
+          "score": 0,
+          "available": false,
+          "pattern": "role_unavailable"
+        },
+        "hydraulic": {
+          "available": false,
+          "score": 0,
+          "degraded": false,
+          "events": [],
+          "sensors": [],
+          "feed_status": "missing"
+        },
+        "citizen": {
+          "score": 0,
+          "raw_count": 0,
+          "cluster_count": 0,
+          "meaningful_clusters": 0,
+          "channels": [],
+          "clusters": []
+        },
+        "impact": {
+          "score": 0.568,
+          "urgency": 0.6,
+          "criticality": 1.0,
+          "population_est": 47000,
+          "population_factor": 0.723,
+          "loss_factor": 0.0,
+          "work_orders": [
+            {
+              "wo_id": "WO-9155",
+              "dma_id": "DMA-JTR-002",
+              "opened_at": "2025-11-30T06:00:00Z",
+              "type": "suspected_leak",
+              "status": "open",
+              "priority_hint": "medium",
+              "sla_hours_remaining": 48.0,
+              "assignee_role": null,
+              "source": "starter",
+              "age_days": 1.5,
+              "estimated_sla_hours_remaining": 48.0
+            }
+          ],
+          "critical_sites": [
+            {
+              "site_id": "SITE-005",
+              "name": "Jatrabari General Hospital",
+              "site_type": "hospital",
+              "dma_id": "DMA-JTR-002",
+              "lat": 23.711,
+              "lon": 90.442,
+              "source": "starter"
+            }
+          ]
+        }
+      },
+      "quality": {
+        "metric_age_hours": null,
+        "temporal_available": false,
+        "hydraulic_available": false,
+        "pressure_feed_status": "missing",
+        "night_flow_only": false,
+        "report_conflict": false,
+        "missing_inflow": true,
+        "global_ingest_status": "ok",
+        "confidence_kind": "uncalibrated_evidence_index"
+      },
+      "caveats": [
+        "Synthetic baseline; confidence is an uncalibrated evidence index, not a probability.",
+        "At least one metric or pressure source is missing.",
+        "Fallback: unavailable roles temporal",
+        "Temporal baseline unavailable or insufficient."
+      ],
+      "explanation": "Jatrabari Kadamtali: open work review. Reports in 6h: 0 raw, 0 clusters. Open work orders: 1. Suggested next step: verification; operator review required.",
+      "explanation_bn": "Jatrabari Kadamtali: গত ৬ ঘণ্টায় 0টি অভিযোগ, মিলযুক্ত অভিযোগ একত্র করার পর 0টি দল। মানব অপারেটরের যাচাই ছাড়া কোনো দল পাঠানো হবে না।",
+      "alternatives": [
+        "verify source readings",
+        "review existing case",
+        "monitor if evidence normalizes"
+      ],
+      "crew_recommendation": null,
+      "rank": 3,
+      "recent_repairs": [],
+      "policy_trace": [
+        {
+          "rule": "weighted_roles",
+          "reason": "Temporal, hydraulic, citizen and impact scores fused; see factors."
+        },
+        {
+          "rule": "missing_sources",
+          "reason": "Source coverage incomplete."
+        },
+        {
+          "rule": "degraded",
+          "reason": "Degraded evidence; field recommendation inhibited."
+        },
+        {
+          "rule": "role_failure",
+          "reason": "Unavailable intelligence role; manual review required."
+        },
+        {
+          "rule": "human_review",
+          "reason": "All assignments require explicit operator approval."
+        }
+      ],
+      "evidence_refs": [
+        {
+          "role": "impact",
+          "entity": "work_orders",
+          "id": "WO-9155",
+          "fields": [
+            "status",
+            "sla_hours_remaining",
+            "opened_at"
+          ]
+        },
+        {
+          "role": "impact",
+          "entity": "critical_sites",
+          "id": "SITE-005",
+          "fields": [
+            "site_type",
+            "dma_id"
+          ]
+        }
+      ],
+      "hypotheses": [
+        {
+          "hypothesis": "measurement_or_feed_problem",
+          "assessment": "possible",
+          "basis": "source freshness or coverage caveat"
+        }
+      ],
+      "explanation_banglish": "Jatrabari Kadamtali: 0 ti report, 0 ti cluster. Tathyo purono ba opurno; age jachai korun. age tathyo o obhijog jachai korun. Operator er onumoti chara crew pathano hobe na."
+    },
+    {
+      "dma_id": "DMA-DHN-003",
+      "name": "Dhanmondi Rd 27 West",
+      "zone_code": "DHN",
+      "priority_score": 5.08,
+      "confidence": 0.3,
+      "review_required": true,
+      "auto_dispatch": false,
+      "degraded": true,
+      "missing_sources": true,
+      "failed_roles": [
+        "temporal"
+      ],
+      "mode": "fallback",
+      "pattern": "stable_or_weak_signal",
+      "next_step": "verification",
+      "factors": {
+        "temporal": 0.0,
+        "hydraulic": 0.777,
+        "citizen": 0.0,
+        "impact": 4.304,
+        "corroboration": 0,
+        "verification": 0,
+        "billing_review": 0
+      },
+      "evidence": {
+        "temporal": {
+          "score": 0,
+          "available": false,
+          "pattern": "role_unavailable"
+        },
+        "hydraulic": {
+          "available": true,
+          "score": 0.037,
+          "degraded": false,
+          "events": [
+            {
+              "event_id": "PE-4403",
+              "sensor_id": "SNS-DHN-03",
+              "pressure_kpa": 155.0,
+              "observed_at": "2025-11-30T08:00:00Z",
+              "last_live_at": null,
+              "last_event_at": "2025-11-30T10:00:00Z",
+              "feed_status": "live",
+              "severity": "low",
+              "ended_at": "2025-11-30T10:00:00Z"
+            }
+          ],
+          "sensors": [],
+          "feed_status": "live_or_last_event"
+        },
+        "citizen": {
+          "score": 0,
+          "raw_count": 0,
+          "cluster_count": 0,
+          "meaningful_clusters": 0,
+          "channels": [],
+          "clusters": []
+        },
+        "impact": {
+          "score": 0.269,
+          "urgency": 0.101,
+          "criticality": 0.65,
+          "population_est": 31000,
+          "population_factor": 0.477,
+          "loss_factor": 0.0,
+          "work_orders": [
+            {
+              "wo_id": "WO-9100",
+              "dma_id": "DMA-DHN-003",
+              "opened_at": "2025-11-29T14:00:00Z",
+              "type": "meter_audit",
+              "status": "open",
+              "priority_hint": "low",
+              "sla_hours_remaining": 120.0,
+              "assignee_role": null,
+              "source": "starter",
+              "age_days": 2.17,
+              "estimated_sla_hours_remaining": 120.0
+            }
+          ],
+          "critical_sites": [
+            {
+              "site_id": "SITE-003",
+              "name": "Dhanmondi Diagnostic Center",
+              "site_type": "clinic",
+              "dma_id": "DMA-DHN-003",
+              "lat": 23.745,
+              "lon": 90.381,
+              "source": "starter"
+            }
+          ]
+        }
+      },
+      "quality": {
+        "metric_age_hours": null,
+        "temporal_available": false,
+        "hydraulic_available": true,
+        "pressure_feed_status": "live_or_last_event",
+        "night_flow_only": false,
+        "report_conflict": false,
+        "missing_inflow": true,
+        "global_ingest_status": "ok",
+        "confidence_kind": "uncalibrated_evidence_index"
+      },
+      "caveats": [
+        "Synthetic baseline; confidence is an uncalibrated evidence index, not a probability.",
+        "At least one metric or pressure source is missing.",
+        "Fallback: unavailable roles temporal",
+        "Temporal baseline unavailable or insufficient."
+      ],
+      "explanation": "Dhanmondi Rd 27 West: stable or weak signal. Reports in 6h: 0 raw, 0 clusters. Open work orders: 1. Suggested next step: verification; operator review required.",
+      "explanation_bn": "Dhanmondi Rd 27 West: গত ৬ ঘণ্টায় 0টি অভিযোগ, মিলযুক্ত অভিযোগ একত্র করার পর 0টি দল। মানব অপারেটরের যাচাই ছাড়া কোনো দল পাঠানো হবে না।",
+      "alternatives": [
+        "verify source readings",
+        "review existing case",
+        "monitor if evidence normalizes"
+      ],
+      "crew_recommendation": null,
+      "rank": 4,
+      "recent_repairs": [],
+      "policy_trace": [
+        {
+          "rule": "weighted_roles",
+          "reason": "Temporal, hydraulic, citizen and impact scores fused; see factors."
+        },
+        {
+          "rule": "missing_sources",
+          "reason": "Source coverage incomplete."
+        },
+        {
+          "rule": "degraded",
+          "reason": "Degraded evidence; field recommendation inhibited."
+        },
+        {
+          "rule": "role_failure",
+          "reason": "Unavailable intelligence role; manual review required."
+        },
+        {
+          "rule": "human_review",
+          "reason": "All assignments require explicit operator approval."
+        }
+      ],
+      "evidence_refs": [
+        {
+          "role": "hydraulic",
+          "entity": "pressure_events",
+          "id": "PE-4403",
+          "fields": [
+            "pressure_kpa",
+            "severity",
+            "feed_status"
+          ],
+          "observed_at": "2025-11-30T08:00:00Z"
+        },
+        {
+          "role": "impact",
+          "entity": "work_orders",
+          "id": "WO-9100",
+          "fields": [
+            "status",
+            "sla_hours_remaining",
+            "opened_at"
+          ]
+        },
+        {
+          "role": "impact",
+          "entity": "critical_sites",
+          "id": "SITE-003",
+          "fields": [
+            "site_type",
+            "dma_id"
+          ]
+        }
+      ],
+      "hypotheses": [
+        {
+          "hypothesis": "measurement_or_feed_problem",
+          "assessment": "possible",
+          "basis": "source freshness or coverage caveat"
+        }
+      ],
+      "explanation_banglish": "Dhanmondi Rd 27 West: 0 ti report, 0 ti cluster. Tathyo purono ba opurno; age jachai korun. age tathyo o obhijog jachai korun. Operator er onumoti chara crew pathano hobe na."
+    },
+    {
+      "dma_id": "DMA-MDP-019",
+      "name": "Mirpur-12 Pallabi",
+      "zone_code": "MDP",
+      "priority_score": 2.26,
+      "confidence": 0.3,
+      "review_required": true,
+      "auto_dispatch": false,
+      "degraded": true,
+      "missing_sources": true,
+      "failed_roles": [
+        "temporal"
+      ],
+      "mode": "fallback",
+      "pattern": "stable_or_weak_signal",
+      "next_step": "verification",
+      "factors": {
+        "temporal": 0.0,
+        "hydraulic": 0.0,
+        "citizen": 0.0,
+        "impact": 2.256,
+        "corroboration": 0,
+        "verification": 0,
+        "billing_review": 0
+      },
+      "evidence": {
+        "temporal": {
+          "score": 0,
+          "available": false,
+          "pattern": "role_unavailable"
+        },
+        "hydraulic": {
+          "available": false,
+          "score": 0,
+          "degraded": false,
+          "events": [],
+          "sensors": [],
+          "feed_status": "missing"
+        },
+        "citizen": {
+          "score": 0,
+          "raw_count": 0,
+          "cluster_count": 0,
+          "meaningful_clusters": 0,
+          "channels": [],
+          "clusters": []
+        },
+        "impact": {
+          "score": 0.141,
+          "urgency": 0,
+          "criticality": 0.0,
+          "population_est": 61000,
+          "population_factor": 0.938,
+          "loss_factor": 0.0,
+          "work_orders": [],
+          "critical_sites": []
+        }
+      },
+      "quality": {
+        "metric_age_hours": null,
+        "temporal_available": false,
+        "hydraulic_available": false,
+        "pressure_feed_status": "missing",
+        "night_flow_only": false,
+        "report_conflict": false,
+        "missing_inflow": true,
+        "global_ingest_status": "ok",
+        "confidence_kind": "uncalibrated_evidence_index"
+      },
+      "caveats": [
+        "Synthetic baseline; confidence is an uncalibrated evidence index, not a probability.",
+        "At least one metric or pressure source is missing.",
+        "Fallback: unavailable roles temporal",
+        "Temporal baseline unavailable or insufficient."
+      ],
+      "explanation": "Mirpur-12 Pallabi: stable or weak signal. Reports in 6h: 0 raw, 0 clusters. Open work orders: 0. Suggested next step: verification; operator review required.",
+      "explanation_bn": "Mirpur-12 Pallabi: গত ৬ ঘণ্টায় 0টি অভিযোগ, মিলযুক্ত অভিযোগ একত্র করার পর 0টি দল। মানব অপারেটরের যাচাই ছাড়া কোনো দল পাঠানো হবে না।",
+      "alternatives": [
+        "verify source readings",
+        "review existing case",
+        "monitor if evidence normalizes"
+      ],
+      "crew_recommendation": null,
+      "rank": 5,
+      "recent_repairs": [],
+      "policy_trace": [
+        {
+          "rule": "weighted_roles",
+          "reason": "Temporal, hydraulic, citizen and impact scores fused; see factors."
+        },
+        {
+          "rule": "missing_sources",
+          "reason": "Source coverage incomplete."
+        },
+        {
+          "rule": "degraded",
+          "reason": "Degraded evidence; field recommendation inhibited."
+        },
+        {
+          "rule": "role_failure",
+          "reason": "Unavailable intelligence role; manual review required."
+        },
+        {
+          "rule": "human_review",
+          "reason": "All assignments require explicit operator approval."
+        }
+      ],
+      "evidence_refs": [],
+      "hypotheses": [
+        {
+          "hypothesis": "measurement_or_feed_problem",
+          "assessment": "possible",
+          "basis": "source freshness or coverage caveat"
+        }
+      ],
+      "explanation_banglish": "Mirpur-12 Pallabi: 0 ti report, 0 ti cluster. Tathyo purono ba opurno; age jachai korun. age tathyo o obhijog jachai korun. Operator er onumoti chara crew pathano hobe na."
+    },
+    {
+      "dma_id": "DMA-UTT-011",
+      "name": "Uttara Sector 7",
+      "zone_code": "UTT",
+      "priority_score": 1.41,
+      "confidence": 0.3,
+      "review_required": true,
+      "auto_dispatch": false,
+      "degraded": true,
+      "missing_sources": true,
+      "failed_roles": [
+        "temporal"
+      ],
+      "mode": "fallback",
+      "pattern": "stable_or_weak_signal",
+      "next_step": "verification",
+      "factors": {
+        "temporal": 0.0,
+        "hydraulic": 0.0,
+        "citizen": 0.0,
+        "impact": 1.408,
+        "corroboration": 0,
+        "verification": 0,
+        "billing_review": 0
+      },
+      "evidence": {
+        "temporal": {
+          "score": 0,
+          "available": false,
+          "pattern": "role_unavailable"
+        },
+        "hydraulic": {
+          "available": false,
+          "score": 0,
+          "degraded": false,
+          "events": [],
+          "sensors": [],
+          "feed_status": "missing"
+        },
+        "citizen": {
+          "score": 0,
+          "raw_count": 0,
+          "cluster_count": 0,
+          "meaningful_clusters": 0,
+          "channels": [],
+          "clusters": []
+        },
+        "impact": {
+          "score": 0.088,
+          "urgency": 0,
+          "criticality": 0.0,
+          "population_est": 38000,
+          "population_factor": 0.585,
+          "loss_factor": 0.0,
+          "work_orders": [],
+          "critical_sites": []
+        }
+      },
+      "quality": {
+        "metric_age_hours": null,
+        "temporal_available": false,
+        "hydraulic_available": false,
+        "pressure_feed_status": "missing",
+        "night_flow_only": false,
+        "report_conflict": false,
+        "missing_inflow": true,
+        "global_ingest_status": "ok",
+        "confidence_kind": "uncalibrated_evidence_index"
+      },
+      "caveats": [
+        "Synthetic baseline; confidence is an uncalibrated evidence index, not a probability.",
+        "At least one metric or pressure source is missing.",
+        "Fallback: unavailable roles temporal",
+        "Temporal baseline unavailable or insufficient."
+      ],
+      "explanation": "Uttara Sector 7: stable or weak signal. Reports in 6h: 0 raw, 0 clusters. Open work orders: 0. Suggested next step: verification; operator review required.",
+      "explanation_bn": "Uttara Sector 7: গত ৬ ঘণ্টায় 0টি অভিযোগ, মিলযুক্ত অভিযোগ একত্র করার পর 0টি দল। মানব অপারেটরের যাচাই ছাড়া কোনো দল পাঠানো হবে না।",
+      "alternatives": [
+        "verify source readings",
+        "review existing case",
+        "monitor if evidence normalizes"
+      ],
+      "crew_recommendation": null,
+      "rank": 6,
+      "recent_repairs": [],
+      "policy_trace": [
+        {
+          "rule": "weighted_roles",
+          "reason": "Temporal, hydraulic, citizen and impact scores fused; see factors."
+        },
+        {
+          "rule": "missing_sources",
+          "reason": "Source coverage incomplete."
+        },
+        {
+          "rule": "degraded",
+          "reason": "Degraded evidence; field recommendation inhibited."
+        },
+        {
+          "rule": "role_failure",
+          "reason": "Unavailable intelligence role; manual review required."
+        },
+        {
+          "rule": "human_review",
+          "reason": "All assignments require explicit operator approval."
+        }
+      ],
+      "evidence_refs": [],
+      "hypotheses": [
+        {
+          "hypothesis": "measurement_or_feed_problem",
+          "assessment": "possible",
+          "basis": "source freshness or coverage caveat"
+        }
+      ],
+      "explanation_banglish": "Uttara Sector 7: 0 ti report, 0 ti cluster. Tathyo purono ba opurno; age jachai korun. age tathyo o obhijog jachai korun. Operator er onumoti chara crew pathano hobe na."
+    },
+    {
+      "dma_id": "DMA-BRD-005",
+      "name": "Johnson Road",
+      "zone_code": "BRD",
+      "priority_score": 1.07,
+      "confidence": 0.3,
+      "review_required": true,
+      "auto_dispatch": false,
+      "degraded": true,
+      "missing_sources": true,
+      "failed_roles": [
+        "temporal"
+      ],
+      "mode": "fallback",
+      "pattern": "stable_or_weak_signal",
+      "next_step": "verification",
+      "factors": {
+        "temporal": 0.0,
+        "hydraulic": 0.0,
+        "citizen": 0.0,
+        "impact": 1.072,
+        "corroboration": 0,
+        "verification": 0,
+        "billing_review": 0
+      },
+      "evidence": {
+        "temporal": {
+          "score": 0,
+          "available": false,
+          "pattern": "role_unavailable"
+        },
+        "hydraulic": {
+          "available": false,
+          "score": 0,
+          "degraded": false,
+          "events": [],
+          "sensors": [],
+          "feed_status": "missing"
+        },
+        "citizen": {
+          "score": 0,
+          "raw_count": 0,
+          "cluster_count": 0,
+          "meaningful_clusters": 0,
+          "channels": [],
+          "clusters": []
+        },
+        "impact": {
+          "score": 0.067,
+          "urgency": 0,
+          "criticality": 0.0,
+          "population_est": 29000,
+          "population_factor": 0.446,
+          "loss_factor": 0.0,
+          "work_orders": [],
+          "critical_sites": []
+        }
+      },
+      "quality": {
+        "metric_age_hours": null,
+        "temporal_available": false,
+        "hydraulic_available": false,
+        "pressure_feed_status": "missing",
+        "night_flow_only": false,
+        "report_conflict": false,
+        "missing_inflow": true,
+        "global_ingest_status": "ok",
+        "confidence_kind": "uncalibrated_evidence_index"
+      },
+      "caveats": [
+        "Synthetic baseline; confidence is an uncalibrated evidence index, not a probability.",
+        "At least one metric or pressure source is missing.",
+        "Fallback: unavailable roles temporal",
+        "Temporal baseline unavailable or insufficient."
+      ],
+      "explanation": "Johnson Road: stable or weak signal. Reports in 6h: 0 raw, 0 clusters. Open work orders: 0. Suggested next step: verification; operator review required.",
+      "explanation_bn": "Johnson Road: গত ৬ ঘণ্টায় 0টি অভিযোগ, মিলযুক্ত অভিযোগ একত্র করার পর 0টি দল। মানব অপারেটরের যাচাই ছাড়া কোনো দল পাঠানো হবে না।",
+      "alternatives": [
+        "verify source readings",
+        "review existing case",
+        "monitor if evidence normalizes"
+      ],
+      "crew_recommendation": null,
+      "rank": 7,
+      "recent_repairs": [],
+      "policy_trace": [
+        {
+          "rule": "weighted_roles",
+          "reason": "Temporal, hydraulic, citizen and impact scores fused; see factors."
+        },
+        {
+          "rule": "missing_sources",
+          "reason": "Source coverage incomplete."
+        },
+        {
+          "rule": "degraded",
+          "reason": "Degraded evidence; field recommendation inhibited."
+        },
+        {
+          "rule": "role_failure",
+          "reason": "Unavailable intelligence role; manual review required."
+        },
+        {
+          "rule": "human_review",
+          "reason": "All assignments require explicit operator approval."
+        }
+      ],
+      "evidence_refs": [],
+      "hypotheses": [
+        {
+          "hypothesis": "measurement_or_feed_problem",
+          "assessment": "possible",
+          "basis": "source freshness or coverage caveat"
+        }
+      ],
+      "explanation_banglish": "Johnson Road: 0 ti report, 0 ti cluster. Tathyo purono ba opurno; age jachai korun. age tathyo o obhijog jachai korun. Operator er onumoti chara crew pathano hobe na."
+    },
+    {
+      "dma_id": "DMA-MOT-012",
+      "name": "Motijheel Commercial",
+      "zone_code": "MOT",
+      "priority_score": 0.45,
+      "confidence": 0.3,
+      "review_required": true,
+      "auto_dispatch": false,
+      "degraded": true,
+      "missing_sources": true,
+      "failed_roles": [
+        "temporal"
+      ],
+      "mode": "fallback",
+      "pattern": "stable_or_weak_signal",
+      "next_step": "verification",
+      "factors": {
+        "temporal": 0.0,
+        "hydraulic": 0.0,
+        "citizen": 0.0,
+        "impact": 0.448,
+        "corroboration": 0,
+        "verification": 0,
+        "billing_review": 0
+      },
+      "evidence": {
+        "temporal": {
+          "score": 0,
+          "available": false,
+          "pattern": "role_unavailable"
+        },
+        "hydraulic": {
+          "available": false,
+          "score": 0,
+          "degraded": false,
+          "events": [],
+          "sensors": [],
+          "feed_status": "missing"
+        },
+        "citizen": {
+          "score": 0,
+          "raw_count": 0,
+          "cluster_count": 0,
+          "meaningful_clusters": 0,
+          "channels": [],
+          "clusters": []
+        },
+        "impact": {
+          "score": 0.028,
+          "urgency": 0,
+          "criticality": 0.0,
+          "population_est": 12000,
+          "population_factor": 0.185,
+          "loss_factor": 0.0,
+          "work_orders": [],
+          "critical_sites": []
+        }
+      },
+      "quality": {
+        "metric_age_hours": null,
+        "temporal_available": false,
+        "hydraulic_available": false,
+        "pressure_feed_status": "missing",
+        "night_flow_only": false,
+        "report_conflict": false,
+        "missing_inflow": true,
+        "global_ingest_status": "ok",
+        "confidence_kind": "uncalibrated_evidence_index"
+      },
+      "caveats": [
+        "Synthetic baseline; confidence is an uncalibrated evidence index, not a probability.",
+        "At least one metric or pressure source is missing.",
+        "Fallback: unavailable roles temporal",
+        "Temporal baseline unavailable or insufficient."
+      ],
+      "explanation": "Motijheel Commercial: stable or weak signal. Reports in 6h: 0 raw, 0 clusters. Open work orders: 0. Suggested next step: verification; operator review required.",
+      "explanation_bn": "Motijheel Commercial: গত ৬ ঘণ্টায় 0টি অভিযোগ, মিলযুক্ত অভিযোগ একত্র করার পর 0টি দল। মানব অপারেটরের যাচাই ছাড়া কোনো দল পাঠানো হবে না।",
+      "alternatives": [
+        "verify source readings",
+        "review existing case",
+        "monitor if evidence normalizes"
+      ],
+      "crew_recommendation": null,
+      "rank": 8,
+      "recent_repairs": [],
+      "policy_trace": [
+        {
+          "rule": "weighted_roles",
+          "reason": "Temporal, hydraulic, citizen and impact scores fused; see factors."
+        },
+        {
+          "rule": "missing_sources",
+          "reason": "Source coverage incomplete."
+        },
+        {
+          "rule": "degraded",
+          "reason": "Degraded evidence; field recommendation inhibited."
+        },
+        {
+          "rule": "role_failure",
+          "reason": "Unavailable intelligence role; manual review required."
+        },
+        {
+          "rule": "human_review",
+          "reason": "All assignments require explicit operator approval."
+        }
+      ],
+      "evidence_refs": [],
+      "hypotheses": [
+        {
+          "hypothesis": "measurement_or_feed_problem",
+          "assessment": "possible",
+          "basis": "source freshness or coverage caveat"
+        }
+      ],
+      "explanation_banglish": "Motijheel Commercial: 0 ti report, 0 ti cluster. Tathyo purono ba opurno; age jachai korun. age tathyo o obhijog jachai korun. Operator er onumoti chara crew pathano hobe na."
+    }
+  ],
+  "unmapped_reports": [],
+  "available_crew_ids": [
+    "CREW-N1"
+  ],
+  "auto_dispatch": false
+}

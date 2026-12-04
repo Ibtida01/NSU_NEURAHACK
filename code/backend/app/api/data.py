@@ -16,10 +16,9 @@ async def upload(entity: str, file: UploadFile):
     if len(content) > MAX_UPLOAD:
         raise HTTPException(413, "file larger than 5 MB")
     try:
-        result = ingest.ingest_bytes(entity, content, file.filename or "upload")
+        result = engine_adapter.ingest_bytes(entity, content, file.filename or "upload") if engine_adapter.engine is not None else ingest.ingest_bytes(entity, content, file.filename or "upload")
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise HTTPException(400, f"could not parse file: {exc}")
-    engine_adapter.ingest_bytes(entity, content, file.filename or "upload")
     pipeline.run(f"upload {entity}")
     return result
 

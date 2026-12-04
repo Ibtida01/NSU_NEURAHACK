@@ -113,18 +113,14 @@ def _from_engine(state) -> dict:
             ROLE_RUNS.labels(name, "ok" if info["status"] != "down" else "error").inc()
         return r
     except Exception as exc:
-        event("engine_rank_failed", error=repr(exc)[:300])
-        items, mode = _fallback(state)
-        return {"mode": mode, "items": items, "roles": {}, "gaps": [], "as_of": as_of.isoformat(),
-                "policy_version": "unavailable", "model_version": "nrw_engine (failed)",
-                "global_ingest_status": _global_status(state), "system_caveats": ["Intelligence engine failed: last good snapshot served"],
-                "unmapped_reports": []}
+        event("engine_rank_failed", error=type(exc).__name__)
+        raise
 
 
 def run(reason: str) -> dict:
     """Run the intelligence (engine or plug-in modules), add case/feed context and safety rails, store the snapshot."""
     global latest
-    state = build_state()
+    state = build_state() if engine_adapter.engine is None else None
     r = _from_engine(state) if engine_adapter.engine is not None else _from_modules(state)
     items, mode, gaps = r["items"], r["mode"], r["gaps"]
     FUSION_RUNS.labels(mode).inc()
@@ -134,9 +130,9 @@ def run(reason: str) -> dict:
     for c in cases.list_cases():
         if c["status"] != "closed":
             open_cases.setdefault(c["dma_id"], c["case_id"])
-    feeds = _feeds_by_dma(state)
-    degraded = _degraded_dmas(state)
-    dma_names = {} if state["dma_master"].empty else dict(zip(state["dma_master"]["dma_id"], state["dma_master"]["name"]))
+    feeds = _feeds_by_dma(state) if state is not None else {x["dma_id"]:x for x in db.get_records("feed_status")}
+    degraded = _degraded_dmas(state) if state is not None else {}
+    dma_names = {} if state is None or state["dma_master"].empty else dict(zip(state["dma_master"]["dma_id"], state["dma_master"]["name"]))
     for rank, item in enumerate(items, start=1):
         item["rank"] = rank
         item["previous_rank"] = previous.get(item["dma_id"])
@@ -155,16 +151,22 @@ def run(reason: str) -> dict:
 
     snapshot = {
         "ranked_at": db.now(), "as_of": r["as_of"], "reason": reason, "ranker_mode": mode,
-        "model_package": "nrw_engine" if engine_adapter.engine is not None else config.MODEL_PACKAGE,
+        "model_package": "neura_ai" if engine_adapter.engine is not None else config.MODEL_PACKAGE,
         "model_version": r.get("model_version"), "policy_version": r["policy_version"], "roles": r["roles"],
         "role_gaps": gaps, "global_ingest_status": r["global_ingest_status"], "system_caveats": r["system_caveats"],
-        "unmapped_reports": r["unmapped_reports"], "items": items,
+        "unmapped_reports": r["unmapped_reports"], "items": items, "revision": db.revision() if engine_adapter.engine is not None else None, "read_only":r.get("read_only",False), "unmapped_report_count":r.get("unmapped_report_count",0),
     }
     db.q("INSERT INTO snapshots (ts, data) VALUES (?,?)", (snapshot["ranked_at"], json.dumps(snapshot, default=str)))
     latest = snapshot
+    if engine_adapter.engine is not None:
+        as_of_update(snapshot["as_of"])
     event("fusion_run", mode=mode, items=len(items), gaps=gaps, reason=reason)
     return snapshot
 
+
+def as_of_update(value):
+    global as_of
+    as_of=datetime.fromisoformat(value.replace("Z","+00:00"))
 
 def _flag(item: dict, reason: str) -> None:
     item["review_required"] = True

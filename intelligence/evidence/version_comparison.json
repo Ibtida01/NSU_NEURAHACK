@@ -1,0 +1,1729 @@
+{
+  "note": "Paired engineered sequences, not a blind benchmark or field performance. Flagged means temporal score >= .25 (investigation signal, not leak proof).",
+  "summary": [
+    {
+      "case": "billing_only",
+      "v1": 0,
+      "v2": 0,
+      "runs_per_version": 12
+    },
+    {
+      "case": "demand_only",
+      "v1": 0,
+      "v2": 0,
+      "runs_per_version": 12
+    },
+    {
+      "case": "obvious_loss",
+      "v1": 12,
+      "v2": 12,
+      "runs_per_version": 12
+    },
+    {
+      "case": "persistent_weak",
+      "v1": 0,
+      "v2": 12,
+      "runs_per_version": 12
+    },
+    {
+      "case": "recovery",
+      "v1": 0,
+      "v2": 0,
+      "runs_per_version": 12
+    },
+    {
+      "case": "single_spike",
+      "v1": 0,
+      "v2": 0,
+      "runs_per_version": 12
+    },
+    {
+      "case": "steady",
+      "v1": 0,
+      "v2": 0,
+      "runs_per_version": 12
+    }
+  ],
+  "runs": [
+    {
+      "seed": 0,
+      "kind": "steady",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 0,
+      "kind": "steady",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 0,
+      "kind": "single_spike",
+      "version": "v1",
+      "temporal_score": 0.161,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.448,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 0,
+      "kind": "single_spike",
+      "version": "v2",
+      "temporal_score": 0.161,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.448,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 0,
+      "kind": "persistent_weak",
+      "version": "v1",
+      "temporal_score": 0.142,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.443,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 0,
+      "kind": "persistent_weak",
+      "version": "v2",
+      "temporal_score": 0.299,
+      "flagged": true,
+      "pattern": "suspected_physical_loss",
+      "confidence": 0.48,
+      "next_step": "verification"
+    },
+    {
+      "seed": 0,
+      "kind": "recovery",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 0,
+      "kind": "recovery",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 0,
+      "kind": "demand_only",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "demand_surge",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 0,
+      "kind": "demand_only",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "demand_surge",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 0,
+      "kind": "billing_only",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "billing_artifact",
+      "confidence": 0.4,
+      "next_step": "meter_audit"
+    },
+    {
+      "seed": 0,
+      "kind": "billing_only",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "billing_artifact",
+      "confidence": 0.4,
+      "next_step": "meter_audit"
+    },
+    {
+      "seed": 0,
+      "kind": "obvious_loss",
+      "version": "v1",
+      "temporal_score": 1.0,
+      "flagged": true,
+      "pattern": "suspected_physical_loss",
+      "confidence": 0.5,
+      "next_step": "acoustic_survey"
+    },
+    {
+      "seed": 0,
+      "kind": "obvious_loss",
+      "version": "v2",
+      "temporal_score": 1.0,
+      "flagged": true,
+      "pattern": "suspected_physical_loss",
+      "confidence": 0.5,
+      "next_step": "verification"
+    },
+    {
+      "seed": 1,
+      "kind": "steady",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 1,
+      "kind": "steady",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 1,
+      "kind": "single_spike",
+      "version": "v1",
+      "temporal_score": 0.199,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.46,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 1,
+      "kind": "single_spike",
+      "version": "v2",
+      "temporal_score": 0.199,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.46,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 1,
+      "kind": "persistent_weak",
+      "version": "v1",
+      "temporal_score": 0.185,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.456,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 1,
+      "kind": "persistent_weak",
+      "version": "v2",
+      "temporal_score": 0.3,
+      "flagged": true,
+      "pattern": "suspected_physical_loss",
+      "confidence": 0.48,
+      "next_step": "verification"
+    },
+    {
+      "seed": 1,
+      "kind": "recovery",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 1,
+      "kind": "recovery",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 1,
+      "kind": "demand_only",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "demand_surge",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 1,
+      "kind": "demand_only",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "demand_surge",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 1,
+      "kind": "billing_only",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "billing_artifact",
+      "confidence": 0.4,
+      "next_step": "meter_audit"
+    },
+    {
+      "seed": 1,
+      "kind": "billing_only",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "billing_artifact",
+      "confidence": 0.4,
+      "next_step": "meter_audit"
+    },
+    {
+      "seed": 1,
+      "kind": "obvious_loss",
+      "version": "v1",
+      "temporal_score": 1.0,
+      "flagged": true,
+      "pattern": "suspected_physical_loss",
+      "confidence": 0.5,
+      "next_step": "acoustic_survey"
+    },
+    {
+      "seed": 1,
+      "kind": "obvious_loss",
+      "version": "v2",
+      "temporal_score": 1.0,
+      "flagged": true,
+      "pattern": "suspected_physical_loss",
+      "confidence": 0.5,
+      "next_step": "verification"
+    },
+    {
+      "seed": 2,
+      "kind": "steady",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 2,
+      "kind": "steady",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 2,
+      "kind": "single_spike",
+      "version": "v1",
+      "temporal_score": 0.239,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.472,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 2,
+      "kind": "single_spike",
+      "version": "v2",
+      "temporal_score": 0.239,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.472,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 2,
+      "kind": "persistent_weak",
+      "version": "v1",
+      "temporal_score": 0.229,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.469,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 2,
+      "kind": "persistent_weak",
+      "version": "v2",
+      "temporal_score": 0.326,
+      "flagged": true,
+      "pattern": "suspected_physical_loss",
+      "confidence": 0.48,
+      "next_step": "verification"
+    },
+    {
+      "seed": 2,
+      "kind": "recovery",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 2,
+      "kind": "recovery",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 2,
+      "kind": "demand_only",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "demand_surge",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 2,
+      "kind": "demand_only",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "demand_surge",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 2,
+      "kind": "billing_only",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "billing_artifact",
+      "confidence": 0.4,
+      "next_step": "meter_audit"
+    },
+    {
+      "seed": 2,
+      "kind": "billing_only",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "billing_artifact",
+      "confidence": 0.4,
+      "next_step": "meter_audit"
+    },
+    {
+      "seed": 2,
+      "kind": "obvious_loss",
+      "version": "v1",
+      "temporal_score": 1.0,
+      "flagged": true,
+      "pattern": "suspected_physical_loss",
+      "confidence": 0.5,
+      "next_step": "acoustic_survey"
+    },
+    {
+      "seed": 2,
+      "kind": "obvious_loss",
+      "version": "v2",
+      "temporal_score": 1.0,
+      "flagged": true,
+      "pattern": "suspected_physical_loss",
+      "confidence": 0.5,
+      "next_step": "verification"
+    },
+    {
+      "seed": 3,
+      "kind": "steady",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 3,
+      "kind": "steady",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 3,
+      "kind": "single_spike",
+      "version": "v1",
+      "temporal_score": 0.221,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.466,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 3,
+      "kind": "single_spike",
+      "version": "v2",
+      "temporal_score": 0.221,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.466,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 3,
+      "kind": "persistent_weak",
+      "version": "v1",
+      "temporal_score": 0.209,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.463,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 3,
+      "kind": "persistent_weak",
+      "version": "v2",
+      "temporal_score": 0.326,
+      "flagged": true,
+      "pattern": "suspected_physical_loss",
+      "confidence": 0.48,
+      "next_step": "verification"
+    },
+    {
+      "seed": 3,
+      "kind": "recovery",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 3,
+      "kind": "recovery",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 3,
+      "kind": "demand_only",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "demand_surge",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 3,
+      "kind": "demand_only",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "demand_surge",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 3,
+      "kind": "billing_only",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "billing_artifact",
+      "confidence": 0.4,
+      "next_step": "meter_audit"
+    },
+    {
+      "seed": 3,
+      "kind": "billing_only",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "billing_artifact",
+      "confidence": 0.4,
+      "next_step": "meter_audit"
+    },
+    {
+      "seed": 3,
+      "kind": "obvious_loss",
+      "version": "v1",
+      "temporal_score": 1.0,
+      "flagged": true,
+      "pattern": "suspected_physical_loss",
+      "confidence": 0.5,
+      "next_step": "acoustic_survey"
+    },
+    {
+      "seed": 3,
+      "kind": "obvious_loss",
+      "version": "v2",
+      "temporal_score": 1.0,
+      "flagged": true,
+      "pattern": "suspected_physical_loss",
+      "confidence": 0.5,
+      "next_step": "verification"
+    },
+    {
+      "seed": 4,
+      "kind": "steady",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 4,
+      "kind": "steady",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 4,
+      "kind": "single_spike",
+      "version": "v1",
+      "temporal_score": 0.212,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.464,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 4,
+      "kind": "single_spike",
+      "version": "v2",
+      "temporal_score": 0.212,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.464,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 4,
+      "kind": "persistent_weak",
+      "version": "v1",
+      "temporal_score": 0.2,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.46,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 4,
+      "kind": "persistent_weak",
+      "version": "v2",
+      "temporal_score": 0.317,
+      "flagged": true,
+      "pattern": "suspected_physical_loss",
+      "confidence": 0.48,
+      "next_step": "verification"
+    },
+    {
+      "seed": 4,
+      "kind": "recovery",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 4,
+      "kind": "recovery",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 4,
+      "kind": "demand_only",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "demand_surge",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 4,
+      "kind": "demand_only",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "demand_surge",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 4,
+      "kind": "billing_only",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "billing_artifact",
+      "confidence": 0.4,
+      "next_step": "meter_audit"
+    },
+    {
+      "seed": 4,
+      "kind": "billing_only",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "billing_artifact",
+      "confidence": 0.4,
+      "next_step": "meter_audit"
+    },
+    {
+      "seed": 4,
+      "kind": "obvious_loss",
+      "version": "v1",
+      "temporal_score": 1.0,
+      "flagged": true,
+      "pattern": "suspected_physical_loss",
+      "confidence": 0.5,
+      "next_step": "acoustic_survey"
+    },
+    {
+      "seed": 4,
+      "kind": "obvious_loss",
+      "version": "v2",
+      "temporal_score": 1.0,
+      "flagged": true,
+      "pattern": "suspected_physical_loss",
+      "confidence": 0.5,
+      "next_step": "verification"
+    },
+    {
+      "seed": 5,
+      "kind": "steady",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 5,
+      "kind": "steady",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 5,
+      "kind": "single_spike",
+      "version": "v1",
+      "temporal_score": 0.213,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.464,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 5,
+      "kind": "single_spike",
+      "version": "v2",
+      "temporal_score": 0.213,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.464,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 5,
+      "kind": "persistent_weak",
+      "version": "v1",
+      "temporal_score": 0.201,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.46,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 5,
+      "kind": "persistent_weak",
+      "version": "v2",
+      "temporal_score": 0.312,
+      "flagged": true,
+      "pattern": "suspected_physical_loss",
+      "confidence": 0.48,
+      "next_step": "verification"
+    },
+    {
+      "seed": 5,
+      "kind": "recovery",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 5,
+      "kind": "recovery",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 5,
+      "kind": "demand_only",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "demand_surge",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 5,
+      "kind": "demand_only",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "demand_surge",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 5,
+      "kind": "billing_only",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "billing_artifact",
+      "confidence": 0.4,
+      "next_step": "meter_audit"
+    },
+    {
+      "seed": 5,
+      "kind": "billing_only",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "billing_artifact",
+      "confidence": 0.4,
+      "next_step": "meter_audit"
+    },
+    {
+      "seed": 5,
+      "kind": "obvious_loss",
+      "version": "v1",
+      "temporal_score": 1.0,
+      "flagged": true,
+      "pattern": "suspected_physical_loss",
+      "confidence": 0.5,
+      "next_step": "acoustic_survey"
+    },
+    {
+      "seed": 5,
+      "kind": "obvious_loss",
+      "version": "v2",
+      "temporal_score": 1.0,
+      "flagged": true,
+      "pattern": "suspected_physical_loss",
+      "confidence": 0.5,
+      "next_step": "verification"
+    },
+    {
+      "seed": 6,
+      "kind": "steady",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 6,
+      "kind": "steady",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 6,
+      "kind": "single_spike",
+      "version": "v1",
+      "temporal_score": 0.195,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.459,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 6,
+      "kind": "single_spike",
+      "version": "v2",
+      "temporal_score": 0.195,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.459,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 6,
+      "kind": "persistent_weak",
+      "version": "v1",
+      "temporal_score": 0.181,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.454,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 6,
+      "kind": "persistent_weak",
+      "version": "v2",
+      "temporal_score": 0.313,
+      "flagged": true,
+      "pattern": "suspected_physical_loss",
+      "confidence": 0.48,
+      "next_step": "verification"
+    },
+    {
+      "seed": 6,
+      "kind": "recovery",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 6,
+      "kind": "recovery",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 6,
+      "kind": "demand_only",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "demand_surge",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 6,
+      "kind": "demand_only",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "demand_surge",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 6,
+      "kind": "billing_only",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "billing_artifact",
+      "confidence": 0.4,
+      "next_step": "meter_audit"
+    },
+    {
+      "seed": 6,
+      "kind": "billing_only",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "billing_artifact",
+      "confidence": 0.4,
+      "next_step": "meter_audit"
+    },
+    {
+      "seed": 6,
+      "kind": "obvious_loss",
+      "version": "v1",
+      "temporal_score": 1.0,
+      "flagged": true,
+      "pattern": "suspected_physical_loss",
+      "confidence": 0.5,
+      "next_step": "acoustic_survey"
+    },
+    {
+      "seed": 6,
+      "kind": "obvious_loss",
+      "version": "v2",
+      "temporal_score": 1.0,
+      "flagged": true,
+      "pattern": "suspected_physical_loss",
+      "confidence": 0.5,
+      "next_step": "verification"
+    },
+    {
+      "seed": 7,
+      "kind": "steady",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 7,
+      "kind": "steady",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 7,
+      "kind": "single_spike",
+      "version": "v1",
+      "temporal_score": 0.209,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.463,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 7,
+      "kind": "single_spike",
+      "version": "v2",
+      "temporal_score": 0.209,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.463,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 7,
+      "kind": "persistent_weak",
+      "version": "v1",
+      "temporal_score": 0.196,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.459,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 7,
+      "kind": "persistent_weak",
+      "version": "v2",
+      "temporal_score": 0.326,
+      "flagged": true,
+      "pattern": "suspected_physical_loss",
+      "confidence": 0.48,
+      "next_step": "verification"
+    },
+    {
+      "seed": 7,
+      "kind": "recovery",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 7,
+      "kind": "recovery",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 7,
+      "kind": "demand_only",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "demand_surge",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 7,
+      "kind": "demand_only",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "demand_surge",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 7,
+      "kind": "billing_only",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "billing_artifact",
+      "confidence": 0.4,
+      "next_step": "meter_audit"
+    },
+    {
+      "seed": 7,
+      "kind": "billing_only",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "billing_artifact",
+      "confidence": 0.4,
+      "next_step": "meter_audit"
+    },
+    {
+      "seed": 7,
+      "kind": "obvious_loss",
+      "version": "v1",
+      "temporal_score": 1.0,
+      "flagged": true,
+      "pattern": "suspected_physical_loss",
+      "confidence": 0.5,
+      "next_step": "acoustic_survey"
+    },
+    {
+      "seed": 7,
+      "kind": "obvious_loss",
+      "version": "v2",
+      "temporal_score": 1.0,
+      "flagged": true,
+      "pattern": "suspected_physical_loss",
+      "confidence": 0.5,
+      "next_step": "verification"
+    },
+    {
+      "seed": 8,
+      "kind": "steady",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 8,
+      "kind": "steady",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 8,
+      "kind": "single_spike",
+      "version": "v1",
+      "temporal_score": 0.19,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.457,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 8,
+      "kind": "single_spike",
+      "version": "v2",
+      "temporal_score": 0.19,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.457,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 8,
+      "kind": "persistent_weak",
+      "version": "v1",
+      "temporal_score": 0.177,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.453,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 8,
+      "kind": "persistent_weak",
+      "version": "v2",
+      "temporal_score": 0.322,
+      "flagged": true,
+      "pattern": "suspected_physical_loss",
+      "confidence": 0.48,
+      "next_step": "verification"
+    },
+    {
+      "seed": 8,
+      "kind": "recovery",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 8,
+      "kind": "recovery",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 8,
+      "kind": "demand_only",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "demand_surge",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 8,
+      "kind": "demand_only",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "demand_surge",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 8,
+      "kind": "billing_only",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "billing_artifact",
+      "confidence": 0.4,
+      "next_step": "meter_audit"
+    },
+    {
+      "seed": 8,
+      "kind": "billing_only",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "billing_artifact",
+      "confidence": 0.4,
+      "next_step": "meter_audit"
+    },
+    {
+      "seed": 8,
+      "kind": "obvious_loss",
+      "version": "v1",
+      "temporal_score": 1.0,
+      "flagged": true,
+      "pattern": "suspected_physical_loss",
+      "confidence": 0.5,
+      "next_step": "acoustic_survey"
+    },
+    {
+      "seed": 8,
+      "kind": "obvious_loss",
+      "version": "v2",
+      "temporal_score": 1.0,
+      "flagged": true,
+      "pattern": "suspected_physical_loss",
+      "confidence": 0.5,
+      "next_step": "verification"
+    },
+    {
+      "seed": 9,
+      "kind": "steady",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 9,
+      "kind": "steady",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 9,
+      "kind": "single_spike",
+      "version": "v1",
+      "temporal_score": 0.169,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.451,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 9,
+      "kind": "single_spike",
+      "version": "v2",
+      "temporal_score": 0.169,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.451,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 9,
+      "kind": "persistent_weak",
+      "version": "v1",
+      "temporal_score": 0.152,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.446,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 9,
+      "kind": "persistent_weak",
+      "version": "v2",
+      "temporal_score": 0.303,
+      "flagged": true,
+      "pattern": "suspected_physical_loss",
+      "confidence": 0.48,
+      "next_step": "verification"
+    },
+    {
+      "seed": 9,
+      "kind": "recovery",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 9,
+      "kind": "recovery",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 9,
+      "kind": "demand_only",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "demand_surge",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 9,
+      "kind": "demand_only",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "demand_surge",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 9,
+      "kind": "billing_only",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "billing_artifact",
+      "confidence": 0.4,
+      "next_step": "meter_audit"
+    },
+    {
+      "seed": 9,
+      "kind": "billing_only",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "billing_artifact",
+      "confidence": 0.4,
+      "next_step": "meter_audit"
+    },
+    {
+      "seed": 9,
+      "kind": "obvious_loss",
+      "version": "v1",
+      "temporal_score": 1.0,
+      "flagged": true,
+      "pattern": "suspected_physical_loss",
+      "confidence": 0.5,
+      "next_step": "acoustic_survey"
+    },
+    {
+      "seed": 9,
+      "kind": "obvious_loss",
+      "version": "v2",
+      "temporal_score": 1.0,
+      "flagged": true,
+      "pattern": "suspected_physical_loss",
+      "confidence": 0.5,
+      "next_step": "verification"
+    },
+    {
+      "seed": 10,
+      "kind": "steady",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 10,
+      "kind": "steady",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 10,
+      "kind": "single_spike",
+      "version": "v1",
+      "temporal_score": 0.241,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.472,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 10,
+      "kind": "single_spike",
+      "version": "v2",
+      "temporal_score": 0.241,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.472,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 10,
+      "kind": "persistent_weak",
+      "version": "v1",
+      "temporal_score": 0.232,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.47,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 10,
+      "kind": "persistent_weak",
+      "version": "v2",
+      "temporal_score": 0.355,
+      "flagged": true,
+      "pattern": "suspected_physical_loss",
+      "confidence": 0.48,
+      "next_step": "verification"
+    },
+    {
+      "seed": 10,
+      "kind": "recovery",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 10,
+      "kind": "recovery",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 10,
+      "kind": "demand_only",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "demand_surge",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 10,
+      "kind": "demand_only",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "demand_surge",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 10,
+      "kind": "billing_only",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "billing_artifact",
+      "confidence": 0.4,
+      "next_step": "meter_audit"
+    },
+    {
+      "seed": 10,
+      "kind": "billing_only",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "billing_artifact",
+      "confidence": 0.4,
+      "next_step": "meter_audit"
+    },
+    {
+      "seed": 10,
+      "kind": "obvious_loss",
+      "version": "v1",
+      "temporal_score": 1.0,
+      "flagged": true,
+      "pattern": "suspected_physical_loss",
+      "confidence": 0.5,
+      "next_step": "acoustic_survey"
+    },
+    {
+      "seed": 10,
+      "kind": "obvious_loss",
+      "version": "v2",
+      "temporal_score": 1.0,
+      "flagged": true,
+      "pattern": "suspected_physical_loss",
+      "confidence": 0.5,
+      "next_step": "verification"
+    },
+    {
+      "seed": 11,
+      "kind": "steady",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 11,
+      "kind": "steady",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 11,
+      "kind": "single_spike",
+      "version": "v1",
+      "temporal_score": 0.23,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.469,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 11,
+      "kind": "single_spike",
+      "version": "v2",
+      "temporal_score": 0.23,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.469,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 11,
+      "kind": "persistent_weak",
+      "version": "v1",
+      "temporal_score": 0.219,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.466,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 11,
+      "kind": "persistent_weak",
+      "version": "v2",
+      "temporal_score": 0.314,
+      "flagged": true,
+      "pattern": "suspected_physical_loss",
+      "confidence": 0.48,
+      "next_step": "verification"
+    },
+    {
+      "seed": 11,
+      "kind": "recovery",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 11,
+      "kind": "recovery",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "stable_or_weak_signal",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 11,
+      "kind": "demand_only",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "demand_surge",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 11,
+      "kind": "demand_only",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "demand_surge",
+      "confidence": 0.4,
+      "next_step": "monitor"
+    },
+    {
+      "seed": 11,
+      "kind": "billing_only",
+      "version": "v1",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "billing_artifact",
+      "confidence": 0.4,
+      "next_step": "meter_audit"
+    },
+    {
+      "seed": 11,
+      "kind": "billing_only",
+      "version": "v2",
+      "temporal_score": 0.0,
+      "flagged": false,
+      "pattern": "billing_artifact",
+      "confidence": 0.4,
+      "next_step": "meter_audit"
+    },
+    {
+      "seed": 11,
+      "kind": "obvious_loss",
+      "version": "v1",
+      "temporal_score": 1.0,
+      "flagged": true,
+      "pattern": "suspected_physical_loss",
+      "confidence": 0.5,
+      "next_step": "acoustic_survey"
+    },
+    {
+      "seed": 11,
+      "kind": "obvious_loss",
+      "version": "v2",
+      "temporal_score": 1.0,
+      "flagged": true,
+      "pattern": "suspected_physical_loss",
+      "confidence": 0.5,
+      "next_step": "verification"
+    }
+  ]
+}

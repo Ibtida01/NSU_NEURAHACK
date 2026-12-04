@@ -19,6 +19,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Verify locked intelligence
+        run: python intelligence/verify_engine.py intelligence
       - name: Backend tests
         working-directory: code/backend
         run: |

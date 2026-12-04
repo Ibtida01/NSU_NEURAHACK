@@ -1,0 +1,103 @@
+{
+  "MASS_INVALID": {
+    "status": 200,
+    "seconds": 0.777,
+    "result": {
+      "batch_id": "MASS_INVALID",
+      "name": "5,000 adversarial invalid records",
+      "expect": "Reject all; preserve rank",
+      "files": [],
+      "status": "rejected",
+      "ingested_at": "2026-12-04T09:35:08+00:00",
+      "accepted": 0,
+      "rejected": 5000,
+      "changes": []
+    }
+  },
+  "FLOOD_C": {
+    "status": 200,
+    "seconds": 4.562,
+    "result": {
+      "batch_id": "FLOOD_C",
+      "name": "10,000 adversarial reports + pressure outage",
+      "expect": "Verification only; compact queue and stale feed",
+      "files": [],
+      "status": "ingested",
+      "ingested_at": "2026-12-04T09:35:13+00:00",
+      "accepted": 10000,
+      "rejected": 0,
+      "changes": [
+        {
+          "dma_id": "DMA-DHN-003",
+          "before": {
+            "rank": 4,
+            "confidence": 0.407,
+            "review_required": true
+          },
+          "after": {
+            "rank": 3,
+            "confidence": 0.42,
+            "review_required": true
+          }
+        },
+        {
+          "dma_id": "DMA-GUL-014",
+          "before": {
+            "rank": 1,
+            "confidence": 0.804,
+            "review_required": true
+          },
+          "after": {
+            "rank": 1,
+            "confidence": 0.35,
+            "review_required": true
+          }
+        },
+        {
+          "dma_id": "DMA-JTR-002",
+          "before": {
+            "rank": 3,
+            "confidence": 0.4,
+            "review_required": true
+          },
+          "after": {
+            "rank": 4,
+            "confidence": 0.4,
+            "review_required": true
+          }
+        },
+        {
+          "dma_id": "DMA-MDP-007",
+          "before": {
+            "rank": 2,
+            "confidence": 0.738,
+            "review_required": true
+          },
+          "after": {
+            "rank": 2,
+            "confidence": 0.35,
+            "review_required": true
+          }
+        }
+      ]
+    }
+  },
+  "flood_queue_bytes": 42575,
+  "flood_dhanmondi": {
+    "citizen_summary": {
+      "raw_count": 10010,
+      "cluster_count": 54,
+      "meaningful_clusters": 45,
+      "channels": [
+        "app",
+        "call_center",
+        "social",
+        "ward_booth"
+      ]
+    },
+    "decision": "report_only_conflict",
+    "confidence": 0.42,
+    "priority_score": 40.08,
+    "next_step": "verification"
+  }
+}

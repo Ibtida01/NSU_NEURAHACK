@@ -1,0 +1,154 @@
+[
+  {
+    "dma_id": "DMA-GUL-014",
+    "full_score": 73.37,
+    "factors": {
+      "temporal": 37.136,
+      "hydraulic": 11.55,
+      "citizen": 9.804,
+      "impact": 10.48,
+      "corroboration": 4.4,
+      "verification": 0,
+      "billing_review": 0
+    },
+    "score_without": {
+      "temporal": 30.83,
+      "hydraulic": 57.42,
+      "citizen": 63.57,
+      "impact": 62.89
+    }
+  },
+  {
+    "dma_id": "DMA-MDP-007",
+    "full_score": 60.45,
+    "factors": {
+      "temporal": 41.8,
+      "hydraulic": 6.216,
+      "citizen": 0.0,
+      "impact": 10.064,
+      "corroboration": 2.368,
+      "verification": 0,
+      "billing_review": 0
+    },
+    "score_without": {
+      "temporal": 12.28,
+      "hydraulic": 51.86,
+      "citizen": 60.45,
+      "impact": 50.38
+    }
+  },
+  {
+    "dma_id": "DMA-JTR-002",
+    "full_score": 9.09,
+    "factors": {
+      "temporal": 0.0,
+      "hydraulic": 0.0,
+      "citizen": 0.0,
+      "impact": 9.088,
+      "corroboration": 0,
+      "verification": 0,
+      "billing_review": 0
+    },
+    "score_without": {
+      "temporal": 9.09,
+      "hydraulic": 9.09,
+      "citizen": 9.09,
+      "impact": 0.0
+    }
+  },
+  {
+    "dma_id": "DMA-DHN-003",
+    "full_score": 5.08,
+    "factors": {
+      "temporal": 0.0,
+      "hydraulic": 0.777,
+      "citizen": 0.0,
+      "impact": 4.304,
+      "corroboration": 0,
+      "verification": 0,
+      "billing_review": 0
+    },
+    "score_without": {
+      "temporal": 5.08,
+      "hydraulic": 4.3,
+      "citizen": 5.08,
+      "impact": 0.78
+    }
+  },
+  {
+    "dma_id": "DMA-MDP-019",
+    "full_score": 2.26,
+    "factors": {
+      "temporal": 0.0,
+      "hydraulic": 0.0,
+      "citizen": 0.0,
+      "impact": 2.256,
+      "corroboration": 0,
+      "verification": 0,
+      "billing_review": 0
+    },
+    "score_without": {
+      "temporal": 2.26,
+      "hydraulic": 2.26,
+      "citizen": 2.26,
+      "impact": 0.0
+    }
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "full_score": 1.41,
+    "factors": {
+      "temporal": 0.0,
+      "hydraulic": 0.0,
+      "citizen": 0.0,
+      "impact": 1.408,
+      "corroboration": 0,
+      "verification": 0,
+      "billing_review": 0
+    },
+    "score_without": {
+      "temporal": 1.41,
+      "hydraulic": 1.41,
+      "citizen": 1.41,
+      "impact": 0.0
+    }
+  },
+  {
+    "dma_id": "DMA-BRD-005",
+    "full_score": 1.09,
+    "factors": {
+      "temporal": 0.0,
+      "hydraulic": 0.0,
+      "citizen": 0.0,
+      "impact": 1.088,
+      "corroboration": 0,
+      "verification": 0,
+      "billing_review": 0
+    },
+    "score_without": {
+      "temporal": 1.07,
+      "hydraulic": 1.09,
+      "citizen": 1.09,
+      "impact": 0.0
+    }
+  },
+  {
+    "dma_id": "DMA-MOT-012",
+    "full_score": 0.45,
+    "factors": {
+      "temporal": 0.0,
+      "hydraulic": 0.0,
+      "citizen": 0.0,
+      "impact": 0.448,
+      "corroboration": 0,
+      "verification": 0,
+      "billing_review": 0
+    },
+    "score_without": {
+      "temporal": 0.45,
+      "hydraulic": 0.45,
+      "citizen": 0.45,
+      "impact": 0.0
+    }
+  }
+]

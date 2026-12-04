@@ -7,17 +7,17 @@ services:
         required: false
     environment:
       DATA_DIR: /data
-      DB_PATH: /state/app.db
+      DB_PATH: /state/app-v41.db
     volumes:
-      - ./problem-set/data/Data_Pack:/data:ro   # organizer Data_Pack (schemas, samples, scenarios)
+      - ./intelligence/Data_Pack:/data:ro   # organizer Data_Pack (schemas, samples, scenarios)
       - state:/state                             # SQLite database
       - ./docs:/app/docs                         # load-test + validation results shown in the UI
-    ports: ["8000:8000"]
+    ports: ["127.0.0.1:8000:8000"]
   frontend:
     build:
       context: code/frontend
       args: { NEXT_PUBLIC_API_URL: "http://localhost:8000" }
-    ports: ["3000:3000"]
+    ports: ["127.0.0.1:3000:3000"]
     depends_on:
       backend: { condition: service_healthy }
 volumes:

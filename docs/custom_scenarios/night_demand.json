@@ -1,0 +1,24 @@
+{
+  "name": "night_demand",
+  "focus": [
+    "DMA-BRD-005"
+  ],
+  "steps": [
+    {
+      "op": "ingest",
+      "entity": "dma_metrics",
+      "csv": "night_demand.csv"
+    },
+    {
+      "op": "clock",
+      "timestamp": "2025-12-02T01:00:00Z",
+      "checks": [
+        {
+          "dma_id": "DMA-BRD-005",
+          "path": "next_step",
+          "equals": "verification"
+        }
+      ]
+    }
+  ]
+}

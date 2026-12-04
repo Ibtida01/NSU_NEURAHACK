@@ -28,7 +28,7 @@ def health():
     snap = pipeline.latest or {}
     roles = {name: {"status": "down", "reason": "disabled by operator"} if name in pipeline.disabled_roles
              else snap.get("roles", {}).get(name, {"status": "unknown"}) for name in config.ROLES}
-    ok = database == "up" and snap.get("ranker_mode") == "fusion" and not snap.get("role_gaps")
+    ok = database == "up" and snap.get("ranker_mode") == "fusion" and not snap.get("role_gaps") and snap.get("global_ingest_status")=="ok"
     return {
         "status": "ok" if ok else "degraded",
         "database": database,
@@ -68,13 +68,19 @@ def toggle_fusion(body: Toggle):
 
 @router.post("/ops/db")
 def toggle_db(body: Toggle):
+    if engine_adapter.engine is not None:
+        if body.enabled: engine_adapter.engine.recover()
+        else: engine_adapter.engine.mark_unavailable("database outage")
     db.simulate_failure = not body.enabled
+    if body.enabled and engine_adapter.engine is not None: db.bump_revision(); pipeline.run("database recovered")
     event("db_toggled", enabled=body.enabled)
     return {"database": "up" if body.enabled else "down (simulated)"}
 
 
 @router.post("/ops/clock")
 def set_clock(body: Clock):
+    if engine_adapter.engine is not None:
+        engine_adapter.command("clock", {"timestamp":body.as_of.isoformat()})
     pipeline.as_of = body.as_of
     pipeline.clock_override = body.as_of
     event("clock_set", as_of=body.as_of.isoformat())
@@ -104,7 +110,8 @@ def reset():
     pipeline.force_fusion_failure = False
     pipeline.as_of = config.AS_OF_DEFAULT
     pipeline.clock_override = None
-    ingest.load_starter()
-    engine_adapter.reset()
+    if engine_adapter.engine is not None:
+        engine_adapter.reset(); engine_adapter.project()
+    else: ingest.load_starter()
     event("reset")
     return pipeline.run("reset to baseline")

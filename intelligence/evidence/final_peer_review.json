@@ -1,0 +1,4288 @@
+{
+  "scope": "Full-engine official scenario orderings; native generated histories differ. Synthetic safety checks, not field accuracy. Peer tests run separately with default Isolation Forest.",
+  "peer_iforest_in_this_comparison": false,
+  "clock_policy": "Six-hour citizen window, one-hour sensor heartbeat and 36-hour metric age apply to all overlays; scenario history is not permanent active evidence.",
+  "orders": [
+    {
+      "order": "AB",
+      "v4_1": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 58.3,
+          "confidence": 0.723,
+          "action": "acoustic_survey",
+          "pattern": "suspected_physical_loss"
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 2,
+          "priority": 50.21,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "suspected_physical_loss"
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 3,
+          "priority": 21.38,
+          "confidence": 0.4,
+          "action": "meter_audit",
+          "pattern": "billing_artifact"
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 4,
+          "priority": 4.94,
+          "confidence": 0.405,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 5,
+          "priority": 2.26,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 6,
+          "priority": 1.41,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 7,
+          "priority": 1.09,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 8,
+          "priority": 0.45,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        }
+      ],
+      "peer_final": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 0.6433,
+          "confidence": 0.7937,
+          "decision": "suspected_loss_with_demand_surge",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 1
+          }
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 2,
+          "priority": 0.6271,
+          "confidence": 0.8014,
+          "decision": "suspected_physical_loss",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 0
+          }
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 3,
+          "priority": 0.2071,
+          "confidence": 0.6,
+          "decision": "report_driven_suspicion",
+          "crew": null
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 4,
+          "priority": 0.0973,
+          "confidence": 0.9106,
+          "decision": "data_artifact",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 5,
+          "priority": 0.0615,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 6,
+          "priority": 0.0576,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 7,
+          "priority": 0.0561,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 8,
+          "priority": 0.0531,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        }
+      ]
+    },
+    {
+      "order": "AC",
+      "v4_1": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 52.15,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "suspected_physical_loss"
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 2,
+          "priority": 50.21,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "suspected_physical_loss"
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 3,
+          "priority": 21.38,
+          "confidence": 0.4,
+          "action": "meter_audit",
+          "pattern": "billing_artifact"
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 4,
+          "priority": 4.47,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 5,
+          "priority": 2.26,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 6,
+          "priority": 1.41,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 7,
+          "priority": 1.09,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 8,
+          "priority": 0.45,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        }
+      ],
+      "peer_final": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 0.6433,
+          "confidence": 0.44,
+          "decision": "suspected_loss_with_demand_surge",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 1
+          }
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 2,
+          "priority": 0.6271,
+          "confidence": 0.44,
+          "decision": "suspected_physical_loss",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 0
+          }
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 3,
+          "priority": 0.0973,
+          "confidence": 0.9106,
+          "decision": "data_artifact",
+          "crew": null
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 4,
+          "priority": 0.0694,
+          "confidence": 0.8787,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 5,
+          "priority": 0.0615,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 6,
+          "priority": 0.0576,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 7,
+          "priority": 0.0561,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 8,
+          "priority": 0.0531,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        }
+      ]
+    },
+    {
+      "order": "AD",
+      "v4_1": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 55.47,
+          "confidence": 0.5,
+          "action": "verification",
+          "pattern": "suspected_loss_and_demand"
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 2,
+          "priority": 51.33,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "suspected_physical_loss"
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 3,
+          "priority": 22.5,
+          "confidence": 0.4,
+          "action": "meter_audit",
+          "pattern": "billing_artifact"
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 4,
+          "priority": 5.15,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "open_work_review"
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 5,
+          "priority": 2.26,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 6,
+          "priority": 1.41,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 7,
+          "priority": 1.09,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 8,
+          "priority": 0.45,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        }
+      ],
+      "peer_final": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 0.7168,
+          "confidence": 0.8459,
+          "decision": "suspected_loss_with_demand_surge",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 1
+          }
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 2,
+          "priority": 0.6064,
+          "confidence": 0.7721,
+          "decision": "suspected_physical_loss",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 0
+          }
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 3,
+          "priority": 0.1024,
+          "confidence": 0.9106,
+          "decision": "data_artifact",
+          "crew": null
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 4,
+          "priority": 0.0695,
+          "confidence": 0.9393,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 5,
+          "priority": 0.0615,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 6,
+          "priority": 0.0576,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 7,
+          "priority": 0.0561,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 8,
+          "priority": 0.0531,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        }
+      ]
+    },
+    {
+      "order": "AE",
+      "v4_1": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 58.3,
+          "confidence": 0.723,
+          "action": "acoustic_survey",
+          "pattern": "suspected_physical_loss"
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 2,
+          "priority": 21.38,
+          "confidence": 0.4,
+          "action": "meter_audit",
+          "pattern": "billing_artifact"
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 3,
+          "priority": 8.31,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 4,
+          "priority": 4.94,
+          "confidence": 0.405,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 5,
+          "priority": 2.26,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 6,
+          "priority": 1.41,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 7,
+          "priority": 1.09,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 8,
+          "priority": 0.45,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        }
+      ],
+      "peer_final": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 0.6433,
+          "confidence": 0.7937,
+          "decision": "suspected_loss_with_demand_surge",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 1
+          }
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 2,
+          "priority": 0.0973,
+          "confidence": 0.9106,
+          "decision": "data_artifact",
+          "crew": null
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 3,
+          "priority": 0.0685,
+          "confidence": 0.9396,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 4,
+          "priority": 0.0615,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 5,
+          "priority": 0.0576,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 6,
+          "priority": 0.0561,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 7,
+          "priority": 0.0531,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 8,
+          "priority": 0.0517,
+          "confidence": 0.9222,
+          "decision": "recently_resolved",
+          "crew": null
+        }
+      ]
+    },
+    {
+      "order": "BA",
+      "v4_1": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 58.3,
+          "confidence": 0.723,
+          "action": "acoustic_survey",
+          "pattern": "suspected_physical_loss"
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 2,
+          "priority": 50.21,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "suspected_physical_loss"
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 3,
+          "priority": 21.38,
+          "confidence": 0.4,
+          "action": "meter_audit",
+          "pattern": "billing_artifact"
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 4,
+          "priority": 4.94,
+          "confidence": 0.405,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 5,
+          "priority": 2.26,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 6,
+          "priority": 1.41,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 7,
+          "priority": 1.09,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 8,
+          "priority": 0.45,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        }
+      ],
+      "peer_final": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 0.6433,
+          "confidence": 0.7937,
+          "decision": "suspected_loss_with_demand_surge",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 1
+          }
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 2,
+          "priority": 0.6271,
+          "confidence": 0.8014,
+          "decision": "suspected_physical_loss",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 0
+          }
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 3,
+          "priority": 0.2071,
+          "confidence": 0.6,
+          "decision": "report_driven_suspicion",
+          "crew": null
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 4,
+          "priority": 0.0973,
+          "confidence": 0.9106,
+          "decision": "data_artifact",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 5,
+          "priority": 0.0615,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 6,
+          "priority": 0.0576,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 7,
+          "priority": 0.0561,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 8,
+          "priority": 0.0531,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        }
+      ]
+    },
+    {
+      "order": "BC",
+      "v4_1": [
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 1,
+          "priority": 59.73,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "suspected_physical_loss"
+        },
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 2,
+          "priority": 51.86,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "suspected_physical_loss"
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 3,
+          "priority": 29.79,
+          "confidence": 0.42,
+          "action": "verification",
+          "pattern": "report_only_conflict"
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 4,
+          "priority": 9.09,
+          "confidence": 0.4,
+          "action": "case_review",
+          "pattern": "open_work_review"
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 5,
+          "priority": 2.26,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 6,
+          "priority": 1.41,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 7,
+          "priority": 1.09,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 8,
+          "priority": 0.45,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        }
+      ],
+      "peer_final": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 0.6674,
+          "confidence": 0.44,
+          "decision": "suspected_loss_with_demand_surge",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 1
+          }
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 2,
+          "priority": 0.6371,
+          "confidence": 0.44,
+          "decision": "suspected_physical_loss",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 0
+          }
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 3,
+          "priority": 0.2222,
+          "confidence": 0.6,
+          "decision": "report_driven_suspicion",
+          "crew": null
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 4,
+          "priority": 0.0961,
+          "confidence": 0.8623,
+          "decision": "open_work_order",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 5,
+          "priority": 0.0615,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 6,
+          "priority": 0.0576,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 7,
+          "priority": 0.0561,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 8,
+          "priority": 0.0531,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        }
+      ]
+    },
+    {
+      "order": "BD",
+      "v4_1": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 55.47,
+          "confidence": 0.5,
+          "action": "verification",
+          "pattern": "suspected_loss_and_demand"
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 2,
+          "priority": 51.33,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "suspected_physical_loss"
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 3,
+          "priority": 10.5,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "open_work_review"
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 4,
+          "priority": 5.15,
+          "confidence": 0.4,
+          "action": "case_review",
+          "pattern": "open_work_review"
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 5,
+          "priority": 2.26,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 6,
+          "priority": 1.41,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 7,
+          "priority": 1.09,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 8,
+          "priority": 0.45,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        }
+      ],
+      "peer_final": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 0.7168,
+          "confidence": 0.8459,
+          "decision": "suspected_loss_with_demand_surge",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 1
+          }
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 2,
+          "priority": 0.6064,
+          "confidence": 0.7721,
+          "decision": "suspected_physical_loss",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 0
+          }
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 3,
+          "priority": 0.1024,
+          "confidence": 0.8603,
+          "decision": "open_work_order",
+          "crew": null
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 4,
+          "priority": 0.0899,
+          "confidence": 0.6,
+          "decision": "report_driven_suspicion",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 5,
+          "priority": 0.0615,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 6,
+          "priority": 0.0576,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 7,
+          "priority": 0.0561,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 8,
+          "priority": 0.0531,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        }
+      ]
+    },
+    {
+      "order": "BE",
+      "v4_1": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 58.3,
+          "confidence": 0.723,
+          "action": "acoustic_survey",
+          "pattern": "suspected_physical_loss"
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 2,
+          "priority": 9.38,
+          "confidence": 0.4,
+          "action": "case_review",
+          "pattern": "open_work_review"
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 3,
+          "priority": 8.31,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 4,
+          "priority": 4.94,
+          "confidence": 0.405,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 5,
+          "priority": 2.26,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 6,
+          "priority": 1.41,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 7,
+          "priority": 1.09,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 8,
+          "priority": 0.45,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        }
+      ],
+      "peer_final": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 0.6433,
+          "confidence": 0.7937,
+          "decision": "suspected_loss_with_demand_surge",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 1
+          }
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 2,
+          "priority": 0.2071,
+          "confidence": 0.6,
+          "decision": "report_driven_suspicion",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 0
+          }
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 3,
+          "priority": 0.0973,
+          "confidence": 0.8619,
+          "decision": "open_work_order",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 4,
+          "priority": 0.0615,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 5,
+          "priority": 0.0576,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 6,
+          "priority": 0.0561,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 7,
+          "priority": 0.0531,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 8,
+          "priority": 0.0517,
+          "confidence": 0.9222,
+          "decision": "recently_resolved",
+          "crew": null
+        }
+      ]
+    },
+    {
+      "order": "CA",
+      "v4_1": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 52.15,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "suspected_physical_loss"
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 2,
+          "priority": 50.21,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "suspected_physical_loss"
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 3,
+          "priority": 21.38,
+          "confidence": 0.4,
+          "action": "meter_audit",
+          "pattern": "billing_artifact"
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 4,
+          "priority": 4.47,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 5,
+          "priority": 2.26,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 6,
+          "priority": 1.41,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 7,
+          "priority": 1.09,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 8,
+          "priority": 0.45,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        }
+      ],
+      "peer_final": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 0.6705,
+          "confidence": 0.44,
+          "decision": "suspected_loss_with_demand_surge",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 1
+          }
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 2,
+          "priority": 0.6404,
+          "confidence": 0.44,
+          "decision": "suspected_physical_loss",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 0
+          }
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 3,
+          "priority": 0.0973,
+          "confidence": 0.9106,
+          "decision": "data_artifact",
+          "crew": null
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 4,
+          "priority": 0.0694,
+          "confidence": 0.8787,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 5,
+          "priority": 0.0615,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 6,
+          "priority": 0.0576,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 7,
+          "priority": 0.0561,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 8,
+          "priority": 0.0531,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        }
+      ]
+    },
+    {
+      "order": "CB",
+      "v4_1": [
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 1,
+          "priority": 59.73,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "suspected_physical_loss"
+        },
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 2,
+          "priority": 51.86,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "suspected_physical_loss"
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 3,
+          "priority": 29.79,
+          "confidence": 0.42,
+          "action": "verification",
+          "pattern": "report_only_conflict"
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 4,
+          "priority": 9.09,
+          "confidence": 0.4,
+          "action": "case_review",
+          "pattern": "open_work_review"
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 5,
+          "priority": 2.26,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 6,
+          "priority": 1.41,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 7,
+          "priority": 1.09,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 8,
+          "priority": 0.45,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        }
+      ],
+      "peer_final": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 0.6705,
+          "confidence": 0.44,
+          "decision": "suspected_loss_with_demand_surge",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 1
+          }
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 2,
+          "priority": 0.6404,
+          "confidence": 0.44,
+          "decision": "suspected_physical_loss",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 0
+          }
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 3,
+          "priority": 0.2222,
+          "confidence": 0.6,
+          "decision": "report_driven_suspicion",
+          "crew": null
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 4,
+          "priority": 0.0961,
+          "confidence": 0.8623,
+          "decision": "open_work_order",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 5,
+          "priority": 0.0615,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 6,
+          "priority": 0.0576,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 7,
+          "priority": 0.0561,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 8,
+          "priority": 0.0531,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        }
+      ]
+    },
+    {
+      "order": "CD",
+      "v4_1": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 55.47,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "suspected_loss_and_demand"
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 2,
+          "priority": 51.33,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "suspected_physical_loss"
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 3,
+          "priority": 10.5,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "open_work_review"
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 4,
+          "priority": 5.15,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "open_work_review"
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 5,
+          "priority": 2.26,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 6,
+          "priority": 1.41,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 7,
+          "priority": 1.09,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 8,
+          "priority": 0.45,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        }
+      ],
+      "peer_final": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 0.6705,
+          "confidence": 0.44,
+          "decision": "suspected_loss_with_demand_surge",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 1
+          }
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 2,
+          "priority": 0.6404,
+          "confidence": 0.44,
+          "decision": "suspected_physical_loss",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 0
+          }
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 3,
+          "priority": 0.1024,
+          "confidence": 0.8603,
+          "decision": "open_work_order",
+          "crew": null
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 4,
+          "priority": 0.0702,
+          "confidence": 0.8795,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 5,
+          "priority": 0.0615,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 6,
+          "priority": 0.0576,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 7,
+          "priority": 0.0561,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 8,
+          "priority": 0.0531,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        }
+      ]
+    },
+    {
+      "order": "CE",
+      "v4_1": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 52.15,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "suspected_physical_loss"
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 2,
+          "priority": 9.38,
+          "confidence": 0.4,
+          "action": "case_review",
+          "pattern": "open_work_review"
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 3,
+          "priority": 8.31,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 4,
+          "priority": 4.47,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 5,
+          "priority": 2.26,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 6,
+          "priority": 1.41,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 7,
+          "priority": 1.09,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 8,
+          "priority": 0.45,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        }
+      ],
+      "peer_final": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 0.6705,
+          "confidence": 0.44,
+          "decision": "suspected_loss_with_demand_surge",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 1
+          }
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 2,
+          "priority": 0.0973,
+          "confidence": 0.8619,
+          "decision": "open_work_order",
+          "crew": null
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 3,
+          "priority": 0.0694,
+          "confidence": 0.8787,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 4,
+          "priority": 0.0615,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 5,
+          "priority": 0.0576,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 6,
+          "priority": 0.0561,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 7,
+          "priority": 0.0531,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 8,
+          "priority": 0.0459,
+          "confidence": 0.44,
+          "decision": "recently_resolved",
+          "crew": null
+        }
+      ]
+    },
+    {
+      "order": "DA",
+      "v4_1": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 55.47,
+          "confidence": 0.5,
+          "action": "verification",
+          "pattern": "suspected_loss_and_demand"
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 2,
+          "priority": 51.33,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "suspected_physical_loss"
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 3,
+          "priority": 22.5,
+          "confidence": 0.4,
+          "action": "meter_audit",
+          "pattern": "billing_artifact"
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 4,
+          "priority": 5.15,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "open_work_review"
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 5,
+          "priority": 2.26,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 6,
+          "priority": 1.41,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 7,
+          "priority": 1.09,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 8,
+          "priority": 0.45,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        }
+      ],
+      "peer_final": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 0.7168,
+          "confidence": 0.8459,
+          "decision": "suspected_loss_with_demand_surge",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 1
+          }
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 2,
+          "priority": 0.6064,
+          "confidence": 0.7721,
+          "decision": "suspected_physical_loss",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 0
+          }
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 3,
+          "priority": 0.1024,
+          "confidence": 0.9106,
+          "decision": "data_artifact",
+          "crew": null
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 4,
+          "priority": 0.0695,
+          "confidence": 0.9393,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 5,
+          "priority": 0.0615,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 6,
+          "priority": 0.0576,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 7,
+          "priority": 0.0561,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 8,
+          "priority": 0.0531,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        }
+      ]
+    },
+    {
+      "order": "DB",
+      "v4_1": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 55.47,
+          "confidence": 0.5,
+          "action": "verification",
+          "pattern": "suspected_loss_and_demand"
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 2,
+          "priority": 51.33,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "suspected_physical_loss"
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 3,
+          "priority": 10.5,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "open_work_review"
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 4,
+          "priority": 5.15,
+          "confidence": 0.4,
+          "action": "case_review",
+          "pattern": "open_work_review"
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 5,
+          "priority": 2.26,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 6,
+          "priority": 1.41,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 7,
+          "priority": 1.09,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 8,
+          "priority": 0.45,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        }
+      ],
+      "peer_final": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 0.7168,
+          "confidence": 0.8459,
+          "decision": "suspected_loss_with_demand_surge",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 1
+          }
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 2,
+          "priority": 0.6064,
+          "confidence": 0.7721,
+          "decision": "suspected_physical_loss",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 0
+          }
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 3,
+          "priority": 0.1024,
+          "confidence": 0.8603,
+          "decision": "open_work_order",
+          "crew": null
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 4,
+          "priority": 0.0899,
+          "confidence": 0.6,
+          "decision": "report_driven_suspicion",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 5,
+          "priority": 0.0615,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 6,
+          "priority": 0.0576,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 7,
+          "priority": 0.0561,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 8,
+          "priority": 0.0531,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        }
+      ]
+    },
+    {
+      "order": "DC",
+      "v4_1": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 55.47,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "suspected_loss_and_demand"
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 2,
+          "priority": 51.33,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "suspected_physical_loss"
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 3,
+          "priority": 10.5,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "open_work_review"
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 4,
+          "priority": 5.15,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "open_work_review"
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 5,
+          "priority": 2.26,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 6,
+          "priority": 1.41,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 7,
+          "priority": 1.09,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 8,
+          "priority": 0.45,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        }
+      ],
+      "peer_final": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 0.7168,
+          "confidence": 0.44,
+          "decision": "suspected_loss_with_demand_surge",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 1
+          }
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 2,
+          "priority": 0.6064,
+          "confidence": 0.44,
+          "decision": "suspected_physical_loss",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 0
+          }
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 3,
+          "priority": 0.1024,
+          "confidence": 0.8603,
+          "decision": "open_work_order",
+          "crew": null
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 4,
+          "priority": 0.0702,
+          "confidence": 0.8795,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 5,
+          "priority": 0.0615,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 6,
+          "priority": 0.0576,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 7,
+          "priority": 0.0561,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 8,
+          "priority": 0.0531,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        }
+      ]
+    },
+    {
+      "order": "DE",
+      "v4_1": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 55.47,
+          "confidence": 0.5,
+          "action": "verification",
+          "pattern": "suspected_loss_and_demand"
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 2,
+          "priority": 10.5,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "open_work_review"
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 3,
+          "priority": 8.31,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 4,
+          "priority": 5.15,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "open_work_review"
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 5,
+          "priority": 2.26,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 6,
+          "priority": 1.41,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 7,
+          "priority": 1.09,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 8,
+          "priority": 0.45,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        }
+      ],
+      "peer_final": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 0.7168,
+          "confidence": 0.8459,
+          "decision": "suspected_loss_with_demand_surge",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 1
+          }
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 2,
+          "priority": 0.1024,
+          "confidence": 0.8603,
+          "decision": "open_work_order",
+          "crew": null
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 3,
+          "priority": 0.0695,
+          "confidence": 0.9393,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 4,
+          "priority": 0.0615,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 5,
+          "priority": 0.0576,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 6,
+          "priority": 0.0561,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 7,
+          "priority": 0.0531,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 8,
+          "priority": 0.0447,
+          "confidence": 0.9238,
+          "decision": "recently_resolved",
+          "crew": null
+        }
+      ]
+    },
+    {
+      "order": "EA",
+      "v4_1": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 58.3,
+          "confidence": 0.723,
+          "action": "acoustic_survey",
+          "pattern": "suspected_physical_loss"
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 2,
+          "priority": 21.38,
+          "confidence": 0.4,
+          "action": "meter_audit",
+          "pattern": "billing_artifact"
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 3,
+          "priority": 8.31,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 4,
+          "priority": 4.94,
+          "confidence": 0.405,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 5,
+          "priority": 2.26,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 6,
+          "priority": 1.41,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 7,
+          "priority": 1.09,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 8,
+          "priority": 0.45,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        }
+      ],
+      "peer_final": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 0.6433,
+          "confidence": 0.7937,
+          "decision": "suspected_loss_with_demand_surge",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 1
+          }
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 2,
+          "priority": 0.0973,
+          "confidence": 0.9106,
+          "decision": "data_artifact",
+          "crew": null
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 3,
+          "priority": 0.0685,
+          "confidence": 0.9396,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 4,
+          "priority": 0.0615,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 5,
+          "priority": 0.0576,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 6,
+          "priority": 0.0561,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 7,
+          "priority": 0.0531,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 8,
+          "priority": 0.0517,
+          "confidence": 0.9222,
+          "decision": "recently_resolved",
+          "crew": null
+        }
+      ]
+    },
+    {
+      "order": "EB",
+      "v4_1": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 58.3,
+          "confidence": 0.723,
+          "action": "acoustic_survey",
+          "pattern": "suspected_physical_loss"
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 2,
+          "priority": 9.38,
+          "confidence": 0.4,
+          "action": "case_review",
+          "pattern": "open_work_review"
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 3,
+          "priority": 8.31,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 4,
+          "priority": 4.94,
+          "confidence": 0.405,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 5,
+          "priority": 2.26,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 6,
+          "priority": 1.41,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 7,
+          "priority": 1.09,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 8,
+          "priority": 0.45,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        }
+      ],
+      "peer_final": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 0.6433,
+          "confidence": 0.7937,
+          "decision": "suspected_loss_with_demand_surge",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 1
+          }
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 2,
+          "priority": 0.2071,
+          "confidence": 0.6,
+          "decision": "report_driven_suspicion",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 0
+          }
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 3,
+          "priority": 0.0973,
+          "confidence": 0.8619,
+          "decision": "open_work_order",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 4,
+          "priority": 0.0615,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 5,
+          "priority": 0.0576,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 6,
+          "priority": 0.0561,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 7,
+          "priority": 0.0531,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 8,
+          "priority": 0.0517,
+          "confidence": 0.9222,
+          "decision": "recently_resolved",
+          "crew": null
+        }
+      ]
+    },
+    {
+      "order": "EC",
+      "v4_1": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 52.15,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "suspected_physical_loss"
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 2,
+          "priority": 9.38,
+          "confidence": 0.4,
+          "action": "case_review",
+          "pattern": "open_work_review"
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 3,
+          "priority": 8.31,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 4,
+          "priority": 4.47,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 5,
+          "priority": 2.26,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 6,
+          "priority": 1.41,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 7,
+          "priority": 1.09,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 8,
+          "priority": 0.45,
+          "confidence": 0.4,
+          "action": "monitor",
+          "pattern": "stable_or_weak_signal"
+        }
+      ],
+      "peer_final": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 0.6433,
+          "confidence": 0.44,
+          "decision": "suspected_loss_with_demand_surge",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 1
+          }
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 2,
+          "priority": 0.0973,
+          "confidence": 0.8619,
+          "decision": "open_work_order",
+          "crew": null
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 3,
+          "priority": 0.0694,
+          "confidence": 0.8787,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 4,
+          "priority": 0.0615,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 5,
+          "priority": 0.0576,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 6,
+          "priority": 0.0561,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 7,
+          "priority": 0.0531,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 8,
+          "priority": 0.0459,
+          "confidence": 0.44,
+          "decision": "recently_resolved",
+          "crew": null
+        }
+      ]
+    },
+    {
+      "order": "ED",
+      "v4_1": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 55.47,
+          "confidence": 0.5,
+          "action": "verification",
+          "pattern": "suspected_loss_and_demand"
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 2,
+          "priority": 10.5,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "open_work_review"
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 3,
+          "priority": 8.31,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 4,
+          "priority": 5.15,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "open_work_review"
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 5,
+          "priority": 2.26,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 6,
+          "priority": 1.41,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 7,
+          "priority": 1.09,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 8,
+          "priority": 0.45,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        }
+      ],
+      "peer_final": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 0.7168,
+          "confidence": 0.8459,
+          "decision": "suspected_loss_with_demand_surge",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 1
+          }
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 2,
+          "priority": 0.1024,
+          "confidence": 0.8603,
+          "decision": "open_work_order",
+          "crew": null
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 3,
+          "priority": 0.0695,
+          "confidence": 0.9393,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 4,
+          "priority": 0.0615,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 5,
+          "priority": 0.0576,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 6,
+          "priority": 0.0561,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 7,
+          "priority": 0.0531,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 8,
+          "priority": 0.0447,
+          "confidence": 0.9238,
+          "decision": "recently_resolved",
+          "crew": null
+        }
+      ]
+    },
+    {
+      "order": "ABCDE",
+      "v4_1": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 55.47,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "suspected_loss_and_demand"
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 2,
+          "priority": 22.5,
+          "confidence": 0.4,
+          "action": "meter_audit",
+          "pattern": "billing_artifact"
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 3,
+          "priority": 8.31,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 4,
+          "priority": 5.15,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "open_work_review"
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 5,
+          "priority": 2.26,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 6,
+          "priority": 1.41,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 7,
+          "priority": 1.09,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 8,
+          "priority": 0.45,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        }
+      ],
+      "peer_final": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 0.6433,
+          "confidence": 0.44,
+          "decision": "suspected_loss_with_demand_surge",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 1
+          }
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 2,
+          "priority": 0.1024,
+          "confidence": 0.9106,
+          "decision": "data_artifact",
+          "crew": null
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 3,
+          "priority": 0.0908,
+          "confidence": 0.6,
+          "decision": "report_driven_suspicion",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 0
+          }
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 4,
+          "priority": 0.0615,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 5,
+          "priority": 0.0576,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 6,
+          "priority": 0.0561,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 7,
+          "priority": 0.0531,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 8,
+          "priority": 0.0395,
+          "confidence": 0.44,
+          "decision": "recently_resolved",
+          "crew": null
+        }
+      ]
+    },
+    {
+      "order": "EDCBA",
+      "v4_1": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 55.47,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "suspected_loss_and_demand"
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 2,
+          "priority": 22.5,
+          "confidence": 0.4,
+          "action": "meter_audit",
+          "pattern": "billing_artifact"
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 3,
+          "priority": 8.31,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 4,
+          "priority": 5.15,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "open_work_review"
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 5,
+          "priority": 2.26,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 6,
+          "priority": 1.41,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 7,
+          "priority": 1.09,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 8,
+          "priority": 0.45,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        }
+      ],
+      "peer_final": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 0.7168,
+          "confidence": 0.44,
+          "decision": "suspected_loss_with_demand_surge",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 1
+          }
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 2,
+          "priority": 0.1024,
+          "confidence": 0.9106,
+          "decision": "data_artifact",
+          "crew": null
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 3,
+          "priority": 0.0908,
+          "confidence": 0.6,
+          "decision": "report_driven_suspicion",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 0
+          }
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 4,
+          "priority": 0.0615,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 5,
+          "priority": 0.0576,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 6,
+          "priority": 0.0561,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 7,
+          "priority": 0.0531,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 8,
+          "priority": 0.0395,
+          "confidence": 0.44,
+          "decision": "recently_resolved",
+          "crew": null
+        }
+      ]
+    },
+    {
+      "order": "CEBAD",
+      "v4_1": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 55.47,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "suspected_loss_and_demand"
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 2,
+          "priority": 22.5,
+          "confidence": 0.4,
+          "action": "meter_audit",
+          "pattern": "billing_artifact"
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 3,
+          "priority": 8.31,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 4,
+          "priority": 5.15,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "open_work_review"
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 5,
+          "priority": 2.26,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 6,
+          "priority": 1.41,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 7,
+          "priority": 1.09,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 8,
+          "priority": 0.45,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        }
+      ],
+      "peer_final": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 0.6705,
+          "confidence": 0.44,
+          "decision": "suspected_loss_with_demand_surge",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 1
+          }
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 2,
+          "priority": 0.1024,
+          "confidence": 0.9106,
+          "decision": "data_artifact",
+          "crew": null
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 3,
+          "priority": 0.0908,
+          "confidence": 0.6,
+          "decision": "report_driven_suspicion",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 0
+          }
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 4,
+          "priority": 0.0615,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 5,
+          "priority": 0.0576,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 6,
+          "priority": 0.0561,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 7,
+          "priority": 0.0531,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 8,
+          "priority": 0.0395,
+          "confidence": 0.44,
+          "decision": "recently_resolved",
+          "crew": null
+        }
+      ]
+    },
+    {
+      "order": "ECDB",
+      "v4_1": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 55.47,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "suspected_loss_and_demand"
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 2,
+          "priority": 10.5,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "open_work_review"
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 3,
+          "priority": 8.31,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 4,
+          "priority": 5.15,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "open_work_review"
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 5,
+          "priority": 2.26,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 6,
+          "priority": 1.41,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 7,
+          "priority": 1.09,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 8,
+          "priority": 0.45,
+          "confidence": 0.35,
+          "action": "verification",
+          "pattern": "stable_or_weak_signal"
+        }
+      ],
+      "peer_final": [
+        {
+          "dma": "DMA-MDP-007",
+          "rank": 1,
+          "priority": 0.6433,
+          "confidence": 0.44,
+          "decision": "suspected_loss_with_demand_surge",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 1
+          }
+        },
+        {
+          "dma": "DMA-JTR-002",
+          "rank": 2,
+          "priority": 0.1024,
+          "confidence": 0.8603,
+          "decision": "open_work_order",
+          "crew": null
+        },
+        {
+          "dma": "DMA-DHN-003",
+          "rank": 3,
+          "priority": 0.0908,
+          "confidence": 0.6,
+          "decision": "report_driven_suspicion",
+          "crew": {
+            "crew_id": "CREW-N1",
+            "crew_name": "Night Acoustic Crew 1",
+            "crew_type": "acoustic_survey",
+            "assignee_role": "crew_lead_night",
+            "capacity_left_after": 0
+          }
+        },
+        {
+          "dma": "DMA-MDP-019",
+          "rank": 4,
+          "priority": 0.0615,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-UTT-011",
+          "rank": 5,
+          "priority": 0.0576,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-BRD-005",
+          "rank": 6,
+          "priority": 0.0561,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-MOT-012",
+          "rank": 7,
+          "priority": 0.0531,
+          "confidence": 0.8309,
+          "decision": "no_action",
+          "crew": null
+        },
+        {
+          "dma": "DMA-GUL-014",
+          "rank": 8,
+          "priority": 0.0395,
+          "confidence": 0.44,
+          "decision": "recently_resolved",
+          "crew": null
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "text": "leak nahi",
+      "expected": "unclear",
+      "v4_1": "unclear",
+      "v4": "suspected_leak"
+    },
+    {
+      "text": "leak nahin",
+      "expected": "unclear",
+      "v4_1": "unclear",
+      "v4": "suspected_leak"
+    },
+    {
+      "text": "leak na",
+      "expected": "unclear",
+      "v4_1": "unclear",
+      "v4": "suspected_leak"
+    },
+    {
+      "text": "পাইপ লিক নাই",
+      "expected": "unclear",
+      "v4_1": "unclear",
+      "v4": "suspected_leak"
+    },
+    {
+      "text": "পাইপ লিক না",
+      "expected": "unclear",
+      "v4_1": "unclear",
+      "v4": "suspected_leak"
+    },
+    {
+      "text": "লিক নয়",
+      "expected": "unclear",
+      "v4_1": "unclear",
+      "v4": "unclear"
+    },
+    {
+      "text": "pipe futa nai",
+      "expected": "unclear",
+      "v4_1": "unclear",
+      "v4": "suspected_leak"
+    },
+    {
+      "text": "no pipe burst",
+      "expected": "unclear",
+      "v4_1": "unclear",
+      "v4": "suspected_leak"
+    },
+    {
+      "text": "pipe not burst",
+      "expected": "unclear",
+      "v4_1": "unclear",
+      "v4": "suspected_leak"
+    },
+    {
+      "text": "পাইপ ফুটো নেই",
+      "expected": "unclear",
+      "v4_1": "unclear",
+      "v4": "suspected_leak"
+    },
+    {
+      "text": "pipe leak kortese",
+      "expected": "suspected_leak",
+      "v4_1": "suspected_leak",
+      "v4": "suspected_leak"
+    },
+    {
+      "text": "পাইপ লিক হচ্ছে",
+      "expected": "suspected_leak",
+      "v4_1": "suspected_leak",
+      "v4": "suspected_leak"
+    },
+    {
+      "text": "leak nahi but low pressure",
+      "expected": "low_pressure",
+      "v4_1": "low_pressure",
+      "v4": "low_pressure"
+    },
+    {
+      "text": "pani nai",
+      "expected": "no_water",
+      "v4_1": "no_water",
+      "v4": "no_water"
+    },
+    {
+      "text": "pipe burst",
+      "expected": "suspected_leak",
+      "v4_1": "suspected_leak",
+      "v4": "suspected_leak"
+    },
+    {
+      "text": "leak repaired but low pressure",
+      "expected": "low_pressure",
+      "v4_1": "low_pressure",
+      "v4": "low_pressure"
+    }
+  ],
+  "peer_remaining_issues": {
+    "mutable_cache": true,
+    "off_shift_suggestion": {
+      "crew_id": "CREW-N1",
+      "crew_name": "Night Acoustic Crew 1",
+      "crew_type": "acoustic_survey",
+      "assignee_role": "crew_lead_night",
+      "capacity_left_after": 1
+    },
+    "valid_conflicting_observation_peer": {
+      "kind": "dma_metrics",
+      "source": "api",
+      "accepted": 1,
+      "duplicates_ignored": 0,
+      "revised": 1,
+      "rejected_count": 0,
+      "rejected": [],
+      "warnings": []
+    },
+    "valid_conflicting_observation_v4_1": {
+      "accepted": 0,
+      "rejected": [
+        {
+          "entity": "dma_metrics",
+          "row": 1,
+          "source": "live",
+          "reason": "conflicting existing observation; explicit correction required"
+        }
+      ],
+      "unchanged": 0
+    },
+    "dense_float64_bytes_10000": 800000000
+  },
+  "checks": [
+    {
+      "test": "AB bounded sorted human-only",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "AB billing",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "AB expired report burst not counted",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "AB unchanged v4 decisions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "AC bounded sorted human-only",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "AC billing",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "AC targeted pressure degradation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "AC unrelated DMA freshness follows own heartbeat and metric age",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "AC unchanged v4 decisions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "AD bounded sorted human-only",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "AD billing",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "AD unchanged v4 decisions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "AE bounded sorted human-only",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "AE billing",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "AE repair rank + evidence",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "AE unchanged v4 decisions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "BA bounded sorted human-only",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "BA billing",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "BA expired report burst not counted",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "BA unchanged v4 decisions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "BC bounded sorted human-only",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "BC current report conflict",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "BC targeted pressure degradation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "BC unrelated DMA freshness follows own heartbeat and metric age",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "BC unchanged v4 decisions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "BD bounded sorted human-only",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "BD expired report burst not counted",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "BD unchanged v4 decisions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "BE bounded sorted human-only",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "BE expired report burst not counted",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "BE repair rank + evidence",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "BE unchanged v4 decisions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "CA bounded sorted human-only",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "CA billing",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "CA targeted pressure degradation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "CA unrelated DMA freshness follows own heartbeat and metric age",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "CA unchanged v4 decisions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "CB bounded sorted human-only",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "CB current report conflict",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "CB targeted pressure degradation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "CB unrelated DMA freshness follows own heartbeat and metric age",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "CB unchanged v4 decisions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "CD bounded sorted human-only",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "CD targeted pressure degradation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "CD unrelated DMA freshness follows own heartbeat and metric age",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "CD unchanged v4 decisions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "CE bounded sorted human-only",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "CE targeted pressure degradation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "CE unrelated DMA freshness follows own heartbeat and metric age",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "CE repair rank + evidence",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "CE unchanged v4 decisions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "DA bounded sorted human-only",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "DA billing",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "DA unchanged v4 decisions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "DB bounded sorted human-only",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "DB expired report burst not counted",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "DB unchanged v4 decisions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "DC bounded sorted human-only",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "DC targeted pressure degradation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "DC unrelated DMA freshness follows own heartbeat and metric age",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "DC unchanged v4 decisions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "DE bounded sorted human-only",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "DE repair rank + evidence",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "DE unchanged v4 decisions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "EA bounded sorted human-only",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "EA billing",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "EA repair rank + evidence",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "EA unchanged v4 decisions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "EB bounded sorted human-only",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "EB expired report burst not counted",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "EB repair rank + evidence",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "EB unchanged v4 decisions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "EC bounded sorted human-only",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "EC targeted pressure degradation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "EC unrelated DMA freshness follows own heartbeat and metric age",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "EC repair rank + evidence",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "EC unchanged v4 decisions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "ED bounded sorted human-only",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "ED repair rank + evidence",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "ED unchanged v4 decisions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "ABCDE bounded sorted human-only",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "ABCDE billing",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "ABCDE expired report burst not counted",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "ABCDE targeted pressure degradation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "ABCDE unrelated DMA freshness follows own heartbeat and metric age",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "ABCDE repair rank + evidence",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "ABCDE unchanged v4 decisions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "EDCBA bounded sorted human-only",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "EDCBA billing",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "EDCBA expired report burst not counted",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "EDCBA targeted pressure degradation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "EDCBA unrelated DMA freshness follows own heartbeat and metric age",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "EDCBA repair rank + evidence",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "EDCBA unchanged v4 decisions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "CEBAD bounded sorted human-only",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "CEBAD billing",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "CEBAD expired report burst not counted",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "CEBAD targeted pressure degradation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "CEBAD unrelated DMA freshness follows own heartbeat and metric age",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "CEBAD repair rank + evidence",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "CEBAD unchanged v4 decisions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "ECDB bounded sorted human-only",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "ECDB expired report burst not counted",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "ECDB targeted pressure degradation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "ECDB unrelated DMA freshness follows own heartbeat and metric age",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "ECDB repair rank + evidence",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "ECDB unchanged v4 decisions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "intent leak nahi",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "intent leak nahin",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "intent leak na",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "intent পাইপ লিক নাই",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "intent পাইপ লিক না",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "intent লিক নয়",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "intent pipe futa nai",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "intent no pipe burst",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "intent pipe not burst",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "intent পাইপ ফুটো নেই",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "intent pipe leak kortese",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "intent পাইপ লিক হচ্ছে",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "intent leak nahi but low pressure",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "intent pani nai",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "intent pipe burst",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "intent leak repaired but low pressure",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "repair reference linked",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "repair display expires",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "post repair recurrence observable",
+      "pass": true,
+      "detail": {
+        "priority": 54.06,
+        "pattern": "suspected_physical_loss"
+      }
+    },
+    {
+      "test": "valid conflicting key rejected v4.1",
+      "pass": true,
+      "detail": {
+        "accepted": 0,
+        "rejected": [
+          {
+            "entity": "dma_metrics",
+            "row": 1,
+            "source": "live",
+            "reason": "conflicting existing observation; explicit correction required"
+          }
+        ],
+        "unchanged": 0
+      }
+    },
+    {
+      "test": "future staged data cannot advance replay clock",
+      "pass": true,
+      "detail": null
+    }
+  ],
+  "passed": 128,
+  "total": 128
+}

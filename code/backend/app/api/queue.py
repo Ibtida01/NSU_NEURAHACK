@@ -1,4 +1,5 @@
 import json
+from copy import deepcopy
 
 from fastapi import APIRouter, HTTPException, Response
 
@@ -16,9 +17,16 @@ async def get_queue():
             pipeline.run("first request")
         except db.DBUnavailable:
             raise HTTPException(503, "no snapshot yet and database unavailable")
-    key = (id(pipeline.latest), db.simulate_failure)
+    key = (id(pipeline.latest), db.simulate_failure, bool(engine_adapter.engine and engine_adapter.engine.health()["read_only"]))
     if _encoded[0] != key:  # encode once per snapshot (~40 KB with engine evidence), not once per poll
-        _encoded[:] = [key, json.dumps({**pipeline.latest, "read_only": db.simulate_failure}, default=str).encode()]
+        snap=deepcopy(pipeline.latest)
+        stale=db.simulate_failure or bool(snap.get("read_only")) or bool(engine_adapter.engine and engine_adapter.engine.health()["read_only"])
+        if stale:
+            for item in snap["items"]:
+                item["suggested_crew"]=None; item["review_required"]=True; item["degraded"]=True
+                item.setdefault("caveats",[]).append("Stale cached snapshot — read-only")
+            snap["ranker_mode"]="last_snapshot"
+        _encoded[:] = [key, json.dumps({**snap, "read_only": stale}, default=str).encode()]
     return Response(_encoded[1], media_type="application/json")
 
 
@@ -73,7 +81,7 @@ def geo():
     """Map layers: DMA polygons (only some DMAs have one), critical sites, located citizen reports."""
     path = config.DATA_DIR / "samples/dma_boundaries.geojson"
     boundaries = json.loads(path.read_text()) if path.exists() else {"type": "FeatureCollection", "features": []}
-    reports = [r for r in db.get_records("citizen_reports") if r.get("lat") is not None and r.get("lon") is not None]
+    reports = [r for r in db.get_records("citizen_reports") if r.get("lat") is not None and r.get("lon") is not None][:500]
     return {"boundaries": boundaries, "sites": db.get_records("critical_sites"),
             "reports": [{k: r.get(k) for k in ("report_id", "ts", "channel", "lat", "lon", "dma_id_hint")} for r in reports]}
 
@@ -84,25 +92,48 @@ def list_feeds():
 
 
 @router.get("/dma/{dma_id}")
-def dma_detail(dma_id: str):
+def dma_detail(dma_id: str, offset: int=0, limit: int=100):
+    if offset<0 or not 1<=limit<=500: raise HTTPException(422,"invalid pagination")
     master = next((d for d in db.get_records("dma_master") if d["dma_id"] == dma_id), None)
     if not master:
         raise HTTPException(404, f"unknown DMA '{dma_id}'")
     by_dma = lambda entity: [r for r in db.get_records(entity) if r.get("dma_id") == dma_id]  # noqa: E731
     eng = engine_adapter.detail(dma_id)  # None when engine is off: fall back to stored rows + plug-in signals
     metrics = eng["metrics"] if eng else sorted(by_dma("dma_metrics"), key=lambda r: r["ts"])
+    report_page=engine_adapter.engine.report_evidence(dma_id,offset,limit) if eng else None
+    if report_page: report_page["revision"]=db.revision()
+    raw_reports={r["report_id"]:r for r in db.get_records("citizen_reports")}
+    reports=[{**raw_reports.get(r["report_id"],{}),**r} for r in report_page["items"]] if report_page else sorted([r for r in raw_reports.values() if r.get("dma_id_hint")==dma_id],key=lambda r:r["ts"])[offset:offset+limit]
+    reading=latest_reading(metrics, by_dma("dma_flag_overlays"))
     return {
         "dma": master,
         "metrics": metrics,
-        "latest_reading": latest_reading(metrics, by_dma("dma_flag_overlays")),
+        "latest_reading": reading,
         "flag_overlays": by_dma("dma_flag_overlays"),
         "feeds": by_dma("feed_status"),
-        "reports": sorted([r for r in db.get_records("citizen_reports") if r.get("dma_id_hint") == dma_id],
-                          key=lambda r: r["ts"]),
+        "reports": reports, "report_page": {k:v for k,v in report_page.items() if k!="items"} if report_page else None,
         "pressure_events": by_dma("pressure_events"),
         "critical_sites": by_dma("critical_sites"),
         "cases": db.q("SELECT * FROM cases WHERE dma_id=? ORDER BY updated_at DESC", (dma_id,)),
-        "queue_item": next((i for i in (pipeline.latest or {}).get("items", []) if i["dma_id"] == dma_id), None),
+        "queue_item": {**next((i for i in (pipeline.latest or {}).get("items", []) if i["dma_id"] == dma_id), {}),**eng["item"]} if eng else next((i for i in (pipeline.latest or {}).get("items", []) if i["dma_id"] == dma_id), None),
         "signals": eng["roles"] if eng else pipeline.signals_for(dma_id),
         "night_flow_baseline": eng.get("night_flow_baseline") if eng else None,
     }
+
+
+@router.get("/dma/{dma_id}/report-evidence")
+def report_evidence(dma_id: str, offset:int=0, limit:int=100, revision:int|None=None):
+    if engine_adapter.engine is None: raise HTTPException(503,"Intelligence unavailable")
+    if revision is not None and revision!=db.revision(): raise HTTPException(409,"Stale revision")
+    try:return {**engine_adapter.engine.report_evidence(dma_id,offset,limit),"revision":db.revision()}
+    except engine_adapter.RevisionConflict as e: raise HTTPException(409,str(e))
+    except StopIteration: raise HTTPException(404,"unknown DMA")
+    except ValueError as e: raise HTTPException(422,str(e))
+
+@router.get("/unmapped-evidence")
+def unmapped_evidence(offset:int=0,limit:int=100,revision:int|None=None):
+    if engine_adapter.engine is None: raise HTTPException(503,"Intelligence unavailable")
+    if revision is not None and revision!=db.revision(): raise HTTPException(409,"Stale revision")
+    try:return {**engine_adapter.engine.unmapped_evidence(offset,limit),"revision":db.revision()}
+    except engine_adapter.RevisionConflict as e: raise HTTPException(409,str(e))
+    except ValueError as e: raise HTTPException(422,str(e))

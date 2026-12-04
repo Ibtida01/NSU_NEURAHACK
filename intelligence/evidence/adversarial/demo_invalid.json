@@ -1,0 +1,101 @@
+{
+  "accepted": 0,
+  "rejected": 5000,
+  "state_unchanged": true,
+  "case": "invalid",
+  "policy_version": "3.0.0",
+  "as_of": "2025-12-01T18:00:00Z",
+  "dma_count": 8,
+  "auto_dispatch": false,
+  "elapsed_seconds": 0.298,
+  "top_queue": [
+    {
+      "rank": 1,
+      "dma_id": "DMA-GUL-014",
+      "priority_score": 73.37,
+      "confidence": 0.804,
+      "pattern": "suspected_physical_loss",
+      "next_step": "acoustic_survey",
+      "degraded": false,
+      "mode": "normal",
+      "review_required": true
+    },
+    {
+      "rank": 2,
+      "dma_id": "DMA-MDP-007",
+      "priority_score": 60.45,
+      "confidence": 0.738,
+      "pattern": "suspected_physical_loss",
+      "next_step": "acoustic_survey",
+      "degraded": false,
+      "mode": "normal",
+      "review_required": true
+    },
+    {
+      "rank": 3,
+      "dma_id": "DMA-JTR-002",
+      "priority_score": 9.09,
+      "confidence": 0.4,
+      "pattern": "open_work_review",
+      "next_step": "case_review",
+      "degraded": false,
+      "mode": "normal",
+      "review_required": true
+    },
+    {
+      "rank": 4,
+      "dma_id": "DMA-DHN-003",
+      "priority_score": 5.08,
+      "confidence": 0.407,
+      "pattern": "stable_or_weak_signal",
+      "next_step": "monitor",
+      "degraded": false,
+      "mode": "normal",
+      "review_required": true
+    },
+    {
+      "rank": 5,
+      "dma_id": "DMA-MDP-019",
+      "priority_score": 2.26,
+      "confidence": 0.4,
+      "pattern": "stable_or_weak_signal",
+      "next_step": "monitor",
+      "degraded": false,
+      "mode": "normal",
+      "review_required": true
+    },
+    {
+      "rank": 6,
+      "dma_id": "DMA-UTT-011",
+      "priority_score": 1.41,
+      "confidence": 0.4,
+      "pattern": "stable_or_weak_signal",
+      "next_step": "monitor",
+      "degraded": false,
+      "mode": "normal",
+      "review_required": true
+    },
+    {
+      "rank": 7,
+      "dma_id": "DMA-BRD-005",
+      "priority_score": 1.09,
+      "confidence": 0.4,
+      "pattern": "stable_or_weak_signal",
+      "next_step": "monitor",
+      "degraded": false,
+      "mode": "normal",
+      "review_required": true
+    },
+    {
+      "rank": 8,
+      "dma_id": "DMA-MOT-012",
+      "priority_score": 0.45,
+      "confidence": 0.4,
+      "pattern": "stable_or_weak_signal",
+      "next_step": "monitor",
+      "degraded": false,
+      "mode": "normal",
+      "review_required": true
+    }
+  ]
+}
