@@ -1,0 +1,267 @@
+{
+  "passed": 41,
+  "total": 41,
+  "checks": [
+    {
+      "test": "initial revision zero",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "compact scores identical to full",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "caller cannot mutate cached result",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "concurrent same-revision writers exactly one commits",
+      "pass": true,
+      "detail": [
+        "committed",
+        "conflict"
+      ]
+    },
+    {
+      "test": "one revision increment",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "old evidence revision rejected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "invalid replay atomic",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "B+C still report conflict",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "B+C still stale",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "structured evidence and Banglish",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "member pagination complete unique",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "pagination bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "stale read-only suppress all crews",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "stale detail suppresses crew",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "stale writes blocked",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "explicit recovery clears stale state",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "role failure safe through adapter",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "reset preserves monotonic revision and restores normal",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "ingest copies caller-owned lists",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "intent I am not getting water",
+      "pass": true,
+      "detail": {
+        "expected": "no_water",
+        "actual": "no_water"
+      }
+    },
+    {
+      "test": "intent পানি পাচ্ছি না",
+      "pass": true,
+      "detail": {
+        "expected": "no_water",
+        "actual": "no_water"
+      }
+    },
+    {
+      "test": "intent supply bondho",
+      "pass": true,
+      "detail": {
+        "expected": "no_water",
+        "actual": "no_water"
+      }
+    },
+    {
+      "test": "intent pani ashena",
+      "pass": true,
+      "detail": {
+        "expected": "no_water",
+        "actual": "no_water"
+      }
+    },
+    {
+      "test": "intent very little water",
+      "pass": true,
+      "detail": {
+        "expected": "low_pressure",
+        "actual": "low_pressure"
+      }
+    },
+    {
+      "test": "intent প্রেসার কম",
+      "pass": true,
+      "detail": {
+        "expected": "low_pressure",
+        "actual": "low_pressure"
+      }
+    },
+    {
+      "test": "intent pipe fete",
+      "pass": true,
+      "detail": {
+        "expected": "suspected_leak",
+        "actual": "suspected_leak"
+      }
+    },
+    {
+      "test": "intent পানি বের হচ্ছে",
+      "pass": true,
+      "detail": {
+        "expected": "suspected_leak",
+        "actual": "suspected_leak"
+      }
+    },
+    {
+      "test": "intent no pipe leak",
+      "pass": true,
+      "detail": {
+        "expected": "unclear",
+        "actual": "unclear"
+      }
+    },
+    {
+      "test": "intent pipe leak na",
+      "pass": true,
+      "detail": {
+        "expected": "unclear",
+        "actual": "unclear"
+      }
+    },
+    {
+      "test": "intent পাইপ লিক নেই",
+      "pass": true,
+      "detail": {
+        "expected": "unclear",
+        "actual": "unclear"
+      }
+    },
+    {
+      "test": "intent no water, supply restored",
+      "pass": true,
+      "detail": {
+        "expected": "unclear",
+        "actual": "unclear"
+      }
+    },
+    {
+      "test": "intent leak repaired but low pressure",
+      "pass": true,
+      "detail": {
+        "expected": "low_pressure",
+        "actual": "low_pressure"
+      }
+    },
+    {
+      "test": "10k flood accepted",
+      "pass": true,
+      "detail": 10000
+    },
+    {
+      "test": "compact flood payload < 10% full",
+      "pass": true,
+      "detail": {
+        "full_bytes": 1157727,
+        "compact_bytes": 21381
+      }
+    },
+    {
+      "test": "flood member page bounded",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "flood decision preserved",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "flood detail avoids giant cluster payload",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "coordinated multi-DMA flood accepted",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "multi-DMA flood avoids acoustic dispatch DMA-DHN-003",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "multi-DMA flood avoids acoustic dispatch DMA-UTT-011",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "multi-DMA flood avoids acoustic dispatch DMA-BRD-005",
+      "pass": true,
+      "detail": null
+    }
+  ],
+  "benchmark": {
+    "scope": "In-process synchronized compact cached reads, NOT HTTP or database",
+    "requests": 200,
+    "concurrency": 8,
+    "elapsed_seconds": 0.063,
+    "p95_ms": 1.752,
+    "throughput_per_second": 3152.57,
+    "full_bytes": 1157727,
+    "compact_bytes": 21381,
+    "flood_mutation_seconds": 3.376
+  }
+}

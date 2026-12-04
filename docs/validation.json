@@ -1,0 +1,25 @@
+{
+  "rows": [
+    {
+      "label": "V4.1 frozen engine synthetic/regression assertions",
+      "value": "3,280/3,280 (release evidence)"
+    },
+    {
+      "label": "Integrated backend pytest",
+      "value": "2/2 suites passed"
+    },
+    {
+      "label": "HTTP 5,000 malformed inputs",
+      "value": "5,000 rejected"
+    },
+    {
+      "label": "HTTP report flood",
+      "value": "10,000 accepted; 54 clusters from 10,010 active reports"
+    },
+    {
+      "label": "HTTP concurrency test",
+      "value": "2,161 requests; 0 errors; P95 177.5 ms"
+    }
+  ],
+  "note": "Synthetic engineering evaluation and local HTTP only; not field accuracy. Full frontend build and cloud deployment pending."
+}

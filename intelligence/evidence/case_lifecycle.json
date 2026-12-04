@@ -1,0 +1,119 @@
+[
+  {
+    "event": "ingest",
+    "entity": "dma_master",
+    "source": "starter",
+    "accepted": 8,
+    "rejected": 0,
+    "unchanged": 0,
+    "at": "2025-12-01T18:00:00Z"
+  },
+  {
+    "event": "ingest",
+    "entity": "dma_metrics",
+    "source": "starter",
+    "accepted": 17,
+    "rejected": 0,
+    "unchanged": 0,
+    "at": "2025-12-01T18:00:00Z"
+  },
+  {
+    "event": "ingest",
+    "entity": "citizen_reports",
+    "source": "starter",
+    "accepted": 5,
+    "rejected": 0,
+    "unchanged": 0,
+    "at": "2025-12-01T18:00:00Z"
+  },
+  {
+    "event": "ingest",
+    "entity": "work_orders",
+    "source": "starter",
+    "accepted": 4,
+    "rejected": 0,
+    "unchanged": 0,
+    "at": "2025-12-01T18:00:00Z"
+  },
+  {
+    "event": "ingest",
+    "entity": "pressure_events",
+    "source": "starter",
+    "accepted": 3,
+    "rejected": 0,
+    "unchanged": 0,
+    "at": "2025-12-01T18:00:00Z"
+  },
+  {
+    "event": "ingest",
+    "entity": "critical_sites",
+    "source": "starter",
+    "accepted": 5,
+    "rejected": 0,
+    "unchanged": 0,
+    "at": "2025-12-01T18:00:00Z"
+  },
+  {
+    "event": "ingest",
+    "entity": "crews",
+    "source": "starter",
+    "accepted": 5,
+    "rejected": 0,
+    "unchanged": 0,
+    "at": "2025-12-01T18:00:00Z"
+  },
+  {
+    "event": "ingest",
+    "entity": "landmark_gazetteer",
+    "source": "starter",
+    "accepted": 8,
+    "rejected": 0,
+    "unchanged": 0,
+    "at": "2025-12-01T18:00:00Z"
+  },
+  {
+    "event": "ingest",
+    "entity": "dma_metrics",
+    "source": "generated_baseline",
+    "accepted": 336,
+    "rejected": 0,
+    "unchanged": 0,
+    "at": "2025-12-01T18:00:00Z"
+  },
+  {
+    "event": "case_transition",
+    "at": "2025-12-01T18:00:00Z",
+    "actor": "demo_coordinator",
+    "wo_id": "WO-8831",
+    "owner": "crew_lead_night",
+    "previous_status": "open",
+    "status": "assigned",
+    "closed_at": null,
+    "resolution_code": null,
+    "notes": null
+  },
+  {
+    "event": "case_transition",
+    "at": "2025-12-01T18:00:00Z",
+    "actor": "demo_crew",
+    "wo_id": "WO-8831",
+    "owner": "crew_lead_night",
+    "previous_status": "assigned",
+    "status": "in_progress",
+    "closed_at": null,
+    "resolution_code": null,
+    "notes": null
+  },
+  {
+    "event": "case_transition",
+    "at": "2025-12-01T18:00:00Z",
+    "actor": "demo_coordinator",
+    "wo_id": "WO-8831",
+    "owner": "crew_lead_night",
+    "previous_status": "in_progress",
+    "status": "closed",
+    "closed_at": "2025-12-01T18:00:00Z",
+    "resolution_code": "verified",
+    "notes": "Demo operator closure"
+  }
+]

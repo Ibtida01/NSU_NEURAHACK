@@ -1,0 +1,2444 @@
+{
+  "scope": "Shared v3 history and generated observations; v3 final pattern vs peer temporal role pattern (not peer fusion); not blind field accuracy.",
+  "isolation_forest_enabled": true,
+  "seeds_per_condition": 8,
+  "cases": 128,
+  "summary": {
+    "steady": {
+      "n": 8,
+      "v3_flag": 0,
+      "v3_physical": 0,
+      "peer_physical": 0,
+      "peer_night_signal": 0
+    },
+    "noisy_steady": {
+      "n": 8,
+      "v3_flag": 1,
+      "v3_physical": 1,
+      "peer_physical": 0,
+      "peer_night_signal": 3
+    },
+    "billing_flagged": {
+      "n": 8,
+      "v3_flag": 0,
+      "v3_physical": 0,
+      "peer_physical": 0,
+      "peer_night_signal": 0
+    },
+    "billing_unflagged": {
+      "n": 8,
+      "v3_flag": 0,
+      "v3_physical": 0,
+      "peer_physical": 0,
+      "peer_night_signal": 0
+    },
+    "day_demand": {
+      "n": 8,
+      "v3_flag": 0,
+      "v3_physical": 0,
+      "peer_physical": 0,
+      "peer_night_signal": 0
+    },
+    "night_demand": {
+      "n": 8,
+      "v3_flag": 8,
+      "v3_physical": 0,
+      "peer_physical": 7,
+      "peer_night_signal": 8
+    },
+    "single_spike": {
+      "n": 8,
+      "v3_flag": 6,
+      "v3_physical": 0,
+      "peer_physical": 4,
+      "peer_night_signal": 8
+    },
+    "weak_leak": {
+      "n": 8,
+      "v3_flag": 8,
+      "v3_physical": 7,
+      "peer_physical": 4,
+      "peer_night_signal": 8
+    },
+    "strong_leak": {
+      "n": 8,
+      "v3_flag": 8,
+      "v3_physical": 8,
+      "peer_physical": 8,
+      "peer_night_signal": 8
+    },
+    "gradual_leak": {
+      "n": 8,
+      "v3_flag": 8,
+      "v3_physical": 8,
+      "peer_physical": 8,
+      "peer_night_signal": 8
+    },
+    "combined_leak_demand": {
+      "n": 8,
+      "v3_flag": 8,
+      "v3_physical": 8,
+      "peer_physical": 8,
+      "peer_night_signal": 8
+    },
+    "recovery": {
+      "n": 8,
+      "v3_flag": 0,
+      "v3_physical": 0,
+      "peer_physical": 0,
+      "peer_night_signal": 0
+    },
+    "missing_inflow": {
+      "n": 8,
+      "v3_flag": 8,
+      "v3_physical": 0,
+      "peer_physical": 8,
+      "peer_night_signal": 8
+    },
+    "stale_metrics": {
+      "n": 8,
+      "v3_flag": 8,
+      "v3_physical": 8,
+      "peer_physical": 8,
+      "peer_night_signal": 8
+    },
+    "contaminated_history": {
+      "n": 8,
+      "v3_flag": 8,
+      "v3_physical": 0,
+      "peer_physical": 0,
+      "peer_night_signal": 0
+    },
+    "sparse_history": {
+      "n": 8,
+      "v3_flag": 0,
+      "v3_physical": 0,
+      "peer_physical": 0,
+      "peer_night_signal": 0
+    }
+  },
+  "rows": [
+    {
+      "seed": 0,
+      "condition": "steady",
+      "dma": "DMA-DHN-003",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "case_review",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "normal"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 0,
+      "condition": "noisy_steady",
+      "dma": "DMA-DHN-003",
+      "v3_temporal_score": 0.17,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "case_review",
+      "peer_score": 0.2248906126923898,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "unusual_pattern"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 0,
+      "condition": "billing_flagged",
+      "dma": "DMA-DHN-003",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "meter_audit",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "billing_artifact"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 0,
+      "condition": "billing_unflagged",
+      "dma": "DMA-DHN-003",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "meter_audit",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "billing_artifact"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 0,
+      "condition": "day_demand",
+      "dma": "DMA-DHN-003",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "monitor",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": true,
+      "peer_patterns": [
+        "demand_surge"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 0,
+      "condition": "night_demand",
+      "dma": "DMA-DHN-003",
+      "v3_temporal_score": 0.68,
+      "v3_flag": true,
+      "v3_physical": false,
+      "v3_action": "verification",
+      "peer_score": 0.8591579874837602,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "physical_loss_suspected",
+        "demand_surge",
+        "multi_cause"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 0,
+      "condition": "single_spike",
+      "dma": "DMA-DHN-003",
+      "v3_temporal_score": 0.605,
+      "v3_flag": true,
+      "v3_physical": false,
+      "v3_action": "verification",
+      "peer_score": 0.9113140167217096,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 0,
+      "condition": "weak_leak",
+      "dma": "DMA-DHN-003",
+      "v3_temporal_score": 0.45,
+      "v3_flag": true,
+      "v3_physical": true,
+      "v3_action": "verification",
+      "peer_score": 0.2822316027979913,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "unusual_pattern"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 0,
+      "condition": "strong_leak",
+      "dma": "DMA-DHN-003",
+      "v3_temporal_score": 1.0,
+      "v3_flag": true,
+      "v3_physical": true,
+      "v3_action": "verification",
+      "peer_score": 0.99,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "apparent_loss_rise",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 0,
+      "condition": "gradual_leak",
+      "dma": "DMA-DHN-003",
+      "v3_temporal_score": 0.918,
+      "v3_flag": true,
+      "v3_physical": true,
+      "v3_action": "verification",
+      "peer_score": 0.9772737190450885,
+      "peer_iforest_outlier": true,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "apparent_loss_rise",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 0,
+      "condition": "combined_leak_demand",
+      "dma": "DMA-DHN-003",
+      "v3_temporal_score": 1.0,
+      "v3_flag": true,
+      "v3_physical": true,
+      "v3_action": "verification",
+      "peer_score": 0.99,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "apparent_loss_rise",
+        "physical_loss_suspected",
+        "demand_surge",
+        "multi_cause"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 0,
+      "condition": "recovery",
+      "dma": "DMA-DHN-003",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "case_review",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "normal"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 0,
+      "condition": "missing_inflow",
+      "dma": "DMA-DHN-003",
+      "v3_temporal_score": 0.605,
+      "v3_flag": true,
+      "v3_physical": false,
+      "v3_action": "verification",
+      "peer_score": 0.9275735146384823,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 0,
+      "condition": "stale_metrics",
+      "dma": "DMA-DHN-003",
+      "v3_temporal_score": 0.9,
+      "v3_flag": true,
+      "v3_physical": true,
+      "v3_action": "verification",
+      "peer_score": 0.99,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "apparent_loss_rise",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 0,
+      "condition": "contaminated_history",
+      "dma": "DMA-DHN-003",
+      "v3_temporal_score": 0.25,
+      "v3_flag": true,
+      "v3_physical": false,
+      "v3_action": "verification",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "normal"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 0,
+      "condition": "sparse_history",
+      "dma": "DMA-DHN-003",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "case_review",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "normal"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 1,
+      "condition": "steady",
+      "dma": "DMA-JTR-002",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "case_review",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "normal"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 1,
+      "condition": "noisy_steady",
+      "dma": "DMA-JTR-002",
+      "v3_temporal_score": 0.097,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "case_review",
+      "peer_score": 0.06844534929569976,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "normal"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 1,
+      "condition": "billing_flagged",
+      "dma": "DMA-JTR-002",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "meter_audit",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "billing_artifact"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 1,
+      "condition": "billing_unflagged",
+      "dma": "DMA-JTR-002",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "meter_audit",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "billing_artifact"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 1,
+      "condition": "day_demand",
+      "dma": "DMA-JTR-002",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "monitor",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "demand_surge"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 1,
+      "condition": "night_demand",
+      "dma": "DMA-JTR-002",
+      "v3_temporal_score": 0.68,
+      "v3_flag": true,
+      "v3_physical": false,
+      "v3_action": "verification",
+      "peer_score": 0.9275735146384823,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "physical_loss_suspected",
+        "demand_surge",
+        "multi_cause"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 1,
+      "condition": "single_spike",
+      "dma": "DMA-JTR-002",
+      "v3_temporal_score": 0.232,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "case_review",
+      "peer_score": 0.26885498978999994,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "unusual_pattern"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 1,
+      "condition": "weak_leak",
+      "dma": "DMA-JTR-002",
+      "v3_temporal_score": 0.45,
+      "v3_flag": true,
+      "v3_physical": true,
+      "v3_action": "verification",
+      "peer_score": 0.12911425850783523,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 1,
+      "condition": "strong_leak",
+      "dma": "DMA-JTR-002",
+      "v3_temporal_score": 1.0,
+      "v3_flag": true,
+      "v3_physical": true,
+      "v3_action": "verification",
+      "peer_score": 0.99,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "apparent_loss_rise",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 1,
+      "condition": "gradual_leak",
+      "dma": "DMA-JTR-002",
+      "v3_temporal_score": 0.975,
+      "v3_flag": true,
+      "v3_physical": true,
+      "v3_action": "verification",
+      "peer_score": 0.9583427535825441,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "apparent_loss_rise",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 1,
+      "condition": "combined_leak_demand",
+      "dma": "DMA-JTR-002",
+      "v3_temporal_score": 1.0,
+      "v3_flag": true,
+      "v3_physical": true,
+      "v3_action": "verification",
+      "peer_score": 0.9770783171199062,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "apparent_loss_rise",
+        "physical_loss_suspected",
+        "demand_surge",
+        "multi_cause"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 1,
+      "condition": "recovery",
+      "dma": "DMA-JTR-002",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "case_review",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "normal"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 1,
+      "condition": "missing_inflow",
+      "dma": "DMA-JTR-002",
+      "v3_temporal_score": 0.605,
+      "v3_flag": true,
+      "v3_physical": false,
+      "v3_action": "verification",
+      "peer_score": 0.9275735146384823,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 1,
+      "condition": "stale_metrics",
+      "dma": "DMA-JTR-002",
+      "v3_temporal_score": 0.9,
+      "v3_flag": true,
+      "v3_physical": true,
+      "v3_action": "verification",
+      "peer_score": 0.99,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "apparent_loss_rise",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 1,
+      "condition": "contaminated_history",
+      "dma": "DMA-JTR-002",
+      "v3_temporal_score": 0.25,
+      "v3_flag": true,
+      "v3_physical": false,
+      "v3_action": "verification",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "normal"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 1,
+      "condition": "sparse_history",
+      "dma": "DMA-JTR-002",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "case_review",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "normal"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 2,
+      "condition": "steady",
+      "dma": "DMA-UTT-011",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "monitor",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "normal"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 2,
+      "condition": "noisy_steady",
+      "dma": "DMA-UTT-011",
+      "v3_temporal_score": 0.175,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "monitor",
+      "peer_score": 0.1929014595794797,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "unusual_pattern"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 2,
+      "condition": "billing_flagged",
+      "dma": "DMA-UTT-011",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "meter_audit",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "billing_artifact"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 2,
+      "condition": "billing_unflagged",
+      "dma": "DMA-UTT-011",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "meter_audit",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "billing_artifact"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 2,
+      "condition": "day_demand",
+      "dma": "DMA-UTT-011",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "monitor",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "normal"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 2,
+      "condition": "night_demand",
+      "dma": "DMA-UTT-011",
+      "v3_temporal_score": 0.68,
+      "v3_flag": true,
+      "v3_physical": false,
+      "v3_action": "verification",
+      "peer_score": 0.8570977828346039,
+      "peer_iforest_outlier": true,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 2,
+      "condition": "single_spike",
+      "dma": "DMA-UTT-011",
+      "v3_temporal_score": 0.354,
+      "v3_flag": true,
+      "v3_physical": false,
+      "v3_action": "verification",
+      "peer_score": 0.36458469252361186,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "unusual_pattern"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 2,
+      "condition": "weak_leak",
+      "dma": "DMA-UTT-011",
+      "v3_temporal_score": 0.343,
+      "v3_flag": true,
+      "v3_physical": false,
+      "v3_action": "verification",
+      "peer_score": 0.14161083275687025,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "unusual_pattern"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 2,
+      "condition": "strong_leak",
+      "dma": "DMA-UTT-011",
+      "v3_temporal_score": 1.0,
+      "v3_flag": true,
+      "v3_physical": true,
+      "v3_action": "verification",
+      "peer_score": 0.99,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "apparent_loss_rise",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 2,
+      "condition": "gradual_leak",
+      "dma": "DMA-UTT-011",
+      "v3_temporal_score": 0.884,
+      "v3_flag": true,
+      "v3_physical": true,
+      "v3_action": "verification",
+      "peer_score": 0.9566968677838155,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "apparent_loss_rise",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 2,
+      "condition": "combined_leak_demand",
+      "dma": "DMA-UTT-011",
+      "v3_temporal_score": 1.0,
+      "v3_flag": true,
+      "v3_physical": true,
+      "v3_action": "verification",
+      "peer_score": 0.99,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "apparent_loss_rise",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 2,
+      "condition": "recovery",
+      "dma": "DMA-UTT-011",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "monitor",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "normal"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 2,
+      "condition": "missing_inflow",
+      "dma": "DMA-UTT-011",
+      "v3_temporal_score": 0.605,
+      "v3_flag": true,
+      "v3_physical": false,
+      "v3_action": "verification",
+      "peer_score": 0.9275735146384823,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 2,
+      "condition": "stale_metrics",
+      "dma": "DMA-UTT-011",
+      "v3_temporal_score": 0.9,
+      "v3_flag": true,
+      "v3_physical": true,
+      "v3_action": "verification",
+      "peer_score": 0.99,
+      "peer_iforest_outlier": true,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "apparent_loss_rise",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 2,
+      "condition": "contaminated_history",
+      "dma": "DMA-UTT-011",
+      "v3_temporal_score": 0.25,
+      "v3_flag": true,
+      "v3_physical": false,
+      "v3_action": "verification",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "normal"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 2,
+      "condition": "sparse_history",
+      "dma": "DMA-UTT-011",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "monitor",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "normal"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 3,
+      "condition": "steady",
+      "dma": "DMA-BRD-005",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "monitor",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "normal"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 3,
+      "condition": "noisy_steady",
+      "dma": "DMA-BRD-005",
+      "v3_temporal_score": 0.238,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "monitor",
+      "peer_score": 0.14960134217714982,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "normal"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 3,
+      "condition": "billing_flagged",
+      "dma": "DMA-BRD-005",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "meter_audit",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "billing_artifact"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 3,
+      "condition": "billing_unflagged",
+      "dma": "DMA-BRD-005",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "meter_audit",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "billing_artifact"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 3,
+      "condition": "day_demand",
+      "dma": "DMA-BRD-005",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "monitor",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "demand_surge"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 3,
+      "condition": "night_demand",
+      "dma": "DMA-BRD-005",
+      "v3_temporal_score": 0.68,
+      "v3_flag": true,
+      "v3_physical": false,
+      "v3_action": "verification",
+      "peer_score": 0.9275735146384823,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "physical_loss_suspected",
+        "demand_surge",
+        "multi_cause"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 3,
+      "condition": "single_spike",
+      "dma": "DMA-BRD-005",
+      "v3_temporal_score": 0.281,
+      "v3_flag": true,
+      "v3_physical": false,
+      "v3_action": "verification",
+      "peer_score": 0.3170067439181423,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "unusual_pattern"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 3,
+      "condition": "weak_leak",
+      "dma": "DMA-BRD-005",
+      "v3_temporal_score": 0.293,
+      "v3_flag": true,
+      "v3_physical": true,
+      "v3_action": "verification",
+      "peer_score": 0.08317269649392238,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "unusual_pattern"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 3,
+      "condition": "strong_leak",
+      "dma": "DMA-BRD-005",
+      "v3_temporal_score": 0.816,
+      "v3_flag": true,
+      "v3_physical": true,
+      "v3_action": "verification",
+      "peer_score": 0.962850328054839,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "apparent_loss_rise",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 3,
+      "condition": "gradual_leak",
+      "dma": "DMA-BRD-005",
+      "v3_temporal_score": 0.67,
+      "v3_flag": true,
+      "v3_physical": true,
+      "v3_action": "verification",
+      "peer_score": 0.7692346111174319,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 3,
+      "condition": "combined_leak_demand",
+      "dma": "DMA-BRD-005",
+      "v3_temporal_score": 1.0,
+      "v3_flag": true,
+      "v3_physical": true,
+      "v3_action": "verification",
+      "peer_score": 0.99,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "apparent_loss_rise",
+        "physical_loss_suspected",
+        "demand_surge",
+        "multi_cause"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 3,
+      "condition": "recovery",
+      "dma": "DMA-BRD-005",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "monitor",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "normal"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 3,
+      "condition": "missing_inflow",
+      "dma": "DMA-BRD-005",
+      "v3_temporal_score": 0.605,
+      "v3_flag": true,
+      "v3_physical": false,
+      "v3_action": "verification",
+      "peer_score": 0.9275735146384823,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 3,
+      "condition": "stale_metrics",
+      "dma": "DMA-BRD-005",
+      "v3_temporal_score": 0.9,
+      "v3_flag": true,
+      "v3_physical": true,
+      "v3_action": "verification",
+      "peer_score": 0.99,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "apparent_loss_rise",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 3,
+      "condition": "contaminated_history",
+      "dma": "DMA-BRD-005",
+      "v3_temporal_score": 0.25,
+      "v3_flag": true,
+      "v3_physical": false,
+      "v3_action": "verification",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "normal"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 3,
+      "condition": "sparse_history",
+      "dma": "DMA-BRD-005",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "monitor",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "normal"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 4,
+      "condition": "steady",
+      "dma": "DMA-MOT-012",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "monitor",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "normal"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 4,
+      "condition": "noisy_steady",
+      "dma": "DMA-MOT-012",
+      "v3_temporal_score": 0.036,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "monitor",
+      "peer_score": 0.08225940860406365,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "normal"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 4,
+      "condition": "billing_flagged",
+      "dma": "DMA-MOT-012",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "meter_audit",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "billing_artifact"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 4,
+      "condition": "billing_unflagged",
+      "dma": "DMA-MOT-012",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "meter_audit",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "billing_artifact"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 4,
+      "condition": "day_demand",
+      "dma": "DMA-MOT-012",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "monitor",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "demand_surge"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 4,
+      "condition": "night_demand",
+      "dma": "DMA-MOT-012",
+      "v3_temporal_score": 0.45,
+      "v3_flag": true,
+      "v3_physical": false,
+      "v3_action": "verification",
+      "peer_score": 0.3787490581005647,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "unusual_pattern"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 4,
+      "condition": "single_spike",
+      "dma": "DMA-MOT-012",
+      "v3_temporal_score": 0.605,
+      "v3_flag": true,
+      "v3_physical": false,
+      "v3_action": "verification",
+      "peer_score": 0.8989514587406848,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 4,
+      "condition": "weak_leak",
+      "dma": "DMA-MOT-012",
+      "v3_temporal_score": 0.396,
+      "v3_flag": true,
+      "v3_physical": true,
+      "v3_action": "verification",
+      "peer_score": 0.4678978933466812,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "apparent_loss_rise",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 4,
+      "condition": "strong_leak",
+      "dma": "DMA-MOT-012",
+      "v3_temporal_score": 0.875,
+      "v3_flag": true,
+      "v3_physical": true,
+      "v3_action": "verification",
+      "peer_score": 0.9592114443206687,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "apparent_loss_rise",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 4,
+      "condition": "gradual_leak",
+      "dma": "DMA-MOT-012",
+      "v3_temporal_score": 0.409,
+      "v3_flag": true,
+      "v3_physical": true,
+      "v3_action": "verification",
+      "peer_score": 0.3786477245812621,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 4,
+      "condition": "combined_leak_demand",
+      "dma": "DMA-MOT-012",
+      "v3_temporal_score": 0.948,
+      "v3_flag": true,
+      "v3_physical": true,
+      "v3_action": "verification",
+      "peer_score": 0.99,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "apparent_loss_rise",
+        "physical_loss_suspected",
+        "demand_surge",
+        "multi_cause"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 4,
+      "condition": "recovery",
+      "dma": "DMA-MOT-012",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "monitor",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "normal"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 4,
+      "condition": "missing_inflow",
+      "dma": "DMA-MOT-012",
+      "v3_temporal_score": 0.605,
+      "v3_flag": true,
+      "v3_physical": false,
+      "v3_action": "verification",
+      "peer_score": 0.9275735146384823,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 4,
+      "condition": "stale_metrics",
+      "dma": "DMA-MOT-012",
+      "v3_temporal_score": 0.9,
+      "v3_flag": true,
+      "v3_physical": true,
+      "v3_action": "verification",
+      "peer_score": 0.99,
+      "peer_iforest_outlier": true,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "apparent_loss_rise",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 4,
+      "condition": "contaminated_history",
+      "dma": "DMA-MOT-012",
+      "v3_temporal_score": 0.25,
+      "v3_flag": true,
+      "v3_physical": false,
+      "v3_action": "verification",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "normal"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 4,
+      "condition": "sparse_history",
+      "dma": "DMA-MOT-012",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "monitor",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "normal"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 5,
+      "condition": "steady",
+      "dma": "DMA-MDP-019",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "monitor",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "normal"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 5,
+      "condition": "noisy_steady",
+      "dma": "DMA-MDP-019",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "monitor",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "normal"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 5,
+      "condition": "billing_flagged",
+      "dma": "DMA-MDP-019",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "meter_audit",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "billing_artifact"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 5,
+      "condition": "billing_unflagged",
+      "dma": "DMA-MDP-019",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "meter_audit",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "billing_artifact"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 5,
+      "condition": "day_demand",
+      "dma": "DMA-MDP-019",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "monitor",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "demand_surge"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 5,
+      "condition": "night_demand",
+      "dma": "DMA-MDP-019",
+      "v3_temporal_score": 0.68,
+      "v3_flag": true,
+      "v3_physical": false,
+      "v3_action": "verification",
+      "peer_score": 0.9253123340704352,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "physical_loss_suspected",
+        "demand_surge",
+        "multi_cause"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 5,
+      "condition": "single_spike",
+      "dma": "DMA-MDP-019",
+      "v3_temporal_score": 0.605,
+      "v3_flag": true,
+      "v3_physical": false,
+      "v3_action": "verification",
+      "peer_score": 0.7672445192213199,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 5,
+      "condition": "weak_leak",
+      "dma": "DMA-MDP-019",
+      "v3_temporal_score": 0.564,
+      "v3_flag": true,
+      "v3_physical": true,
+      "v3_action": "verification",
+      "peer_score": 0.5109610427377882,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 5,
+      "condition": "strong_leak",
+      "dma": "DMA-MDP-019",
+      "v3_temporal_score": 1.0,
+      "v3_flag": true,
+      "v3_physical": true,
+      "v3_action": "verification",
+      "peer_score": 0.99,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "apparent_loss_rise",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 5,
+      "condition": "gradual_leak",
+      "dma": "DMA-MDP-019",
+      "v3_temporal_score": 0.738,
+      "v3_flag": true,
+      "v3_physical": true,
+      "v3_action": "verification",
+      "peer_score": 0.7501939168176304,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "apparent_loss_rise",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 5,
+      "condition": "combined_leak_demand",
+      "dma": "DMA-MDP-019",
+      "v3_temporal_score": 1.0,
+      "v3_flag": true,
+      "v3_physical": true,
+      "v3_action": "verification",
+      "peer_score": 0.9456204405954491,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "apparent_loss_rise",
+        "physical_loss_suspected",
+        "demand_surge",
+        "multi_cause"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 5,
+      "condition": "recovery",
+      "dma": "DMA-MDP-019",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "monitor",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "normal"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 5,
+      "condition": "missing_inflow",
+      "dma": "DMA-MDP-019",
+      "v3_temporal_score": 0.605,
+      "v3_flag": true,
+      "v3_physical": false,
+      "v3_action": "verification",
+      "peer_score": 0.9275735146384823,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 5,
+      "condition": "stale_metrics",
+      "dma": "DMA-MDP-019",
+      "v3_temporal_score": 0.9,
+      "v3_flag": true,
+      "v3_physical": true,
+      "v3_action": "verification",
+      "peer_score": 0.99,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "apparent_loss_rise",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 5,
+      "condition": "contaminated_history",
+      "dma": "DMA-MDP-019",
+      "v3_temporal_score": 0.25,
+      "v3_flag": true,
+      "v3_physical": false,
+      "v3_action": "verification",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "normal"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 5,
+      "condition": "sparse_history",
+      "dma": "DMA-MDP-019",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "monitor",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "normal"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 6,
+      "condition": "steady",
+      "dma": "DMA-DHN-003",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "case_review",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "normal"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 6,
+      "condition": "noisy_steady",
+      "dma": "DMA-DHN-003",
+      "v3_temporal_score": 0.011,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "case_review",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "normal"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 6,
+      "condition": "billing_flagged",
+      "dma": "DMA-DHN-003",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "meter_audit",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "billing_artifact"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 6,
+      "condition": "billing_unflagged",
+      "dma": "DMA-DHN-003",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "meter_audit",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "billing_artifact"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 6,
+      "condition": "day_demand",
+      "dma": "DMA-DHN-003",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "monitor",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "demand_surge"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 6,
+      "condition": "night_demand",
+      "dma": "DMA-DHN-003",
+      "v3_temporal_score": 0.68,
+      "v3_flag": true,
+      "v3_physical": false,
+      "v3_action": "verification",
+      "peer_score": 0.9275735146384823,
+      "peer_iforest_outlier": true,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 6,
+      "condition": "single_spike",
+      "dma": "DMA-DHN-003",
+      "v3_temporal_score": 0.599,
+      "v3_flag": true,
+      "v3_physical": false,
+      "v3_action": "verification",
+      "peer_score": 0.7162330422513377,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 6,
+      "condition": "weak_leak",
+      "dma": "DMA-DHN-003",
+      "v3_temporal_score": 0.486,
+      "v3_flag": true,
+      "v3_physical": true,
+      "v3_action": "verification",
+      "peer_score": 0.5600944993406298,
+      "peer_iforest_outlier": true,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "apparent_loss_rise",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 6,
+      "condition": "strong_leak",
+      "dma": "DMA-DHN-003",
+      "v3_temporal_score": 1.0,
+      "v3_flag": true,
+      "v3_physical": true,
+      "v3_action": "verification",
+      "peer_score": 0.99,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "apparent_loss_rise",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 6,
+      "condition": "gradual_leak",
+      "dma": "DMA-DHN-003",
+      "v3_temporal_score": 1.0,
+      "v3_flag": true,
+      "v3_physical": true,
+      "v3_action": "verification",
+      "peer_score": 0.99,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "apparent_loss_rise",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 6,
+      "condition": "combined_leak_demand",
+      "dma": "DMA-DHN-003",
+      "v3_temporal_score": 1.0,
+      "v3_flag": true,
+      "v3_physical": true,
+      "v3_action": "verification",
+      "peer_score": 0.99,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "apparent_loss_rise",
+        "physical_loss_suspected",
+        "demand_surge",
+        "multi_cause"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 6,
+      "condition": "recovery",
+      "dma": "DMA-DHN-003",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "case_review",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "normal"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 6,
+      "condition": "missing_inflow",
+      "dma": "DMA-DHN-003",
+      "v3_temporal_score": 0.605,
+      "v3_flag": true,
+      "v3_physical": false,
+      "v3_action": "verification",
+      "peer_score": 0.9275735146384823,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 6,
+      "condition": "stale_metrics",
+      "dma": "DMA-DHN-003",
+      "v3_temporal_score": 0.9,
+      "v3_flag": true,
+      "v3_physical": true,
+      "v3_action": "verification",
+      "peer_score": 0.99,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "apparent_loss_rise",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 6,
+      "condition": "contaminated_history",
+      "dma": "DMA-DHN-003",
+      "v3_temporal_score": 0.25,
+      "v3_flag": true,
+      "v3_physical": false,
+      "v3_action": "verification",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "normal"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 6,
+      "condition": "sparse_history",
+      "dma": "DMA-DHN-003",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "case_review",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "normal"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 7,
+      "condition": "steady",
+      "dma": "DMA-JTR-002",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "case_review",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "normal"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 7,
+      "condition": "noisy_steady",
+      "dma": "DMA-JTR-002",
+      "v3_temporal_score": 0.255,
+      "v3_flag": true,
+      "v3_physical": true,
+      "v3_action": "verification",
+      "peer_score": 0.2554439131813348,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "unusual_pattern"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 7,
+      "condition": "billing_flagged",
+      "dma": "DMA-JTR-002",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "meter_audit",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "billing_artifact"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 7,
+      "condition": "billing_unflagged",
+      "dma": "DMA-JTR-002",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "meter_audit",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "billing_artifact"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 7,
+      "condition": "day_demand",
+      "dma": "DMA-JTR-002",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "monitor",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "demand_surge"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 7,
+      "condition": "night_demand",
+      "dma": "DMA-JTR-002",
+      "v3_temporal_score": 0.68,
+      "v3_flag": true,
+      "v3_physical": false,
+      "v3_action": "verification",
+      "peer_score": 0.9275735146384823,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 7,
+      "condition": "single_spike",
+      "dma": "DMA-JTR-002",
+      "v3_temporal_score": 0.234,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "case_review",
+      "peer_score": 0.27874470077013414,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "unusual_pattern"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 7,
+      "condition": "weak_leak",
+      "dma": "DMA-JTR-002",
+      "v3_temporal_score": 0.45,
+      "v3_flag": true,
+      "v3_physical": true,
+      "v3_action": "verification",
+      "peer_score": 0.32442752475994313,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "unusual_pattern"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 7,
+      "condition": "strong_leak",
+      "dma": "DMA-JTR-002",
+      "v3_temporal_score": 1.0,
+      "v3_flag": true,
+      "v3_physical": true,
+      "v3_action": "verification",
+      "peer_score": 0.99,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "apparent_loss_rise",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 7,
+      "condition": "gradual_leak",
+      "dma": "DMA-JTR-002",
+      "v3_temporal_score": 0.685,
+      "v3_flag": true,
+      "v3_physical": true,
+      "v3_action": "verification",
+      "peer_score": 0.7368155405062096,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "apparent_loss_rise",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 7,
+      "condition": "combined_leak_demand",
+      "dma": "DMA-JTR-002",
+      "v3_temporal_score": 1.0,
+      "v3_flag": true,
+      "v3_physical": true,
+      "v3_action": "verification",
+      "peer_score": 0.99,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "apparent_loss_rise",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 7,
+      "condition": "recovery",
+      "dma": "DMA-JTR-002",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "case_review",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "normal"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 7,
+      "condition": "missing_inflow",
+      "dma": "DMA-JTR-002",
+      "v3_temporal_score": 0.605,
+      "v3_flag": true,
+      "v3_physical": false,
+      "v3_action": "verification",
+      "peer_score": 0.9275735146384823,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 7,
+      "condition": "stale_metrics",
+      "dma": "DMA-JTR-002",
+      "v3_temporal_score": 0.9,
+      "v3_flag": true,
+      "v3_physical": true,
+      "v3_action": "verification",
+      "peer_score": 0.99,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "night_flow_uplift",
+        "apparent_loss_rise",
+        "physical_loss_suspected"
+      ],
+      "peer_physical": true,
+      "peer_night_signal": true
+    },
+    {
+      "seed": 7,
+      "condition": "contaminated_history",
+      "dma": "DMA-JTR-002",
+      "v3_temporal_score": 0.25,
+      "v3_flag": true,
+      "v3_physical": false,
+      "v3_action": "verification",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "normal"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    },
+    {
+      "seed": 7,
+      "condition": "sparse_history",
+      "dma": "DMA-JTR-002",
+      "v3_temporal_score": 0.0,
+      "v3_flag": false,
+      "v3_physical": false,
+      "v3_action": "case_review",
+      "peer_score": 0.04742587317756678,
+      "peer_iforest_outlier": false,
+      "peer_patterns": [
+        "normal"
+      ],
+      "peer_physical": false,
+      "peer_night_signal": false
+    }
+  ],
+  "audit": {
+    "baseline": [
+      {
+        "dma": "DMA-MDP-007",
+        "rank": 1,
+        "decision": "suspected_loss_with_demand_surge",
+        "crew": {
+          "crew_id": "CREW-N1",
+          "crew_name": "Night Acoustic Crew 1",
+          "crew_type": "acoustic_survey",
+          "assignee_role": "crew_lead_night",
+          "capacity_left_after": 1
+        }
+      },
+      {
+        "dma": "DMA-GUL-014",
+        "rank": 2,
+        "decision": "suspected_physical_loss",
+        "crew": {
+          "crew_id": "CREW-N1",
+          "crew_name": "Night Acoustic Crew 1",
+          "crew_type": "acoustic_survey",
+          "assignee_role": "crew_lead_night",
+          "capacity_left_after": 0
+        }
+      },
+      {
+        "dma": "DMA-JTR-002",
+        "rank": 3,
+        "decision": "open_work_order",
+        "crew": null
+      },
+      {
+        "dma": "DMA-DHN-003",
+        "rank": 4,
+        "decision": "no_action",
+        "crew": null
+      },
+      {
+        "dma": "DMA-MDP-019",
+        "rank": 5,
+        "decision": "no_action",
+        "crew": null
+      },
+      {
+        "dma": "DMA-UTT-011",
+        "rank": 6,
+        "decision": "no_action",
+        "crew": null
+      },
+      {
+        "dma": "DMA-BRD-005",
+        "rank": 7,
+        "decision": "no_action",
+        "crew": null
+      },
+      {
+        "dma": "DMA-MOT-012",
+        "rank": 8,
+        "decision": "no_action",
+        "crew": null
+      }
+    ],
+    "cached_mutation_leaks": true,
+    "off_shift_suggestion": {
+      "crew_id": "CREW-N1",
+      "crew_name": "Night Acoustic Crew 1",
+      "crew_type": "acoustic_survey",
+      "assignee_role": "crew_lead_night",
+      "capacity_left_after": 1
+    },
+    "peer_conflicting_metric": {
+      "kind": "dma_metrics",
+      "source": "api",
+      "accepted": 1,
+      "duplicates_ignored": 0,
+      "revised": 1,
+      "rejected_count": 0,
+      "rejected": [],
+      "warnings": []
+    },
+    "v3_conflicting_metric": {
+      "accepted": 0,
+      "rejected": [
+        {
+          "entity": "dma_metrics",
+          "row": 1,
+          "source": "live",
+          "reason": "invalid numeric or timestamp"
+        }
+      ],
+      "unchanged": 0
+    },
+    "pairwise_dense_matrix_bytes_10000_float64": 800000000
+  },
+  "seconds": 9.72
+}

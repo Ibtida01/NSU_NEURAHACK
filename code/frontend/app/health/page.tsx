@@ -40,7 +40,7 @@ export default function HealthPage() {
       setError((e as Error).message);
     }
   }, []);
-  useEffect(() => { fetchAll(); }, [fetchAll, snapshot?.ranked_at]);
+  useEffect(() => { fetchAll(); }, [fetchAll, snapshot?.revision, snapshot?.ranked_at]);
   useEffect(() => {
     if (!REFRESH[every]) return;
     const t = setInterval(fetchAll, REFRESH[every]);

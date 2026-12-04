@@ -1,0 +1,1573 @@
+{
+  "primary_policy_version": "4.0.0",
+  "scenario": "BC",
+  "advisory_only": true,
+  "items": [
+    {
+      "primary": {
+        "dma_id": "DMA-GUL-014",
+        "priority_score": 59.73,
+        "pattern": "suspected_physical_loss",
+        "confidence": 0.35,
+        "next_step": "verification"
+      },
+      "diagnostic": {
+        "dma_id": "DMA-GUL-014",
+        "as_of": "2025-12-01T18:00:00+00:00",
+        "advisory_only": true,
+        "scope": "Uncalibrated second opinion from teammate temporal model; may disagree with the primary policy. No authority to dispatch or raise confidence.",
+        "isolation_forest_enabled": true,
+        "role": {
+          "role": "temporal",
+          "dma_id": "DMA-GUL-014",
+          "score": 0.8815,
+          "confidence": 0.2041,
+          "status": "degraded",
+          "patterns": [
+            "night_flow_uplift",
+            "night_flow_drift",
+            "apparent_loss_rise",
+            "physical_loss_suspected"
+          ],
+          "evidence": [
+            {
+              "code": "night_flow_uplift",
+              "text": "Night flow 21.5 kL/h is +18% vs 28d baseline 18.2 kL/h (robust z=6.1)",
+              "value": 0.1802,
+              "fields": [
+                "dma_metrics[DMA-GUL-014@2025-12-01T00:00:00Z].night_flow_kl_h"
+              ],
+              "direction": "+"
+            },
+            {
+              "code": "night_flow_drift",
+              "text": "Sustained night-flow drift (CUSUM=9.1 > 4) since 2025-11-29; rising 3 day(s) in a row",
+              "value": 9.14,
+              "fields": [
+                "dma_metrics[DMA-GUL-014@2025-12-01T00:00:00Z].night_flow_kl_h"
+              ],
+              "direction": "+"
+            },
+            {
+              "code": "apparent_loss_rise",
+              "text": "Apparent loss (inflow - metered) 72 kL/day vs baseline 33 (+39 kL/day, 5.3% of inflow)",
+              "value": 38.6,
+              "fields": [
+                "dma_metrics[DMA-GUL-014@2025-12-01T00:00:00Z].inflow_kl",
+                "dma_metrics[DMA-GUL-014@2025-12-01T00:00:00Z].metered_consumption_kl"
+              ],
+              "direction": "+"
+            },
+            {
+              "code": "data_quality",
+              "text": "Latest reading 2025-12-01T00:00:00Z is stale/estimated (flags applied 2025-12-01T18:00:00Z); observation age 18h00m",
+              "value": null,
+              "fields": [
+                "dma_metrics[DMA-GUL-014@2025-12-01T00:00:00Z].data_quality_flags"
+              ],
+              "direction": "0"
+            },
+            {
+              "code": "baseline",
+              "text": "Baseline: 28 clean days (96% generated, labelled)",
+              "value": null,
+              "fields": [],
+              "direction": "0"
+            }
+          ],
+          "details": {
+            "iforest_score": -0.6085,
+            "iforest_outlier": false,
+            "nrw_methods": {
+              "apparent_loss_kl_day": 38.6,
+              "night_flow_x_ndf_kl_day": 65.6
+            },
+            "strength": 0.8345,
+            "nf_strength": 0.8834,
+            "al_strength": 0.7102,
+            "drift_strength": 1.0,
+            "obs_ts": "2025-12-01T00:00:00Z",
+            "obs_age_h": 18.0,
+            "flags": [
+              "estimated",
+              "stale"
+            ],
+            "n_baseline": 28,
+            "baseline_generated_frac": 0.964,
+            "z": {
+              "metered_consumption_kl": 0.24,
+              "night_flow_kl_h": 6.074,
+              "inflow_kl": 2.12,
+              "apparent_loss_kl": 5.261
+            },
+            "pct": {
+              "metered_consumption_kl": 0.0072,
+              "night_flow_kl_h": 0.1802,
+              "inflow_kl": 0.06,
+              "apparent_loss_kl": 1.1569
+            },
+            "values": {
+              "metered_consumption_kl": 706.0,
+              "night_flow_kl_h": 21.5,
+              "inflow_kl": 778.0,
+              "apparent_loss_kl": 72.0
+            },
+            "baseline": {
+              "metered_consumption_kl": {
+                "median": 700.947,
+                "sigma": 21.0292
+              },
+              "night_flow_kl_h": {
+                "median": 18.2175,
+                "sigma": 0.5404
+              },
+              "inflow_kl": {
+                "median": 733.9815,
+                "sigma": 20.7631
+              },
+              "apparent_loss_kl": {
+                "median": 33.382,
+                "sigma": 7.3398
+              }
+            },
+            "al_excess_kl": 38.618,
+            "al_excess_ratio": 0.0526,
+            "cusum": 9.135,
+            "cusum_alarm": true,
+            "drift_onset": "2025-11-29T00:00:00Z",
+            "nrw_band_kl_day": [
+              31,
+              73
+            ],
+            "recent": [
+              {
+                "ts": "2025-11-25T00:00:00Z",
+                "night_flow_kl_h": 17.277,
+                "metered_consumption_kl": 713.711,
+                "inflow_kl": 744.77,
+                "apparent_loss_kl": 31.059,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": true
+              },
+              {
+                "ts": "2025-11-26T00:00:00Z",
+                "night_flow_kl_h": 18.603,
+                "metered_consumption_kl": 741.361,
+                "inflow_kl": 776.427,
+                "apparent_loss_kl": 35.066,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": true
+              },
+              {
+                "ts": "2025-11-27T00:00:00Z",
+                "night_flow_kl_h": 18.213,
+                "metered_consumption_kl": 729.278,
+                "inflow_kl": 755.519,
+                "apparent_loss_kl": 26.241,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": true
+              },
+              {
+                "ts": "2025-11-28T00:00:00Z",
+                "night_flow_kl_h": 18.2,
+                "metered_consumption_kl": 700.0,
+                "inflow_kl": 735.0,
+                "apparent_loss_kl": 35.0,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": false
+              },
+              {
+                "ts": "2025-11-29T00:00:00Z",
+                "night_flow_kl_h": 19.1,
+                "metered_consumption_kl": 705.0,
+                "inflow_kl": 747.0,
+                "apparent_loss_kl": 42.0,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": false
+              },
+              {
+                "ts": "2025-11-30T00:00:00Z",
+                "night_flow_kl_h": 19.8,
+                "metered_consumption_kl": 704.0,
+                "inflow_kl": 759.0,
+                "apparent_loss_kl": 55.0,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": false
+              },
+              {
+                "ts": "2025-12-01T00:00:00Z",
+                "night_flow_kl_h": 21.5,
+                "metered_consumption_kl": 706.0,
+                "inflow_kl": 778.0,
+                "apparent_loss_kl": 72.0,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": false
+              }
+            ],
+            "degraded_reasons": [
+              "stale",
+              "estimated"
+            ],
+            "billing_artifact": false,
+            "demand_surge": false
+          },
+          "version": "roles-1.0.0"
+        }
+      }
+    },
+    {
+      "primary": {
+        "dma_id": "DMA-MDP-007",
+        "priority_score": 51.86,
+        "pattern": "suspected_physical_loss",
+        "confidence": 0.35,
+        "next_step": "verification"
+      },
+      "diagnostic": {
+        "dma_id": "DMA-MDP-007",
+        "as_of": "2025-12-01T18:00:00+00:00",
+        "advisory_only": true,
+        "scope": "Uncalibrated second opinion from teammate temporal model; may disagree with the primary policy. No authority to dispatch or raise confidence.",
+        "isolation_forest_enabled": true,
+        "role": {
+          "role": "temporal",
+          "dma_id": "DMA-MDP-007",
+          "score": 0.99,
+          "confidence": 0.324,
+          "status": "degraded",
+          "patterns": [
+            "night_flow_uplift",
+            "night_flow_drift",
+            "apparent_loss_rise",
+            "physical_loss_suspected",
+            "demand_surge",
+            "multi_cause"
+          ],
+          "evidence": [
+            {
+              "code": "night_flow_uplift",
+              "text": "Night flow 23.4 kL/h is +57% vs 28d baseline 15.0 kL/h (robust z=18.2)",
+              "value": 0.5652,
+              "fields": [
+                "dma_metrics[DMA-MDP-007@2025-12-01T00:00:00Z].night_flow_kl_h"
+              ],
+              "direction": "+"
+            },
+            {
+              "code": "night_flow_drift",
+              "text": "Sustained night-flow drift (CUSUM=34.2 > 4) since 2025-11-29; rising 4 day(s) in a row",
+              "value": 34.16,
+              "fields": [
+                "dma_metrics[DMA-MDP-007@2025-12-01T00:00:00Z].night_flow_kl_h"
+              ],
+              "direction": "+"
+            },
+            {
+              "code": "apparent_loss_rise",
+              "text": "Apparent loss (inflow - metered) 160 kL/day vs baseline 10 (+150 kL/day, 28.9% of inflow)",
+              "value": 150.2,
+              "fields": [
+                "dma_metrics[DMA-MDP-007@2025-12-01T00:00:00Z].inflow_kl",
+                "dma_metrics[DMA-MDP-007@2025-12-01T00:00:00Z].metered_consumption_kl"
+              ],
+              "direction": "+"
+            },
+            {
+              "code": "demand_surge",
+              "text": "Metered +9% and inflow +38% rose together (apparent loss also up) - demand surge (e.g. heat), not a loss by itself",
+              "value": 0.0907,
+              "fields": [
+                "dma_metrics[DMA-MDP-007@2025-12-01T00:00:00Z].metered_consumption_kl",
+                "dma_metrics[DMA-MDP-007@2025-12-01T00:00:00Z].inflow_kl"
+              ],
+              "direction": "0"
+            },
+            {
+              "code": "data_quality",
+              "text": "Latest reading 2025-12-01T00:00:00Z is stale (flags applied 2025-12-01T18:00:00Z); observation age 18h00m",
+              "value": null,
+              "fields": [
+                "dma_metrics[DMA-MDP-007@2025-12-01T00:00:00Z].data_quality_flags"
+              ],
+              "direction": "0"
+            },
+            {
+              "code": "baseline",
+              "text": "Baseline: 28 clean days (96% generated, labelled)",
+              "value": null,
+              "fields": [],
+              "direction": "0"
+            }
+          ],
+          "details": {
+            "iforest_score": -0.6477,
+            "iforest_outlier": true,
+            "nrw_methods": {
+              "apparent_loss_kl_day": 150.2,
+              "night_flow_x_ndf_kl_day": 169.0
+            },
+            "strength": 1.45,
+            "nf_strength": 1.5,
+            "al_strength": 1.5,
+            "drift_strength": 1.0,
+            "obs_ts": "2025-12-01T00:00:00Z",
+            "obs_age_h": 18.0,
+            "flags": [
+              "stale"
+            ],
+            "n_baseline": 28,
+            "baseline_generated_frac": 0.964,
+            "z": {
+              "metered_consumption_kl": 3.133,
+              "night_flow_kl_h": 18.208,
+              "inflow_kl": 12.493,
+              "apparent_loss_kl": 28.909
+            },
+            "pct": {
+              "metered_consumption_kl": 0.0907,
+              "night_flow_kl_h": 0.5652,
+              "inflow_kl": 0.3764,
+              "apparent_loss_kl": 15.2842
+            },
+            "values": {
+              "metered_consumption_kl": 555.0,
+              "night_flow_kl_h": 23.4,
+              "inflow_kl": 715.0,
+              "apparent_loss_kl": 160.0
+            },
+            "baseline": {
+              "metered_consumption_kl": {
+                "median": 508.8615,
+                "sigma": 14.7274
+              },
+              "night_flow_kl_h": {
+                "median": 14.9505,
+                "sigma": 0.4641
+              },
+              "inflow_kl": {
+                "median": 519.4745,
+                "sigma": 15.6503
+              },
+              "apparent_loss_kl": {
+                "median": 9.8255,
+                "sigma": 5.1947
+              }
+            },
+            "al_excess_kl": 150.1745,
+            "al_excess_ratio": 0.2891,
+            "cusum": 34.161,
+            "cusum_alarm": true,
+            "drift_onset": "2025-11-29T00:00:00Z",
+            "nrw_band_kl_day": [
+              145,
+              174
+            ],
+            "recent": [
+              {
+                "ts": "2025-11-25T00:00:00Z",
+                "night_flow_kl_h": 15.288,
+                "metered_consumption_kl": 520.889,
+                "inflow_kl": 529.814,
+                "apparent_loss_kl": 8.925,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": true
+              },
+              {
+                "ts": "2025-11-26T00:00:00Z",
+                "night_flow_kl_h": 14.588,
+                "metered_consumption_kl": 496.686,
+                "inflow_kl": 504.806,
+                "apparent_loss_kl": 8.12,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": true
+              },
+              {
+                "ts": "2025-11-27T00:00:00Z",
+                "night_flow_kl_h": 14.464,
+                "metered_consumption_kl": 535.402,
+                "inflow_kl": 545.253,
+                "apparent_loss_kl": 9.851,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": true
+              },
+              {
+                "ts": "2025-11-28T00:00:00Z",
+                "night_flow_kl_h": 15.0,
+                "metered_consumption_kl": 510.0,
+                "inflow_kl": 520.0,
+                "apparent_loss_kl": 10.0,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": false
+              },
+              {
+                "ts": "2025-11-29T00:00:00Z",
+                "night_flow_kl_h": 15.2,
+                "metered_consumption_kl": 548.0,
+                "inflow_kl": 558.0,
+                "apparent_loss_kl": 10.0,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": false
+              },
+              {
+                "ts": "2025-11-30T00:00:00Z",
+                "night_flow_kl_h": 22.8,
+                "metered_consumption_kl": 552.5,
+                "inflow_kl": 708.0,
+                "apparent_loss_kl": 155.5,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": false
+              },
+              {
+                "ts": "2025-12-01T00:00:00Z",
+                "night_flow_kl_h": 23.4,
+                "metered_consumption_kl": 555.0,
+                "inflow_kl": 715.0,
+                "apparent_loss_kl": 160.0,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": false
+              }
+            ],
+            "degraded_reasons": [
+              "stale"
+            ],
+            "billing_artifact": false,
+            "demand_surge": true
+          },
+          "version": "roles-1.0.0"
+        }
+      }
+    },
+    {
+      "primary": {
+        "dma_id": "DMA-DHN-003",
+        "priority_score": 29.79,
+        "pattern": "report_only_conflict",
+        "confidence": 0.42,
+        "next_step": "verification"
+      },
+      "diagnostic": {
+        "dma_id": "DMA-DHN-003",
+        "as_of": "2025-12-01T18:00:00+00:00",
+        "advisory_only": true,
+        "scope": "Uncalibrated second opinion from teammate temporal model; may disagree with the primary policy. No authority to dispatch or raise confidence.",
+        "isolation_forest_enabled": true,
+        "role": {
+          "role": "temporal",
+          "dma_id": "DMA-DHN-003",
+          "score": 0.0474,
+          "confidence": 0.72,
+          "status": "ok",
+          "patterns": [
+            "normal"
+          ],
+          "evidence": [
+            {
+              "code": "flat_metrics",
+              "text": "Night flow -0.1% and apparent loss -0.1% of inflow vs baseline: within normal range",
+              "value": null,
+              "fields": [
+                "dma_metrics[DMA-DHN-003@2025-12-01T18:00:00Z].night_flow_kl_h"
+              ],
+              "direction": "-"
+            },
+            {
+              "code": "baseline",
+              "text": "Baseline: 28 clean days (96% generated, labelled)",
+              "value": null,
+              "fields": [],
+              "direction": "0"
+            }
+          ],
+          "details": {
+            "iforest_score": -0.4134,
+            "iforest_outlier": false,
+            "strength": 0.0,
+            "nf_strength": 0.0,
+            "al_strength": 0.0,
+            "drift_strength": 0.0,
+            "obs_ts": "2025-12-01T18:00:00Z",
+            "obs_age_h": 0.0,
+            "flags": [
+              "ok"
+            ],
+            "n_baseline": 28,
+            "baseline_generated_frac": 0.964,
+            "z": {
+              "metered_consumption_kl": 0.377,
+              "night_flow_kl_h": -0.033,
+              "inflow_kl": 0.253,
+              "apparent_loss_kl": -0.1
+            },
+            "pct": {
+              "metered_consumption_kl": 0.0087,
+              "night_flow_kl_h": -0.0007,
+              "inflow_kl": 0.0061,
+              "apparent_loss_kl": -0.0392
+            },
+            "values": {
+              "metered_consumption_kl": 382.0,
+              "night_flow_kl_h": 12.4,
+              "inflow_kl": 391.5,
+              "apparent_loss_kl": 9.5
+            },
+            "baseline": {
+              "metered_consumption_kl": {
+                "median": 378.7125,
+                "sigma": 8.7192
+              },
+              "night_flow_kl_h": {
+                "median": 12.409,
+                "sigma": 0.2698
+              },
+              "inflow_kl": {
+                "median": 389.1365,
+                "sigma": 9.3256
+              },
+              "apparent_loss_kl": {
+                "median": 9.888,
+                "sigma": 3.8914
+              }
+            },
+            "al_excess_kl": -0.388,
+            "al_excess_ratio": -0.001,
+            "cusum": 0.0,
+            "cusum_alarm": false,
+            "drift_onset": null,
+            "nrw_band_kl_day": null,
+            "recent": [
+              {
+                "ts": "2025-11-25T00:00:00Z",
+                "night_flow_kl_h": 12.331,
+                "metered_consumption_kl": 403.656,
+                "inflow_kl": 414.279,
+                "apparent_loss_kl": 10.623,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": true
+              },
+              {
+                "ts": "2025-11-26T00:00:00Z",
+                "night_flow_kl_h": 12.511,
+                "metered_consumption_kl": 389.256,
+                "inflow_kl": 397.276,
+                "apparent_loss_kl": 8.02,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": true
+              },
+              {
+                "ts": "2025-11-27T00:00:00Z",
+                "night_flow_kl_h": 12.454,
+                "metered_consumption_kl": 393.848,
+                "inflow_kl": 402.648,
+                "apparent_loss_kl": 8.8,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": true
+              },
+              {
+                "ts": "2025-11-28T00:00:00Z",
+                "night_flow_kl_h": 12.4,
+                "metered_consumption_kl": 380.2,
+                "inflow_kl": 390.0,
+                "apparent_loss_kl": 9.8,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": false
+              },
+              {
+                "ts": "2025-11-29T00:00:00Z",
+                "night_flow_kl_h": 12.3,
+                "metered_consumption_kl": 381.0,
+                "inflow_kl": 391.2,
+                "apparent_loss_kl": 10.2,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": false
+              },
+              {
+                "ts": "2025-11-30T00:00:00Z",
+                "night_flow_kl_h": 12.5,
+                "metered_consumption_kl": 520.8,
+                "inflow_kl": 391.5,
+                "apparent_loss_kl": -129.3,
+                "flags": [
+                  "billing_batch"
+                ],
+                "is_generated": false
+              },
+              {
+                "ts": "2025-12-01T18:00:00Z",
+                "night_flow_kl_h": 12.4,
+                "metered_consumption_kl": 382.0,
+                "inflow_kl": 391.5,
+                "apparent_loss_kl": 9.5,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": false
+              }
+            ],
+            "degraded_reasons": [],
+            "billing_artifact": false,
+            "demand_surge": false
+          },
+          "version": "roles-1.0.0"
+        }
+      }
+    },
+    {
+      "primary": {
+        "dma_id": "DMA-JTR-002",
+        "priority_score": 9.09,
+        "pattern": "open_work_review",
+        "confidence": 0.4,
+        "next_step": "case_review"
+      },
+      "diagnostic": {
+        "dma_id": "DMA-JTR-002",
+        "as_of": "2025-12-01T18:00:00+00:00",
+        "advisory_only": true,
+        "scope": "Uncalibrated second opinion from teammate temporal model; may disagree with the primary policy. No authority to dispatch or raise confidence.",
+        "isolation_forest_enabled": true,
+        "role": {
+          "role": "temporal",
+          "dma_id": "DMA-JTR-002",
+          "score": 0.0474,
+          "confidence": 0.72,
+          "status": "ok",
+          "patterns": [
+            "normal"
+          ],
+          "evidence": [
+            {
+              "code": "flat_metrics",
+              "text": "Night flow -0.2% and apparent loss -0.0% of inflow vs baseline: within normal range",
+              "value": null,
+              "fields": [
+                "dma_metrics[DMA-JTR-002@2025-12-01T00:00:00Z].night_flow_kl_h"
+              ],
+              "direction": "-"
+            },
+            {
+              "code": "baseline",
+              "text": "Baseline: 27 clean days (100% generated, labelled)",
+              "value": null,
+              "fields": [],
+              "direction": "0"
+            }
+          ],
+          "details": {
+            "iforest_score": -0.4234,
+            "iforest_outlier": false,
+            "strength": 0.0,
+            "nf_strength": 0.0,
+            "al_strength": 0.0,
+            "drift_strength": 0.0,
+            "obs_ts": "2025-12-01T00:00:00Z",
+            "obs_age_h": 18.0,
+            "flags": [
+              "ok"
+            ],
+            "n_baseline": 27,
+            "baseline_generated_frac": 1.0,
+            "z": {
+              "metered_consumption_kl": -0.093,
+              "night_flow_kl_h": -0.064,
+              "inflow_kl": -0.169,
+              "apparent_loss_kl": -0.007
+            },
+            "pct": {
+              "metered_consumption_kl": -0.0025,
+              "night_flow_kl_h": -0.0016,
+              "inflow_kl": -0.0045,
+              "apparent_loss_kl": -0.0021
+            },
+            "values": {
+              "metered_consumption_kl": 445.0,
+              "night_flow_kl_h": 14.1,
+              "inflow_kl": 460.0,
+              "apparent_loss_kl": 15.0
+            },
+            "baseline": {
+              "metered_consumption_kl": {
+                "median": 446.095,
+                "sigma": 11.7822
+              },
+              "night_flow_kl_h": {
+                "median": 14.123,
+                "sigma": 0.3573
+              },
+              "inflow_kl": {
+                "median": 462.09,
+                "sigma": 12.3901
+              },
+              "apparent_loss_kl": {
+                "median": 15.032,
+                "sigma": 4.6209
+              }
+            },
+            "al_excess_kl": -0.032,
+            "al_excess_ratio": -0.0001,
+            "cusum": 0.0,
+            "cusum_alarm": false,
+            "drift_onset": null,
+            "nrw_band_kl_day": null,
+            "recent": [
+              {
+                "ts": "2025-11-22T00:00:00Z",
+                "night_flow_kl_h": 14.175,
+                "metered_consumption_kl": 439.931,
+                "inflow_kl": 456.15,
+                "apparent_loss_kl": 16.219,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": true
+              },
+              {
+                "ts": "2025-11-23T00:00:00Z",
+                "night_flow_kl_h": 13.658,
+                "metered_consumption_kl": 447.615,
+                "inflow_kl": 462.737,
+                "apparent_loss_kl": 15.122,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": true
+              },
+              {
+                "ts": "2025-11-24T00:00:00Z",
+                "night_flow_kl_h": 14.145,
+                "metered_consumption_kl": 451.803,
+                "inflow_kl": 465.57,
+                "apparent_loss_kl": 13.767,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": true
+              },
+              {
+                "ts": "2025-11-25T00:00:00Z",
+                "night_flow_kl_h": 13.529,
+                "metered_consumption_kl": 463.108,
+                "inflow_kl": 478.641,
+                "apparent_loss_kl": 15.533,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": true
+              },
+              {
+                "ts": "2025-11-26T00:00:00Z",
+                "night_flow_kl_h": 14.358,
+                "metered_consumption_kl": 460.838,
+                "inflow_kl": 475.744,
+                "apparent_loss_kl": 14.906,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": true
+              },
+              {
+                "ts": "2025-11-27T00:00:00Z",
+                "night_flow_kl_h": 14.257,
+                "metered_consumption_kl": 447.058,
+                "inflow_kl": 462.09,
+                "apparent_loss_kl": 15.032,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": true
+              },
+              {
+                "ts": "2025-12-01T00:00:00Z",
+                "night_flow_kl_h": 14.1,
+                "metered_consumption_kl": 445.0,
+                "inflow_kl": 460.0,
+                "apparent_loss_kl": 15.0,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": false
+              }
+            ],
+            "degraded_reasons": [],
+            "billing_artifact": false,
+            "demand_surge": false
+          },
+          "version": "roles-1.0.0"
+        }
+      }
+    },
+    {
+      "primary": {
+        "dma_id": "DMA-MDP-019",
+        "priority_score": 2.26,
+        "pattern": "stable_or_weak_signal",
+        "confidence": 0.4,
+        "next_step": "monitor"
+      },
+      "diagnostic": {
+        "dma_id": "DMA-MDP-019",
+        "as_of": "2025-12-01T18:00:00+00:00",
+        "advisory_only": true,
+        "scope": "Uncalibrated second opinion from teammate temporal model; may disagree with the primary policy. No authority to dispatch or raise confidence.",
+        "isolation_forest_enabled": true,
+        "role": {
+          "role": "temporal",
+          "dma_id": "DMA-MDP-019",
+          "score": 0.0474,
+          "confidence": 0.72,
+          "status": "ok",
+          "patterns": [
+            "normal"
+          ],
+          "evidence": [
+            {
+              "code": "flat_metrics",
+              "text": "Night flow -0.6% and apparent loss -0.1% of inflow vs baseline: within normal range",
+              "value": null,
+              "fields": [
+                "dma_metrics[DMA-MDP-019@2025-12-01T00:00:00Z].night_flow_kl_h"
+              ],
+              "direction": "-"
+            },
+            {
+              "code": "baseline",
+              "text": "Baseline: 27 clean days (100% generated, labelled)",
+              "value": null,
+              "fields": [],
+              "direction": "0"
+            }
+          ],
+          "details": {
+            "iforest_score": -0.4323,
+            "iforest_outlier": false,
+            "strength": 0.0,
+            "nf_strength": 0.0,
+            "al_strength": 0.0,
+            "drift_strength": 0.0,
+            "obs_ts": "2025-12-01T00:00:00Z",
+            "obs_age_h": 18.0,
+            "flags": [
+              "ok"
+            ],
+            "n_baseline": 27,
+            "baseline_generated_frac": 1.0,
+            "z": {
+              "metered_consumption_kl": -0.117,
+              "night_flow_kl_h": -0.272,
+              "inflow_kl": -0.017,
+              "apparent_loss_kl": -0.052
+            },
+            "pct": {
+              "metered_consumption_kl": -0.0035,
+              "night_flow_kl_h": -0.0064,
+              "inflow_kl": -0.0005,
+              "apparent_loss_kl": -0.0302
+            },
+            "values": {
+              "metered_consumption_kl": 590.0,
+              "night_flow_kl_h": 16.2,
+              "inflow_kl": 600.0,
+              "apparent_loss_kl": 10.0
+            },
+            "baseline": {
+              "metered_consumption_kl": {
+                "median": 592.1,
+                "sigma": 17.9113
+              },
+              "night_flow_kl_h": {
+                "median": 16.304,
+                "sigma": 0.3825
+              },
+              "inflow_kl": {
+                "median": 600.303,
+                "sigma": 17.8787
+              },
+              "apparent_loss_kl": {
+                "median": 10.311,
+                "sigma": 6.003
+              }
+            },
+            "al_excess_kl": -0.311,
+            "al_excess_ratio": -0.0005,
+            "cusum": 0.0,
+            "cusum_alarm": false,
+            "drift_onset": null,
+            "nrw_band_kl_day": null,
+            "recent": [
+              {
+                "ts": "2025-11-22T00:00:00Z",
+                "night_flow_kl_h": 16.249,
+                "metered_consumption_kl": 558.675,
+                "inflow_kl": 569.328,
+                "apparent_loss_kl": 10.653,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": true
+              },
+              {
+                "ts": "2025-11-23T00:00:00Z",
+                "night_flow_kl_h": 16.468,
+                "metered_consumption_kl": 586.747,
+                "inflow_kl": 597.651,
+                "apparent_loss_kl": 10.904,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": true
+              },
+              {
+                "ts": "2025-11-24T00:00:00Z",
+                "night_flow_kl_h": 16.053,
+                "metered_consumption_kl": 593.638,
+                "inflow_kl": 605.42,
+                "apparent_loss_kl": 11.782,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": true
+              },
+              {
+                "ts": "2025-11-25T00:00:00Z",
+                "night_flow_kl_h": 15.329,
+                "metered_consumption_kl": 601.241,
+                "inflow_kl": 612.362,
+                "apparent_loss_kl": 11.121,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": true
+              },
+              {
+                "ts": "2025-11-26T00:00:00Z",
+                "night_flow_kl_h": 16.534,
+                "metered_consumption_kl": 621.382,
+                "inflow_kl": 628.647,
+                "apparent_loss_kl": 7.265,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": true
+              },
+              {
+                "ts": "2025-11-27T00:00:00Z",
+                "night_flow_kl_h": 16.065,
+                "metered_consumption_kl": 615.242,
+                "inflow_kl": 625.369,
+                "apparent_loss_kl": 10.127,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": true
+              },
+              {
+                "ts": "2025-12-01T00:00:00Z",
+                "night_flow_kl_h": 16.2,
+                "metered_consumption_kl": 590.0,
+                "inflow_kl": 600.0,
+                "apparent_loss_kl": 10.0,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": false
+              }
+            ],
+            "degraded_reasons": [],
+            "billing_artifact": false,
+            "demand_surge": false
+          },
+          "version": "roles-1.0.0"
+        }
+      }
+    },
+    {
+      "primary": {
+        "dma_id": "DMA-UTT-011",
+        "priority_score": 1.41,
+        "pattern": "stable_or_weak_signal",
+        "confidence": 0.4,
+        "next_step": "monitor"
+      },
+      "diagnostic": {
+        "dma_id": "DMA-UTT-011",
+        "as_of": "2025-12-01T18:00:00+00:00",
+        "advisory_only": true,
+        "scope": "Uncalibrated second opinion from teammate temporal model; may disagree with the primary policy. No authority to dispatch or raise confidence.",
+        "isolation_forest_enabled": true,
+        "role": {
+          "role": "temporal",
+          "dma_id": "DMA-UTT-011",
+          "score": 0.0474,
+          "confidence": 0.72,
+          "status": "ok",
+          "patterns": [
+            "normal"
+          ],
+          "evidence": [
+            {
+              "code": "flat_metrics",
+              "text": "Night flow +0.7% and apparent loss +0.0% of inflow vs baseline: within normal range",
+              "value": null,
+              "fields": [
+                "dma_metrics[DMA-UTT-011@2025-12-01T00:00:00Z].night_flow_kl_h"
+              ],
+              "direction": "-"
+            },
+            {
+              "code": "baseline",
+              "text": "Baseline: 27 clean days (100% generated, labelled)",
+              "value": null,
+              "fields": [],
+              "direction": "0"
+            }
+          ],
+          "details": {
+            "iforest_score": -0.4254,
+            "iforest_outlier": false,
+            "strength": 0.0,
+            "nf_strength": 0.0,
+            "al_strength": 0.0,
+            "drift_strength": 0.0,
+            "obs_ts": "2025-12-01T00:00:00Z",
+            "obs_age_h": 18.0,
+            "flags": [
+              "ok"
+            ],
+            "n_baseline": 27,
+            "baseline_generated_frac": 1.0,
+            "z": {
+              "metered_consumption_kl": -0.067,
+              "night_flow_kl_h": 0.317,
+              "inflow_kl": 0.034,
+              "apparent_loss_kl": 0.05
+            },
+            "pct": {
+              "metered_consumption_kl": -0.0012,
+              "night_flow_kl_h": 0.0069,
+              "inflow_kl": 0.0007,
+              "apparent_loss_kl": 0.0297
+            },
+            "values": {
+              "metered_consumption_kl": 398.0,
+              "night_flow_kl_h": 11.2,
+              "inflow_kl": 405.0,
+              "apparent_loss_kl": 7.0
+            },
+            "baseline": {
+              "metered_consumption_kl": {
+                "median": 398.463,
+                "sigma": 6.8793
+              },
+              "night_flow_kl_h": {
+                "median": 11.123,
+                "sigma": 0.2431
+              },
+              "inflow_kl": {
+                "median": 404.719,
+                "sigma": 8.2566
+              },
+              "apparent_loss_kl": {
+                "median": 6.798,
+                "sigma": 4.0472
+              }
+            },
+            "al_excess_kl": 0.202,
+            "al_excess_ratio": 0.0005,
+            "cusum": 0.0,
+            "cusum_alarm": false,
+            "drift_onset": null,
+            "nrw_band_kl_day": null,
+            "recent": [
+              {
+                "ts": "2025-11-22T00:00:00Z",
+                "night_flow_kl_h": 11.401,
+                "metered_consumption_kl": 383.718,
+                "inflow_kl": 391.713,
+                "apparent_loss_kl": 7.995,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": true
+              },
+              {
+                "ts": "2025-11-23T00:00:00Z",
+                "night_flow_kl_h": 11.557,
+                "metered_consumption_kl": 383.801,
+                "inflow_kl": 390.86,
+                "apparent_loss_kl": 7.059,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": true
+              },
+              {
+                "ts": "2025-11-24T00:00:00Z",
+                "night_flow_kl_h": 11.452,
+                "metered_consumption_kl": 397.892,
+                "inflow_kl": 404.446,
+                "apparent_loss_kl": 6.554,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": true
+              },
+              {
+                "ts": "2025-11-25T00:00:00Z",
+                "night_flow_kl_h": 11.256,
+                "metered_consumption_kl": 398.502,
+                "inflow_kl": 404.719,
+                "apparent_loss_kl": 6.217,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": true
+              },
+              {
+                "ts": "2025-11-26T00:00:00Z",
+                "night_flow_kl_h": 11.037,
+                "metered_consumption_kl": 413.96,
+                "inflow_kl": 421.439,
+                "apparent_loss_kl": 7.479,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": true
+              },
+              {
+                "ts": "2025-11-27T00:00:00Z",
+                "night_flow_kl_h": 11.597,
+                "metered_consumption_kl": 403.773,
+                "inflow_kl": 411.715,
+                "apparent_loss_kl": 7.942,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": true
+              },
+              {
+                "ts": "2025-12-01T00:00:00Z",
+                "night_flow_kl_h": 11.2,
+                "metered_consumption_kl": 398.0,
+                "inflow_kl": 405.0,
+                "apparent_loss_kl": 7.0,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": false
+              }
+            ],
+            "degraded_reasons": [],
+            "billing_artifact": false,
+            "demand_surge": false
+          },
+          "version": "roles-1.0.0"
+        }
+      }
+    },
+    {
+      "primary": {
+        "dma_id": "DMA-BRD-005",
+        "priority_score": 1.09,
+        "pattern": "stable_or_weak_signal",
+        "confidence": 0.4,
+        "next_step": "monitor"
+      },
+      "diagnostic": {
+        "dma_id": "DMA-BRD-005",
+        "as_of": "2025-12-01T18:00:00+00:00",
+        "advisory_only": true,
+        "scope": "Uncalibrated second opinion from teammate temporal model; may disagree with the primary policy. No authority to dispatch or raise confidence.",
+        "isolation_forest_enabled": true,
+        "role": {
+          "role": "temporal",
+          "dma_id": "DMA-BRD-005",
+          "score": 0.0474,
+          "confidence": 0.72,
+          "status": "ok",
+          "patterns": [
+            "normal"
+          ],
+          "evidence": [
+            {
+              "code": "flat_metrics",
+              "text": "Night flow +0.0% and apparent loss +0.1% of inflow vs baseline: within normal range",
+              "value": null,
+              "fields": [
+                "dma_metrics[DMA-BRD-005@2025-12-01T00:00:00Z].night_flow_kl_h"
+              ],
+              "direction": "-"
+            },
+            {
+              "code": "baseline",
+              "text": "Baseline: 27 clean days (100% generated, labelled)",
+              "value": null,
+              "fields": [],
+              "direction": "0"
+            }
+          ],
+          "details": {
+            "iforest_score": -0.4131,
+            "iforest_outlier": false,
+            "strength": 0.0,
+            "nf_strength": 0.0,
+            "al_strength": 0.0,
+            "drift_strength": 0.0,
+            "obs_ts": "2025-12-01T00:00:00Z",
+            "obs_age_h": 18.0,
+            "flags": [
+              "ok"
+            ],
+            "n_baseline": 27,
+            "baseline_generated_frac": 1.0,
+            "z": {
+              "metered_consumption_kl": -0.157,
+              "night_flow_kl_h": 0.005,
+              "inflow_kl": -0.277,
+              "apparent_loss_kl": 0.058
+            },
+            "pct": {
+              "metered_consumption_kl": -0.003,
+              "night_flow_kl_h": 0.0001,
+              "inflow_kl": -0.0045,
+              "apparent_loss_kl": 0.0107
+            },
+            "values": {
+              "metered_consumption_kl": 378.0,
+              "night_flow_kl_h": 8.5,
+              "inflow_kl": 400.0,
+              "apparent_loss_kl": 22.0
+            },
+            "baseline": {
+              "metered_consumption_kl": {
+                "median": 379.128,
+                "sigma": 7.1906
+              },
+              "night_flow_kl_h": {
+                "median": 8.499,
+                "sigma": 0.2209
+              },
+              "inflow_kl": {
+                "median": 401.812,
+                "sigma": 6.5427
+              },
+              "apparent_loss_kl": {
+                "median": 21.768,
+                "sigma": 4.0181
+              }
+            },
+            "al_excess_kl": 0.232,
+            "al_excess_ratio": 0.0006,
+            "cusum": 0.0,
+            "cusum_alarm": false,
+            "drift_onset": null,
+            "nrw_band_kl_day": null,
+            "recent": [
+              {
+                "ts": "2025-11-22T00:00:00Z",
+                "night_flow_kl_h": 8.35,
+                "metered_consumption_kl": 359.573,
+                "inflow_kl": 381.176,
+                "apparent_loss_kl": 21.603,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": true
+              },
+              {
+                "ts": "2025-11-23T00:00:00Z",
+                "night_flow_kl_h": 8.697,
+                "metered_consumption_kl": 370.771,
+                "inflow_kl": 392.042,
+                "apparent_loss_kl": 21.271,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": true
+              },
+              {
+                "ts": "2025-11-24T00:00:00Z",
+                "night_flow_kl_h": 8.55,
+                "metered_consumption_kl": 387.095,
+                "inflow_kl": 410.134,
+                "apparent_loss_kl": 23.039,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": true
+              },
+              {
+                "ts": "2025-11-25T00:00:00Z",
+                "night_flow_kl_h": 8.334,
+                "metered_consumption_kl": 390.247,
+                "inflow_kl": 412.015,
+                "apparent_loss_kl": 21.768,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": true
+              },
+              {
+                "ts": "2025-11-26T00:00:00Z",
+                "night_flow_kl_h": 8.644,
+                "metered_consumption_kl": 374.584,
+                "inflow_kl": 399.53,
+                "apparent_loss_kl": 24.946,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": true
+              },
+              {
+                "ts": "2025-11-27T00:00:00Z",
+                "night_flow_kl_h": 7.978,
+                "metered_consumption_kl": 383.978,
+                "inflow_kl": 405.295,
+                "apparent_loss_kl": 21.317,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": true
+              },
+              {
+                "ts": "2025-12-01T00:00:00Z",
+                "night_flow_kl_h": 8.5,
+                "metered_consumption_kl": 378.0,
+                "inflow_kl": 400.0,
+                "apparent_loss_kl": 22.0,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": false
+              }
+            ],
+            "degraded_reasons": [],
+            "billing_artifact": false,
+            "demand_surge": false
+          },
+          "version": "roles-1.0.0"
+        }
+      }
+    },
+    {
+      "primary": {
+        "dma_id": "DMA-MOT-012",
+        "priority_score": 0.45,
+        "pattern": "stable_or_weak_signal",
+        "confidence": 0.4,
+        "next_step": "monitor"
+      },
+      "diagnostic": {
+        "dma_id": "DMA-MOT-012",
+        "as_of": "2025-12-01T18:00:00+00:00",
+        "advisory_only": true,
+        "scope": "Uncalibrated second opinion from teammate temporal model; may disagree with the primary policy. No authority to dispatch or raise confidence.",
+        "isolation_forest_enabled": true,
+        "role": {
+          "role": "temporal",
+          "dma_id": "DMA-MOT-012",
+          "score": 0.0474,
+          "confidence": 0.72,
+          "status": "ok",
+          "patterns": [
+            "normal"
+          ],
+          "evidence": [
+            {
+              "code": "flat_metrics",
+              "text": "Night flow +0.6% and apparent loss +0.0% of inflow vs baseline: within normal range",
+              "value": null,
+              "fields": [
+                "dma_metrics[DMA-MOT-012@2025-12-01T00:00:00Z].night_flow_kl_h"
+              ],
+              "direction": "-"
+            },
+            {
+              "code": "baseline",
+              "text": "Baseline: 27 clean days (100% generated, labelled)",
+              "value": null,
+              "fields": [],
+              "direction": "0"
+            }
+          ],
+          "details": {
+            "iforest_score": -0.4319,
+            "iforest_outlier": false,
+            "strength": 0.0,
+            "nf_strength": 0.0,
+            "al_strength": 0.0,
+            "drift_strength": 0.0,
+            "obs_ts": "2025-12-01T00:00:00Z",
+            "obs_age_h": 18.0,
+            "flags": [
+              "ok"
+            ],
+            "n_baseline": 27,
+            "baseline_generated_frac": 1.0,
+            "z": {
+              "metered_consumption_kl": 0.183,
+              "night_flow_kl_h": 0.262,
+              "inflow_kl": 0.15,
+              "apparent_loss_kl": 0.012
+            },
+            "pct": {
+              "metered_consumption_kl": 0.006,
+              "night_flow_kl_h": 0.0064,
+              "inflow_kl": 0.0046,
+              "apparent_loss_kl": 0.0024
+            },
+            "values": {
+              "metered_consumption_kl": 238.0,
+              "night_flow_kl_h": 7.1,
+              "inflow_kl": 250.0,
+              "apparent_loss_kl": 12.0
+            },
+            "baseline": {
+              "metered_consumption_kl": {
+                "median": 236.574,
+                "sigma": 7.8118
+              },
+              "night_flow_kl_h": {
+                "median": 7.055,
+                "sigma": 0.172
+              },
+              "inflow_kl": {
+                "median": 248.858,
+                "sigma": 7.5998
+              },
+              "apparent_loss_kl": {
+                "median": 11.971,
+                "sigma": 2.4886
+              }
+            },
+            "al_excess_kl": 0.029,
+            "al_excess_ratio": 0.0001,
+            "cusum": 0.0,
+            "cusum_alarm": false,
+            "drift_onset": null,
+            "nrw_band_kl_day": null,
+            "recent": [
+              {
+                "ts": "2025-11-22T00:00:00Z",
+                "night_flow_kl_h": 7.3,
+                "metered_consumption_kl": 232.465,
+                "inflow_kl": 245.998,
+                "apparent_loss_kl": 13.533,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": true
+              },
+              {
+                "ts": "2025-11-23T00:00:00Z",
+                "night_flow_kl_h": 6.839,
+                "metered_consumption_kl": 230.841,
+                "inflow_kl": 242.812,
+                "apparent_loss_kl": 11.971,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": true
+              },
+              {
+                "ts": "2025-11-24T00:00:00Z",
+                "night_flow_kl_h": 7.16,
+                "metered_consumption_kl": 240.07,
+                "inflow_kl": 251.284,
+                "apparent_loss_kl": 11.214,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": true
+              },
+              {
+                "ts": "2025-11-25T00:00:00Z",
+                "night_flow_kl_h": 6.987,
+                "metered_consumption_kl": 239.648,
+                "inflow_kl": 252.149,
+                "apparent_loss_kl": 12.501,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": true
+              },
+              {
+                "ts": "2025-11-26T00:00:00Z",
+                "night_flow_kl_h": 7.151,
+                "metered_consumption_kl": 239.584,
+                "inflow_kl": 252.578,
+                "apparent_loss_kl": 12.994,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": true
+              },
+              {
+                "ts": "2025-11-27T00:00:00Z",
+                "night_flow_kl_h": 7.336,
+                "metered_consumption_kl": 246.664,
+                "inflow_kl": 258.715,
+                "apparent_loss_kl": 12.051,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": true
+              },
+              {
+                "ts": "2025-12-01T00:00:00Z",
+                "night_flow_kl_h": 7.1,
+                "metered_consumption_kl": 238.0,
+                "inflow_kl": 250.0,
+                "apparent_loss_kl": 12.0,
+                "flags": [
+                  "ok"
+                ],
+                "is_generated": false
+              }
+            ],
+            "degraded_reasons": [],
+            "billing_artifact": false,
+            "demand_surge": false
+          },
+          "version": "roles-1.0.0"
+        }
+      }
+    }
+  ]
+}

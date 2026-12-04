@@ -1,3 +1,5 @@
+> **V4.1 migration:** The existing route names remain. Production uses `neura_ai` not `nrw_engine`. Priority factors are points, confidence is an evidence index; older log-odds examples below are historical. See FINAL_INTEGRATION.md.
+
 # INTERFACE — how the ML modules plug into the platform
 
 For the ML teammates. The backend (Saif) loads data, validates it, stores it, calls your modules,

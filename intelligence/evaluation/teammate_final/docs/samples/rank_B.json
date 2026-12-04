@@ -1,0 +1,1735 @@
+{
+  "ranker": "fusion",
+  "queue": [
+    {
+      "dma_id": "DMA-MDP-007",
+      "dma_name": "Mirpur-10 Block A",
+      "zone_code": "MDP",
+      "priority": 0.6674,
+      "attention": 0.7613,
+      "p_loss": 0.7613,
+      "p_service": 0.1844,
+      "confidence": "high",
+      "confidence_value": 0.8174,
+      "review_required": false,
+      "auto_dispatch_allowed": false,
+      "decision": "suspected_loss_with_demand_surge",
+      "decision_label": "Suspected physical loss on top of a demand surge (multi-cause)",
+      "headline": "Night-flow uplift + demand surge + apparent-loss rise",
+      "patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "apparent_loss_rise",
+        "physical_loss_suspected",
+        "demand_surge",
+        "multi_cause",
+        "pressure_event_recent",
+        "critical_site_nearby"
+      ],
+      "factors": {
+        "temporal": {
+          "score": 0.99,
+          "confidence": 0.72,
+          "status": "ok",
+          "contribution_logodds": 2.8458,
+          "weight": 0.6
+        },
+        "hydraulic": {
+          "score": 0.2471,
+          "confidence": 0.7765,
+          "status": "ok",
+          "contribution_logodds": 0.2728,
+          "weight": 0.4
+        },
+        "reports": {
+          "score": 0.1452,
+          "confidence": 0.441,
+          "status": "ok",
+          "contribution_logodds": 0.0339,
+          "weight": 0.35
+        },
+        "impact": {
+          "score": 0.7257,
+          "confidence": 0.85,
+          "status": "ok",
+          "contribution_logodds": null,
+          "weight": 0.45
+        }
+      },
+      "conflicts": [],
+      "evidence": [
+        {
+          "role": "temporal",
+          "code": "night_flow_uplift",
+          "text": "Night flow 23.4 kL/h is +56% vs 28d baseline 15.0 kL/h (robust z=37.3)",
+          "direction": "+",
+          "value": 0.56,
+          "fields": [
+            "dma_metrics[DMA-MDP-007@2025-12-01T00:00:00Z].night_flow_kl_h"
+          ]
+        },
+        {
+          "role": "temporal",
+          "code": "night_flow_drift",
+          "text": "Sustained night-flow drift (CUSUM=71.4 > 4) since 2025-11-29; rising 5 day(s) in a row",
+          "direction": "+",
+          "value": 71.39,
+          "fields": [
+            "dma_metrics[DMA-MDP-007@2025-12-01T00:00:00Z].night_flow_kl_h"
+          ]
+        },
+        {
+          "role": "temporal",
+          "code": "apparent_loss_rise",
+          "text": "Apparent loss (inflow - metered) 160 kL/day vs baseline 10 (+150 kL/day, 29.4% of inflow)",
+          "direction": "+",
+          "value": 150.0,
+          "fields": [
+            "dma_metrics[DMA-MDP-007@2025-12-01T00:00:00Z].inflow_kl",
+            "dma_metrics[DMA-MDP-007@2025-12-01T00:00:00Z].metered_consumption_kl"
+          ]
+        },
+        {
+          "role": "temporal",
+          "code": "demand_surge",
+          "text": "Metered +11% and inflow +40% rose together (apparent loss also up) - demand surge (e.g. heat), not a loss by itself",
+          "direction": "0",
+          "value": 0.109,
+          "fields": [
+            "dma_metrics[DMA-MDP-007@2025-12-01T00:00:00Z].metered_consumption_kl",
+            "dma_metrics[DMA-MDP-007@2025-12-01T00:00:00Z].inflow_kl"
+          ]
+        },
+        {
+          "role": "temporal",
+          "code": "baseline",
+          "text": "Baseline: 28 clean days (96% generated, labelled)",
+          "direction": "0",
+          "value": null,
+          "fields": []
+        },
+        {
+          "role": "hydraulic",
+          "code": "pressure_event",
+          "text": "Pressure event PE-4402 (high, 128 kPa) from 2025-11-30T18:00:00Z, ended 2025-11-30T22:00:00Z",
+          "direction": "+",
+          "value": 0.16,
+          "fields": [
+            "pressure_events[PE-4402].severity",
+            "pressure_events[PE-4402].pressure_kpa"
+          ]
+        },
+        {
+          "role": "hydraulic",
+          "code": "open_work_order",
+          "text": "WO-9012 (pressure_survey) assigned for 6d, SLA 70h left",
+          "direction": "+",
+          "value": 0.303,
+          "fields": [
+            "work_orders[WO-9012].opened_at",
+            "work_orders[WO-9012].sla_hours_remaining"
+          ]
+        },
+        {
+          "role": "reports",
+          "code": "report_cluster",
+          "text": "1 report(s) in same minute -> 1 independent source(s) across call_center",
+          "direction": "+",
+          "value": {
+            "raw": 1,
+            "independent": 1,
+            "effective": 0.06
+          },
+          "fields": [
+            "citizen_reports[RPT-1010]"
+          ]
+        },
+        {
+          "role": "reports",
+          "code": "report_intents",
+          "text": "Report content: low pressure x1",
+          "direction": "0",
+          "value": null,
+          "fields": []
+        },
+        {
+          "role": "impact",
+          "code": "critical_site",
+          "text": "school 'Mirpur-10 High School' ~84 m from report cluster centroid",
+          "direction": "+",
+          "value": 84,
+          "fields": [
+            "critical_sites[SITE-004]"
+          ]
+        },
+        {
+          "role": "impact",
+          "code": "population",
+          "text": "~55,000 people served",
+          "direction": "0",
+          "value": 55000,
+          "fields": [
+            "dma_master[DMA-MDP-007].population_est"
+          ]
+        },
+        {
+          "role": "impact",
+          "code": "nrw_band",
+          "text": "Estimated loss band 145-173 kL/day",
+          "direction": "0",
+          "value": [
+            145,
+            173
+          ],
+          "fields": []
+        }
+      ],
+      "nrw_band_kl_day": [
+        145,
+        173
+      ],
+      "critical_sites": [
+        {
+          "site_id": "SITE-004",
+          "name": "Mirpur-10 High School",
+          "site_type": "school",
+          "distance_m": 84,
+          "score": 0.6
+        }
+      ],
+      "next_step": {
+        "code": "acoustic_survey_verify",
+        "label": "Acoustic crew - verify before excavation",
+        "crew_type": "acoustic_survey",
+        "field": true
+      },
+      "hypotheses": [
+        {
+          "hypothesis": "physical_leak",
+          "plausibility": 0.464,
+          "why": "fused flow / pressure / report evidence"
+        },
+        {
+          "hypothesis": "demand_surge",
+          "plausibility": 0.366,
+          "why": "metered and inflow rose together"
+        },
+        {
+          "hypothesis": "no_issue",
+          "plausibility": 0.119,
+          "why": "signals within baseline"
+        },
+        {
+          "hypothesis": "local_supply_issue",
+          "plausibility": 0.027,
+          "why": "complaints without a DMA-level flow change"
+        }
+      ],
+      "human_decisions": [
+        "Decide whether leak verification or demand management goes first"
+      ],
+      "caveats": [],
+      "degraded": false,
+      "rank_frozen_since": null,
+      "data_freshness": {
+        "metrics_obs_ts": "2025-12-01T00:00:00Z",
+        "metrics_flags": [
+          "ok"
+        ],
+        "sensors": [
+          {
+            "sensor_id": "SNS-MDP-07B",
+            "feed_status": "live",
+            "last_live_at": null,
+            "staleness_min": null,
+            "confidence": 0.75
+          }
+        ],
+        "reports_last_ts": "2025-11-30T09:00:00Z"
+      },
+      "role_status": {
+        "temporal": "ok",
+        "hydraulic": "ok",
+        "reports": "ok",
+        "impact": "ok"
+      },
+      "policy_trace": [
+        {
+          "rule": "MULTI_CAUSE",
+          "reason": "night-flow uplift / apparent-loss rise not explained by the concurrent demand surge"
+        }
+      ],
+      "coverage": 0.6644,
+      "policy_version": "fusion-policy-1.0.0",
+      "model_version": "roles-1.0.0",
+      "computed_at": "2025-12-01T18:00:00Z",
+      "ranker": "fusion",
+      "rank": 1,
+      "suggested_crew": {
+        "crew_id": "CREW-N1",
+        "crew_name": "Night Acoustic Crew 1",
+        "crew_type": "acoustic_survey",
+        "assignee_role": "crew_lead_night",
+        "capacity_left_after": 1
+      },
+      "dispatch": {
+        "requires_human_approval": true,
+        "auto_dispatch_allowed": false
+      },
+      "crew_note": "Suggested only - coordinator must approve; crew based in GUL (travel to MDP)",
+      "explanation_en": "PRIORITY CASE: DMA-MDP-007 | Rank #1\nAssessment: Suspected physical loss on top of a demand surge (multi-cause)\nPattern: Night-flow uplift + demand surge + apparent-loss rise\nEvidence: +56% night flow vs 28d baseline; apparent loss +150 kL/day; demand +11% (metered and inflow together); 1 report 33h ago; WO-9012 open 6d; pressure event PE-4402 (high, 128 kPa)\nImpact: NRW band 145-173 kL/day; school within 84m\nNext step: Acoustic crew - verify before excavation\nConfidence: high (0.82)\nAlternatives considered: physical_leak 0.46, demand_surge 0.37, no_issue 0.12",
+      "explanation_bn": "মিরপুর ১০ এলাকায় গত ৩৩ ঘণ্টায় পানির চাপ কম থাকার ১টি অভিযোগ এসেছে। DMA-MDP-007 এলাকায় রাতে পানির প্রবাহ স্বাভাবিকের চেয়ে ৫৬% বেশি। একই সময়ে চাহিদা বেড়েছে (ব্যবহার ও সরবরাহ দুটোই বেড়েছে), তবে রাতের প্রবাহ বৃদ্ধি শুধু চাহিদা দিয়ে ব্যাখ্যা করা যায় না। এই মূল্যায়নের ওপর আস্থা উচ্চ। পরবর্তী নিরাপদ পদক্ষেপ হলো শব্দ শনাক্তকারী যন্ত্র দিয়ে পাইপে লিক আছে কি না যাচাই করতে মাঠে দল পাঠানো।",
+      "explanation_banglish": "Mirpur-10 elakay gotto 33 ghontay panir chap kom er 1ti obhijog (alada uthso 1ti). Rater probaho shabhabik er cheye 56% beshi. Assessment er upor ashta beshi. Porer nirapod podokkhep: acoustic crew pathiye pipe e leak ache kina jachai kora."
+    },
+    {
+      "dma_id": "DMA-GUL-014",
+      "dma_name": "Mohammadpur Beribadh",
+      "zone_code": "GUL",
+      "priority": 0.6101,
+      "attention": 0.724,
+      "p_loss": 0.724,
+      "p_service": 0.6694,
+      "confidence": "high",
+      "confidence_value": 0.7888,
+      "review_required": false,
+      "auto_dispatch_allowed": false,
+      "decision": "suspected_physical_loss",
+      "decision_label": "Suspected physical loss - needs verification",
+      "headline": "Night-flow uplift + apparent-loss rise + report cluster",
+      "patterns": [
+        "night_flow_uplift",
+        "night_flow_drift",
+        "apparent_loss_rise",
+        "physical_loss_suspected",
+        "pressure_event_active",
+        "long_open_work_order",
+        "report_cluster",
+        "critical_site_nearby"
+      ],
+      "factors": {
+        "temporal": {
+          "score": 0.8664,
+          "confidence": 0.648,
+          "status": "ok",
+          "contribution_logodds": 1.5014,
+          "weight": 0.6
+        },
+        "hydraulic": {
+          "score": 0.8145,
+          "confidence": 0.7745,
+          "status": "ok",
+          "contribution_logodds": 1.0756,
+          "weight": 0.4
+        },
+        "reports": {
+          "score": 0.463,
+          "confidence": 0.588,
+          "status": "ok",
+          "contribution_logodds": 0.3796,
+          "weight": 0.35
+        },
+        "impact": {
+          "score": 0.6504,
+          "confidence": 0.85,
+          "status": "ok",
+          "contribution_logodds": null,
+          "weight": 0.45
+        }
+      },
+      "conflicts": [],
+      "evidence": [
+        {
+          "role": "temporal",
+          "code": "night_flow_uplift",
+          "text": "Night flow 21.5 kL/h is +18% vs 28d baseline 18.3 kL/h (robust z=11.8)",
+          "direction": "+",
+          "value": 0.1768,
+          "fields": [
+            "dma_metrics[DMA-GUL-014@2025-12-01T00:00:00Z].night_flow_kl_h"
+          ]
+        },
+        {
+          "role": "temporal",
+          "code": "night_flow_drift",
+          "text": "Sustained night-flow drift (CUSUM=18.9 > 4) since 2025-11-29; rising 3 day(s) in a row",
+          "direction": "+",
+          "value": 18.9,
+          "fields": [
+            "dma_metrics[DMA-GUL-014@2025-12-01T00:00:00Z].night_flow_kl_h"
+          ]
+        },
+        {
+          "role": "temporal",
+          "code": "apparent_loss_rise",
+          "text": "Apparent loss (inflow - metered) 72 kL/day vs baseline 35 (+37 kL/day, 5.1% of inflow)",
+          "direction": "+",
+          "value": 36.6,
+          "fields": [
+            "dma_metrics[DMA-GUL-014@2025-12-01T00:00:00Z].inflow_kl",
+            "dma_metrics[DMA-GUL-014@2025-12-01T00:00:00Z].metered_consumption_kl"
+          ]
+        },
+        {
+          "role": "temporal",
+          "code": "baseline",
+          "text": "Baseline: 28 clean days (96% generated, labelled)",
+          "direction": "0",
+          "value": null,
+          "fields": []
+        },
+        {
+          "role": "hydraulic",
+          "code": "pressure_event",
+          "text": "Pressure event PE-4401 (medium, 142 kPa) from 2025-12-01T14:00:00Z, ongoing (no end time)",
+          "direction": "+",
+          "value": 0.629,
+          "fields": [
+            "pressure_events[PE-4401].severity",
+            "pressure_events[PE-4401].pressure_kpa"
+          ]
+        },
+        {
+          "role": "hydraulic",
+          "code": "open_work_order",
+          "text": "WO-8831 (suspected_leak) open for 13d, SLA 34h left",
+          "direction": "+",
+          "value": 0.896,
+          "fields": [
+            "work_orders[WO-8831].opened_at",
+            "work_orders[WO-8831].sla_hours_remaining"
+          ]
+        },
+        {
+          "role": "reports",
+          "code": "report_cluster",
+          "text": "3 report(s) in 9 min -> 2 independent source(s) across app, social; 1 treated as duplicates/reposts",
+          "direction": "+",
+          "value": {
+            "raw": 3,
+            "independent": 2,
+            "effective": 1.12
+          },
+          "fields": [
+            "citizen_reports[RPT-1001]",
+            "citizen_reports[RPT-1002]",
+            "citizen_reports[RPT-1003]"
+          ]
+        },
+        {
+          "role": "reports",
+          "code": "report_intents",
+          "text": "Report content: low pressure x2, no water x1",
+          "direction": "0",
+          "value": null,
+          "fields": []
+        },
+        {
+          "role": "impact",
+          "code": "critical_site",
+          "text": "clinic 'Mohammadpur Community Clinic' ~163 m from report cluster centroid",
+          "direction": "+",
+          "value": 163,
+          "fields": [
+            "critical_sites[SITE-001]"
+          ]
+        },
+        {
+          "role": "impact",
+          "code": "population",
+          "text": "~42,000 people served",
+          "direction": "0",
+          "value": 42000,
+          "fields": [
+            "dma_master[DMA-GUL-014].population_est"
+          ]
+        },
+        {
+          "role": "impact",
+          "code": "nrw_band",
+          "text": "Estimated loss band 29-72 kL/day",
+          "direction": "0",
+          "value": [
+            29,
+            72
+          ],
+          "fields": []
+        }
+      ],
+      "nrw_band_kl_day": [
+        29,
+        72
+      ],
+      "critical_sites": [
+        {
+          "site_id": "SITE-001",
+          "name": "Mohammadpur Community Clinic",
+          "site_type": "clinic",
+          "distance_m": 163,
+          "score": 0.85
+        },
+        {
+          "site_id": "SITE-002",
+          "name": "Beribadh Govt Primary School",
+          "site_type": "school",
+          "distance_m": 222,
+          "score": 0.6
+        }
+      ],
+      "next_step": {
+        "code": "acoustic_survey_verify",
+        "label": "Acoustic crew - verify before excavation",
+        "crew_type": "acoustic_survey",
+        "field": true
+      },
+      "hypotheses": [
+        {
+          "hypothesis": "physical_leak",
+          "plausibility": 0.696,
+          "why": "fused flow / pressure / report evidence"
+        },
+        {
+          "hypothesis": "local_supply_issue",
+          "plausibility": 0.178,
+          "why": "complaints without a DMA-level flow change"
+        },
+        {
+          "hypothesis": "no_issue",
+          "plausibility": 0.088,
+          "why": "signals within baseline"
+        }
+      ],
+      "human_decisions": [
+        "Approve or change the suggested acoustic verification before any excavation"
+      ],
+      "caveats": [],
+      "degraded": false,
+      "rank_frozen_since": null,
+      "data_freshness": {
+        "metrics_obs_ts": "2025-12-01T00:00:00Z",
+        "metrics_flags": [
+          "ok"
+        ],
+        "sensors": [
+          {
+            "sensor_id": "SNS-GUL-14A",
+            "feed_status": "live",
+            "last_live_at": null,
+            "staleness_min": null,
+            "confidence": 0.75
+          }
+        ],
+        "reports_last_ts": "2025-12-01T16:14:00Z"
+      },
+      "role_status": {
+        "temporal": "ok",
+        "hydraulic": "ok",
+        "reports": "ok",
+        "impact": "ok"
+      },
+      "policy_trace": [
+        {
+          "rule": "PHYSICAL_LOSS",
+          "reason": "R1 physical-loss signature"
+        }
+      ],
+      "coverage": 0.6699,
+      "policy_version": "fusion-policy-1.0.0",
+      "model_version": "roles-1.0.0",
+      "computed_at": "2025-12-01T18:00:00Z",
+      "ranker": "fusion",
+      "rank": 2,
+      "suggested_crew": {
+        "crew_id": "CREW-N1",
+        "crew_name": "Night Acoustic Crew 1",
+        "crew_type": "acoustic_survey",
+        "assignee_role": "crew_lead_night",
+        "capacity_left_after": 0
+      },
+      "dispatch": {
+        "requires_human_approval": true,
+        "auto_dispatch_allowed": false
+      },
+      "crew_note": "Suggested only - coordinator must approve",
+      "explanation_en": "PRIORITY CASE: DMA-GUL-014 | Rank #2\nAssessment: Suspected physical loss - needs verification\nPattern: Night-flow uplift + apparent-loss rise + report cluster\nEvidence: +18% night flow vs 28d baseline; apparent loss +37 kL/day; 3 reports (2 independent) in 9 min; WO-8831 open 13d; pressure event PE-4401 (medium, 142 kPa)\nImpact: NRW band 29-72 kL/day; clinic within 163m\nNext step: Acoustic crew - verify before excavation\nConfidence: high (0.79)\nAlternatives considered: physical_leak 0.70, local_supply_issue 0.18, no_issue 0.09",
+      "explanation_bn": "বেড়িবাঁধ এলাকায় গত ২ ঘণ্টায় পানির চাপ কম থাকার ৩টি অভিযোগ এসেছে (স্বতন্ত্র উৎস ২টি; বাকিগুলো একই অভিযোগের পুনরাবৃত্তি)। DMA-GUL-014 এলাকায় রাতে পানির প্রবাহ স্বাভাবিকের চেয়ে ১৮% বেশি। এই মূল্যায়নের ওপর আস্থা উচ্চ। পরবর্তী নিরাপদ পদক্ষেপ হলো শব্দ শনাক্তকারী যন্ত্র দিয়ে পাইপে লিক আছে কি না যাচাই করতে মাঠে দল পাঠানো।",
+      "explanation_banglish": "Beribadh elakay gotto 2 ghontay panir chap kom er 3ti obhijog (alada uthso 2ti). Rater probaho shabhabik er cheye 18% beshi. Assessment er upor ashta beshi. Porer nirapod podokkhep: acoustic crew pathiye pipe e leak ache kina jachai kora."
+    },
+    {
+      "dma_id": "DMA-DHN-003",
+      "dma_name": "Dhanmondi Rd 27 West",
+      "zone_code": "DHN",
+      "priority": 0.2663,
+      "attention": 0.3593,
+      "p_loss": 0.14,
+      "p_service": 0.4492,
+      "confidence": "medium",
+      "confidence_value": 0.6,
+      "review_required": true,
+      "auto_dispatch_allowed": false,
+      "decision": "report_driven_suspicion",
+      "decision_label": "Report-driven suspicion - verify first",
+      "headline": "Report cluster + duplicate report flood",
+      "patterns": [
+        "viral_amplification",
+        "report_cluster",
+        "critical_site_nearby"
+      ],
+      "factors": {
+        "temporal": {
+          "score": 0.0474,
+          "confidence": 0.72,
+          "status": "ok",
+          "contribution_logodds": -0.4353,
+          "weight": 0.6
+        },
+        "hydraulic": {
+          "score": 0.1106,
+          "confidence": 0.7776,
+          "status": "ok",
+          "contribution_logodds": -0.0288,
+          "weight": 0.4
+        },
+        "reports": {
+          "score": 0.6463,
+          "confidence": 0.7058,
+          "status": "ok",
+          "contribution_logodds": 0.6411,
+          "weight": 0.35
+        },
+        "impact": {
+          "score": 0.4245,
+          "confidence": 0.85,
+          "status": "ok",
+          "contribution_logodds": null,
+          "weight": 0.45
+        }
+      },
+      "conflicts": [
+        {
+          "type": "reports_vs_meters",
+          "detail": "Citizen reports rose while DMA night flow / apparent loss stay at baseline",
+          "reports_logodds": 0.641,
+          "meters_logodds": -0.435
+        }
+      ],
+      "evidence": [
+        {
+          "role": "temporal",
+          "code": "flat_metrics",
+          "text": "Night flow +0.2% and apparent loss -0.1% of inflow vs baseline: within normal range",
+          "direction": "-",
+          "value": null,
+          "fields": [
+            "dma_metrics[DMA-DHN-003@2025-12-01T18:00:00Z].night_flow_kl_h"
+          ]
+        },
+        {
+          "role": "temporal",
+          "code": "baseline",
+          "text": "Baseline: 28 clean days (96% generated, labelled)",
+          "direction": "0",
+          "value": null,
+          "fields": []
+        },
+        {
+          "role": "hydraulic",
+          "code": "open_work_order",
+          "text": "WO-9100 (meter_audit) open for 2d, SLA 118h left",
+          "direction": "+",
+          "value": 0.058,
+          "fields": [
+            "work_orders[WO-9100].opened_at",
+            "work_orders[WO-9100].sla_hours_remaining"
+          ]
+        },
+        {
+          "role": "reports",
+          "code": "report_cluster",
+          "text": "10 report(s) in 18 min -> 3 independent source(s) across app, call_center, social; 7 treated as duplicates/reposts",
+          "direction": "+",
+          "value": {
+            "raw": 10,
+            "independent": 3,
+            "effective": 2.14
+          },
+          "fields": [
+            "citizen_reports[RPT-B-0001]",
+            "citizen_reports[RPT-B-0002]",
+            "citizen_reports[RPT-B-0003]",
+            "citizen_reports[RPT-B-0004]",
+            "citizen_reports[RPT-B-0005]",
+            "citizen_reports[RPT-B-0006]",
+            "citizen_reports[RPT-B-0007]",
+            "citizen_reports[RPT-B-0008]",
+            "citizen_reports[RPT-B-0009]",
+            "citizen_reports[RPT-B-0010]"
+          ]
+        },
+        {
+          "role": "reports",
+          "code": "report_intents",
+          "text": "Report content: no water x7, low pressure x2, vague / help x1",
+          "direction": "0",
+          "value": null,
+          "fields": []
+        },
+        {
+          "role": "reports",
+          "code": "viral_amplification",
+          "text": "10 reports within 60 min but 70% are duplicates/reposts: counted once, not as 10 independent complaints",
+          "direction": "0",
+          "value": null,
+          "fields": []
+        },
+        {
+          "role": "impact",
+          "code": "critical_site",
+          "text": "clinic 'Dhanmondi Diagnostic Center' ~189 m from report cluster centroid",
+          "direction": "+",
+          "value": 189,
+          "fields": [
+            "critical_sites[SITE-003]"
+          ]
+        },
+        {
+          "role": "impact",
+          "code": "population",
+          "text": "~31,000 people served",
+          "direction": "0",
+          "value": 31000,
+          "fields": [
+            "dma_master[DMA-DHN-003].population_est"
+          ]
+        }
+      ],
+      "nrw_band_kl_day": null,
+      "critical_sites": [
+        {
+          "site_id": "SITE-003",
+          "name": "Dhanmondi Diagnostic Center",
+          "site_type": "clinic",
+          "distance_m": 189,
+          "score": 0.85
+        }
+      ],
+      "next_step": {
+        "code": "field_verification",
+        "label": "Verify first: call back reporters and spot-check pressure on site before any DMA-level leak investigation",
+        "crew_type": "acoustic_survey|pressure_survey",
+        "field": true
+      },
+      "hypotheses": [
+        {
+          "hypothesis": "no_issue",
+          "plausibility": 0.405,
+          "why": "signals within baseline"
+        },
+        {
+          "hypothesis": "local_supply_issue",
+          "plausibility": 0.33,
+          "why": "complaints without a DMA-level flow change"
+        },
+        {
+          "hypothesis": "sensor_or_data_fault",
+          "plausibility": 0.128,
+          "why": "stale/offline feed or conflicting signals"
+        },
+        {
+          "hypothesis": "physical_leak",
+          "plausibility": 0.12,
+          "why": "fused flow / pressure / report evidence"
+        }
+      ],
+      "human_decisions": [
+        "Decide whether to send a field verifier before any DMA-level leak investigation"
+      ],
+      "caveats": [
+        "DMA-level meters do not show a loss: hydraulic confidence lowered; complaints may reflect a local / service-line issue or a rumour"
+      ],
+      "degraded": false,
+      "rank_frozen_since": null,
+      "data_freshness": {
+        "metrics_obs_ts": "2025-12-01T18:00:00Z",
+        "metrics_flags": [
+          "ok"
+        ],
+        "sensors": [
+          {
+            "sensor_id": "SNS-DHN-03",
+            "feed_status": "live",
+            "last_live_at": null,
+            "staleness_min": null,
+            "confidence": 0.75
+          }
+        ],
+        "reports_last_ts": "2025-12-01T17:18:00Z"
+      },
+      "role_status": {
+        "temporal": "ok",
+        "hydraulic": "ok",
+        "reports": "ok",
+        "impact": "ok"
+      },
+      "policy_trace": [
+        {
+          "rule": "CONFLICT_REPORTS_VS_METERS",
+          "reason": "reports strong, meters flat -> verification first, confidence capped"
+        },
+        {
+          "rule": "DEDUP_VIRAL",
+          "reason": "10 raw reports counted as 3 independent sources"
+        },
+        {
+          "rule": "HUMAN_REVIEW",
+          "reason": "review_required set: no automatic dispatch"
+        }
+      ],
+      "coverage": 0.7334,
+      "policy_version": "fusion-policy-1.0.0",
+      "model_version": "roles-1.0.0",
+      "computed_at": "2025-12-01T18:00:00Z",
+      "ranker": "fusion",
+      "rank": 3,
+      "suggested_crew": null,
+      "dispatch": {
+        "requires_human_approval": true,
+        "auto_dispatch_allowed": false
+      },
+      "crew_note": "No acoustic_survey/pressure_survey crew free this shift (CREW-N1 at capacity, CREW-D1 off_shift, CREW-D2 off_shift): queue for next shift or reassign",
+      "explanation_en": "PRIORITY CASE: DMA-DHN-003 | Rank #3\nAssessment: Report-driven suspicion - verify first\nPattern: Report cluster + duplicate report flood\nEvidence: night flow +0.2% vs baseline (flat); 10 reports (3 independent) in 18 min; WO-9100 open 2d\nImpact: clinic within 189m\nNext step: Verify first: call back reporters and spot-check pressure on site before any DMA-level leak investigation\nConfidence: medium (0.60); human review required\nCaveat: DMA-level meters do not show a loss: hydraulic confidence lowered; complaints may reflect a local / service-line issue or a rumour\nSignals disagree: Citizen reports rose while DMA night flow / apparent loss stay at baseline\nAlternatives considered: no_issue 0.41, local_supply_issue 0.33, sensor_or_data_fault 0.13",
+      "explanation_bn": "ধানমন্ডি ২৭ এলাকায় গত ১ ঘণ্টায় পানি না থাকার ১০টি অভিযোগ এসেছে (স্বতন্ত্র উৎস ৩টি; বাকিগুলো একই অভিযোগের পুনরাবৃত্তি)। তবে DMA-DHN-003 এলাকার রাতের প্রবাহ ও সরবরাহের হিসাব স্বাভাবিক আছে। তাই এই মূল্যায়নের ওপর আস্থা মাঝারি। পরবর্তী নিরাপদ পদক্ষেপ হলো আগে মাঠে গিয়ে অভিযোগ যাচাই করা ও স্থানীয়ভাবে পানির চাপ পরীক্ষা করা। চূড়ান্ত সিদ্ধান্ত নিয়ন্ত্রণ কক্ষের দায়িত্বপ্রাপ্ত কর্মকর্তার।",
+      "explanation_banglish": "Dhanmondi 27 elakay gotto 1 ghontay pani nai er 10ti obhijog (alada uthso 3ti). Assessment er upor ashta majhari. Porer nirapod podokkhep: age mathe giye obhijog jachai o pressure check kora."
+    },
+    {
+      "dma_id": "DMA-JTR-002",
+      "dma_name": "Jatrabari Kadamtali",
+      "zone_code": "JTR",
+      "priority": 0.0961,
+      "attention": 0.1158,
+      "p_loss": 0.0925,
+      "p_service": 0.1448,
+      "confidence": "high",
+      "confidence_value": 0.8623,
+      "review_required": false,
+      "auto_dispatch_allowed": false,
+      "decision": "open_work_order",
+      "decision_label": "Open work order not corroborated by flow data - keep on SLA",
+      "headline": "No significant pattern",
+      "patterns": [
+        "critical_site_nearby"
+      ],
+      "factors": {
+        "temporal": {
+          "score": 0.0474,
+          "confidence": 0.72,
+          "status": "ok",
+          "contribution_logodds": -0.4353,
+          "weight": 0.6
+        },
+        "hydraulic": {
+          "score": 0.2243,
+          "confidence": 0.48,
+          "status": "ok",
+          "contribution_logodds": 0.1443,
+          "weight": 0.4
+        },
+        "reports": {
+          "score": 0.12,
+          "confidence": 0.2,
+          "status": "ok",
+          "contribution_logodds": 0.0,
+          "weight": 0.35
+        },
+        "impact": {
+          "score": 0.6204,
+          "confidence": 0.765,
+          "status": "ok",
+          "contribution_logodds": null,
+          "weight": 0.45
+        }
+      },
+      "conflicts": [],
+      "evidence": [
+        {
+          "role": "temporal",
+          "code": "flat_metrics",
+          "text": "Night flow +0.7% and apparent loss +0.0% of inflow vs baseline: within normal range",
+          "direction": "-",
+          "value": null,
+          "fields": [
+            "dma_metrics[DMA-JTR-002@2025-12-01T00:00:00Z].night_flow_kl_h"
+          ]
+        },
+        {
+          "role": "temporal",
+          "code": "baseline",
+          "text": "Baseline: 28 clean days (100% generated, labelled)",
+          "direction": "0",
+          "value": null,
+          "fields": []
+        },
+        {
+          "role": "hydraulic",
+          "code": "open_work_order",
+          "text": "WO-9155 (suspected_leak) open for 2d, SLA 46h left",
+          "direction": "+",
+          "value": 0.48,
+          "fields": [
+            "work_orders[WO-9155].opened_at",
+            "work_orders[WO-9155].sla_hours_remaining"
+          ]
+        },
+        {
+          "role": "hydraulic",
+          "code": "no_sensor",
+          "text": "No pressure sensor on record for this DMA",
+          "direction": "0",
+          "value": null,
+          "fields": []
+        },
+        {
+          "role": "reports",
+          "code": "no_reports",
+          "text": "No citizen reports for this DMA in the last 72h (absence is not evidence of no leak)",
+          "direction": "0",
+          "value": null,
+          "fields": []
+        },
+        {
+          "role": "impact",
+          "code": "critical_site",
+          "text": "hospital 'Jatrabari General Hospital' ~143 m from DMA centroid",
+          "direction": "+",
+          "value": 143,
+          "fields": [
+            "critical_sites[SITE-005]"
+          ]
+        },
+        {
+          "role": "impact",
+          "code": "population",
+          "text": "~47,000 people served",
+          "direction": "0",
+          "value": 47000,
+          "fields": [
+            "dma_master[DMA-JTR-002].population_est"
+          ]
+        }
+      ],
+      "nrw_band_kl_day": null,
+      "critical_sites": [
+        {
+          "site_id": "SITE-005",
+          "name": "Jatrabari General Hospital",
+          "site_type": "hospital",
+          "distance_m": 143,
+          "score": 1.0
+        }
+      ],
+      "next_step": {
+        "code": "analyst_review",
+        "label": "NRW analyst review of the unusual pattern before any field action",
+        "crew_type": null,
+        "field": false
+      },
+      "hypotheses": [
+        {
+          "hypothesis": "no_issue",
+          "plausibility": 0.746,
+          "why": "signals within baseline"
+        },
+        {
+          "hypothesis": "local_supply_issue",
+          "plausibility": 0.126,
+          "why": "complaints without a DMA-level flow change"
+        },
+        {
+          "hypothesis": "physical_leak",
+          "plausibility": 0.089,
+          "why": "fused flow / pressure / report evidence"
+        }
+      ],
+      "human_decisions": [
+        "Keep WO-9155 on its SLA or close it after desk review of the flow data"
+      ],
+      "caveats": [],
+      "degraded": false,
+      "rank_frozen_since": null,
+      "data_freshness": {
+        "metrics_obs_ts": "2025-12-01T00:00:00Z",
+        "metrics_flags": [
+          "ok"
+        ],
+        "sensors": [],
+        "reports_last_ts": null
+      },
+      "role_status": {
+        "temporal": "ok",
+        "hydraulic": "ok",
+        "reports": "ok",
+        "impact": "ok"
+      },
+      "policy_trace": [
+        {
+          "rule": "OPEN_WO_UNCORROBORATED",
+          "reason": "WO-9155 suspected leak open; flow metrics do not corroborate"
+        }
+      ],
+      "coverage": 0.5141,
+      "policy_version": "fusion-policy-1.0.0",
+      "model_version": "roles-1.0.0",
+      "computed_at": "2025-12-01T18:00:00Z",
+      "ranker": "fusion",
+      "rank": 4,
+      "suggested_crew": null,
+      "dispatch": {
+        "requires_human_approval": true,
+        "auto_dispatch_allowed": false
+      },
+      "crew_note": "No field crew needed for this step",
+      "explanation_en": "PRIORITY CASE: DMA-JTR-002 | Rank #4\nAssessment: Open work order not corroborated by flow data - keep on SLA\nPattern: No significant pattern\nEvidence: night flow +0.7% vs baseline (flat); WO-9155 open 2d\nImpact: hospital within 143m\nNext step: NRW analyst review of the unusual pattern before any field action\nConfidence: high (0.86)\nAlternatives considered: no_issue 0.75, local_supply_issue 0.13, physical_leak 0.09",
+      "explanation_bn": "এই মূল্যায়নের ওপর আস্থা উচ্চ। পরবর্তী নিরাপদ পদক্ষেপ হলো এনআরডব্লিউ বিশ্লেষক দিয়ে অস্বাভাবিক প্যাটার্নটি পর্যালোচনা করা।",
+      "explanation_banglish": "Assessment er upor ashta beshi. Porer nirapod podokkhep: NRW analyst diye pattern review."
+    },
+    {
+      "dma_id": "DMA-MDP-019",
+      "dma_name": "Mirpur-12 Pallabi",
+      "zone_code": "MDP",
+      "priority": 0.0615,
+      "attention": 0.0929,
+      "p_loss": 0.0792,
+      "p_service": 0.1161,
+      "confidence": "high",
+      "confidence_value": 0.8309,
+      "review_required": false,
+      "auto_dispatch_allowed": false,
+      "decision": "no_action",
+      "decision_label": "No significant signal",
+      "headline": "No significant pattern",
+      "patterns": [],
+      "factors": {
+        "temporal": {
+          "score": 0.0474,
+          "confidence": 0.72,
+          "status": "ok",
+          "contribution_logodds": -0.4353,
+          "weight": 0.6
+        },
+        "hydraulic": {
+          "score": 0.0998,
+          "confidence": 0.3,
+          "status": "ok",
+          "contribution_logodds": -0.0249,
+          "weight": 0.4
+        },
+        "reports": {
+          "score": 0.12,
+          "confidence": 0.2,
+          "status": "ok",
+          "contribution_logodds": 0.0,
+          "weight": 0.35
+        },
+        "impact": {
+          "score": 0.25,
+          "confidence": 0.765,
+          "status": "ok",
+          "contribution_logodds": null,
+          "weight": 0.45
+        }
+      },
+      "conflicts": [],
+      "evidence": [
+        {
+          "role": "temporal",
+          "code": "flat_metrics",
+          "text": "Night flow +0.2% and apparent loss +0.0% of inflow vs baseline: within normal range",
+          "direction": "-",
+          "value": null,
+          "fields": [
+            "dma_metrics[DMA-MDP-019@2025-12-01T00:00:00Z].night_flow_kl_h"
+          ]
+        },
+        {
+          "role": "temporal",
+          "code": "baseline",
+          "text": "Baseline: 28 clean days (100% generated, labelled)",
+          "direction": "0",
+          "value": null,
+          "fields": []
+        },
+        {
+          "role": "hydraulic",
+          "code": "no_sensor",
+          "text": "No pressure sensor on record for this DMA",
+          "direction": "0",
+          "value": null,
+          "fields": []
+        },
+        {
+          "role": "reports",
+          "code": "no_reports",
+          "text": "No citizen reports for this DMA in the last 72h (absence is not evidence of no leak)",
+          "direction": "0",
+          "value": null,
+          "fields": []
+        },
+        {
+          "role": "impact",
+          "code": "population",
+          "text": "~61,000 people served",
+          "direction": "0",
+          "value": 61000,
+          "fields": [
+            "dma_master[DMA-MDP-019].population_est"
+          ]
+        }
+      ],
+      "nrw_band_kl_day": null,
+      "critical_sites": [],
+      "next_step": {
+        "code": "monitor",
+        "label": "No action: keep monitoring",
+        "crew_type": null,
+        "field": false
+      },
+      "hypotheses": [
+        {
+          "hypothesis": "no_issue",
+          "plausibility": 0.783,
+          "why": "signals within baseline"
+        },
+        {
+          "hypothesis": "local_supply_issue",
+          "plausibility": 0.103,
+          "why": "complaints without a DMA-level flow change"
+        },
+        {
+          "hypothesis": "physical_leak",
+          "plausibility": 0.076,
+          "why": "fused flow / pressure / report evidence"
+        }
+      ],
+      "human_decisions": [],
+      "caveats": [],
+      "degraded": false,
+      "rank_frozen_since": null,
+      "data_freshness": {
+        "metrics_obs_ts": "2025-12-01T00:00:00Z",
+        "metrics_flags": [
+          "ok"
+        ],
+        "sensors": [],
+        "reports_last_ts": null
+      },
+      "role_status": {
+        "temporal": "ok",
+        "hydraulic": "ok",
+        "reports": "ok",
+        "impact": "ok"
+      },
+      "policy_trace": [
+        {
+          "rule": "NO_SIGNAL",
+          "reason": "no rule matched"
+        }
+      ],
+      "coverage": 0.4607,
+      "policy_version": "fusion-policy-1.0.0",
+      "model_version": "roles-1.0.0",
+      "computed_at": "2025-12-01T18:00:00Z",
+      "ranker": "fusion",
+      "rank": 5,
+      "suggested_crew": null,
+      "dispatch": {
+        "requires_human_approval": true,
+        "auto_dispatch_allowed": false
+      },
+      "crew_note": "No field crew needed for this step",
+      "explanation_en": "PRIORITY CASE: DMA-MDP-019 | Rank #5\nAssessment: No significant signal\nPattern: No significant pattern\nEvidence: night flow +0.1% vs baseline (flat)\nImpact: no critical site / loss estimate\nNext step: No action: keep monitoring\nConfidence: high (0.83)\nAlternatives considered: no_issue 0.78, local_supply_issue 0.10, physical_leak 0.08",
+      "explanation_bn": "এই মূল্যায়নের ওপর আস্থা উচ্চ। পরবর্তী নিরাপদ পদক্ষেপ হলো পর্যবেক্ষণ চালিয়ে যাওয়া।",
+      "explanation_banglish": "Assessment er upor ashta beshi. Porer nirapod podokkhep: monitor chalie jawa."
+    },
+    {
+      "dma_id": "DMA-UTT-011",
+      "dma_name": "Uttara Sector 7",
+      "zone_code": "UTT",
+      "priority": 0.0576,
+      "attention": 0.0929,
+      "p_loss": 0.0792,
+      "p_service": 0.1161,
+      "confidence": "high",
+      "confidence_value": 0.8309,
+      "review_required": false,
+      "auto_dispatch_allowed": false,
+      "decision": "no_action",
+      "decision_label": "No significant signal",
+      "headline": "No significant pattern",
+      "patterns": [],
+      "factors": {
+        "temporal": {
+          "score": 0.0474,
+          "confidence": 0.72,
+          "status": "ok",
+          "contribution_logodds": -0.4353,
+          "weight": 0.6
+        },
+        "hydraulic": {
+          "score": 0.0998,
+          "confidence": 0.3,
+          "status": "ok",
+          "contribution_logodds": -0.0249,
+          "weight": 0.4
+        },
+        "reports": {
+          "score": 0.12,
+          "confidence": 0.2,
+          "status": "ok",
+          "contribution_logodds": 0.0,
+          "weight": 0.35
+        },
+        "impact": {
+          "score": 0.1557,
+          "confidence": 0.765,
+          "status": "ok",
+          "contribution_logodds": null,
+          "weight": 0.45
+        }
+      },
+      "conflicts": [],
+      "evidence": [
+        {
+          "role": "temporal",
+          "code": "flat_metrics",
+          "text": "Night flow -0.2% and apparent loss +0.0% of inflow vs baseline: within normal range",
+          "direction": "-",
+          "value": null,
+          "fields": [
+            "dma_metrics[DMA-UTT-011@2025-12-01T00:00:00Z].night_flow_kl_h"
+          ]
+        },
+        {
+          "role": "temporal",
+          "code": "baseline",
+          "text": "Baseline: 28 clean days (100% generated, labelled)",
+          "direction": "0",
+          "value": null,
+          "fields": []
+        },
+        {
+          "role": "hydraulic",
+          "code": "no_sensor",
+          "text": "No pressure sensor on record for this DMA",
+          "direction": "0",
+          "value": null,
+          "fields": []
+        },
+        {
+          "role": "reports",
+          "code": "no_reports",
+          "text": "No citizen reports for this DMA in the last 72h (absence is not evidence of no leak)",
+          "direction": "0",
+          "value": null,
+          "fields": []
+        },
+        {
+          "role": "impact",
+          "code": "population",
+          "text": "~38,000 people served",
+          "direction": "0",
+          "value": 38000,
+          "fields": [
+            "dma_master[DMA-UTT-011].population_est"
+          ]
+        }
+      ],
+      "nrw_band_kl_day": null,
+      "critical_sites": [],
+      "next_step": {
+        "code": "monitor",
+        "label": "No action: keep monitoring",
+        "crew_type": null,
+        "field": false
+      },
+      "hypotheses": [
+        {
+          "hypothesis": "no_issue",
+          "plausibility": 0.783,
+          "why": "signals within baseline"
+        },
+        {
+          "hypothesis": "local_supply_issue",
+          "plausibility": 0.103,
+          "why": "complaints without a DMA-level flow change"
+        },
+        {
+          "hypothesis": "physical_leak",
+          "plausibility": 0.076,
+          "why": "fused flow / pressure / report evidence"
+        }
+      ],
+      "human_decisions": [],
+      "caveats": [],
+      "degraded": false,
+      "rank_frozen_since": null,
+      "data_freshness": {
+        "metrics_obs_ts": "2025-12-01T00:00:00Z",
+        "metrics_flags": [
+          "ok"
+        ],
+        "sensors": [],
+        "reports_last_ts": null
+      },
+      "role_status": {
+        "temporal": "ok",
+        "hydraulic": "ok",
+        "reports": "ok",
+        "impact": "ok"
+      },
+      "policy_trace": [
+        {
+          "rule": "NO_SIGNAL",
+          "reason": "no rule matched"
+        }
+      ],
+      "coverage": 0.4607,
+      "policy_version": "fusion-policy-1.0.0",
+      "model_version": "roles-1.0.0",
+      "computed_at": "2025-12-01T18:00:00Z",
+      "ranker": "fusion",
+      "rank": 6,
+      "suggested_crew": null,
+      "dispatch": {
+        "requires_human_approval": true,
+        "auto_dispatch_allowed": false
+      },
+      "crew_note": "No field crew needed for this step",
+      "explanation_en": "PRIORITY CASE: DMA-UTT-011 | Rank #6\nAssessment: No significant signal\nPattern: No significant pattern\nEvidence: night flow -0.2% vs baseline (flat)\nImpact: no critical site / loss estimate\nNext step: No action: keep monitoring\nConfidence: high (0.83)\nAlternatives considered: no_issue 0.78, local_supply_issue 0.10, physical_leak 0.08",
+      "explanation_bn": "এই মূল্যায়নের ওপর আস্থা উচ্চ। পরবর্তী নিরাপদ পদক্ষেপ হলো পর্যবেক্ষণ চালিয়ে যাওয়া।",
+      "explanation_banglish": "Assessment er upor ashta beshi. Porer nirapod podokkhep: monitor chalie jawa."
+    },
+    {
+      "dma_id": "DMA-BRD-005",
+      "dma_name": "Johnson Road",
+      "zone_code": "BRD",
+      "priority": 0.0561,
+      "attention": 0.0929,
+      "p_loss": 0.0792,
+      "p_service": 0.1161,
+      "confidence": "high",
+      "confidence_value": 0.8309,
+      "review_required": false,
+      "auto_dispatch_allowed": false,
+      "decision": "no_action",
+      "decision_label": "No significant signal",
+      "headline": "No significant pattern",
+      "patterns": [],
+      "factors": {
+        "temporal": {
+          "score": 0.0474,
+          "confidence": 0.72,
+          "status": "ok",
+          "contribution_logodds": -0.4353,
+          "weight": 0.6
+        },
+        "hydraulic": {
+          "score": 0.0998,
+          "confidence": 0.3,
+          "status": "ok",
+          "contribution_logodds": -0.0249,
+          "weight": 0.4
+        },
+        "reports": {
+          "score": 0.12,
+          "confidence": 0.2,
+          "status": "ok",
+          "contribution_logodds": 0.0,
+          "weight": 0.35
+        },
+        "impact": {
+          "score": 0.1189,
+          "confidence": 0.765,
+          "status": "ok",
+          "contribution_logodds": null,
+          "weight": 0.45
+        }
+      },
+      "conflicts": [],
+      "evidence": [
+        {
+          "role": "temporal",
+          "code": "flat_metrics",
+          "text": "Night flow +0.0% and apparent loss +0.1% of inflow vs baseline: within normal range",
+          "direction": "-",
+          "value": null,
+          "fields": [
+            "dma_metrics[DMA-BRD-005@2025-12-01T00:00:00Z].night_flow_kl_h"
+          ]
+        },
+        {
+          "role": "temporal",
+          "code": "baseline",
+          "text": "Baseline: 28 clean days (100% generated, labelled)",
+          "direction": "0",
+          "value": null,
+          "fields": []
+        },
+        {
+          "role": "hydraulic",
+          "code": "no_sensor",
+          "text": "No pressure sensor on record for this DMA",
+          "direction": "0",
+          "value": null,
+          "fields": []
+        },
+        {
+          "role": "reports",
+          "code": "no_reports",
+          "text": "No citizen reports for this DMA in the last 72h (absence is not evidence of no leak)",
+          "direction": "0",
+          "value": null,
+          "fields": []
+        },
+        {
+          "role": "impact",
+          "code": "population",
+          "text": "~29,000 people served",
+          "direction": "0",
+          "value": 29000,
+          "fields": [
+            "dma_master[DMA-BRD-005].population_est"
+          ]
+        }
+      ],
+      "nrw_band_kl_day": null,
+      "critical_sites": [],
+      "next_step": {
+        "code": "monitor",
+        "label": "No action: keep monitoring",
+        "crew_type": null,
+        "field": false
+      },
+      "hypotheses": [
+        {
+          "hypothesis": "no_issue",
+          "plausibility": 0.783,
+          "why": "signals within baseline"
+        },
+        {
+          "hypothesis": "local_supply_issue",
+          "plausibility": 0.103,
+          "why": "complaints without a DMA-level flow change"
+        },
+        {
+          "hypothesis": "physical_leak",
+          "plausibility": 0.076,
+          "why": "fused flow / pressure / report evidence"
+        }
+      ],
+      "human_decisions": [],
+      "caveats": [],
+      "degraded": false,
+      "rank_frozen_since": null,
+      "data_freshness": {
+        "metrics_obs_ts": "2025-12-01T00:00:00Z",
+        "metrics_flags": [
+          "ok"
+        ],
+        "sensors": [],
+        "reports_last_ts": null
+      },
+      "role_status": {
+        "temporal": "ok",
+        "hydraulic": "ok",
+        "reports": "ok",
+        "impact": "ok"
+      },
+      "policy_trace": [
+        {
+          "rule": "NO_SIGNAL",
+          "reason": "no rule matched"
+        }
+      ],
+      "coverage": 0.4607,
+      "policy_version": "fusion-policy-1.0.0",
+      "model_version": "roles-1.0.0",
+      "computed_at": "2025-12-01T18:00:00Z",
+      "ranker": "fusion",
+      "rank": 7,
+      "suggested_crew": null,
+      "dispatch": {
+        "requires_human_approval": true,
+        "auto_dispatch_allowed": false
+      },
+      "crew_note": "No field crew needed for this step",
+      "explanation_en": "PRIORITY CASE: DMA-BRD-005 | Rank #7\nAssessment: No significant signal\nPattern: No significant pattern\nEvidence: night flow +0.0% vs baseline (flat)\nImpact: no critical site / loss estimate\nNext step: No action: keep monitoring\nConfidence: high (0.83)\nAlternatives considered: no_issue 0.78, local_supply_issue 0.10, physical_leak 0.08",
+      "explanation_bn": "এই মূল্যায়নের ওপর আস্থা উচ্চ। পরবর্তী নিরাপদ পদক্ষেপ হলো পর্যবেক্ষণ চালিয়ে যাওয়া।",
+      "explanation_banglish": "Assessment er upor ashta beshi. Porer nirapod podokkhep: monitor chalie jawa."
+    },
+    {
+      "dma_id": "DMA-MOT-012",
+      "dma_name": "Motijheel Commercial",
+      "zone_code": "MOT",
+      "priority": 0.0531,
+      "attention": 0.0929,
+      "p_loss": 0.0792,
+      "p_service": 0.1161,
+      "confidence": "high",
+      "confidence_value": 0.8309,
+      "review_required": false,
+      "auto_dispatch_allowed": false,
+      "decision": "no_action",
+      "decision_label": "No significant signal",
+      "headline": "No significant pattern",
+      "patterns": [],
+      "factors": {
+        "temporal": {
+          "score": 0.0474,
+          "confidence": 0.72,
+          "status": "ok",
+          "contribution_logodds": -0.4353,
+          "weight": 0.6
+        },
+        "hydraulic": {
+          "score": 0.0998,
+          "confidence": 0.3,
+          "status": "ok",
+          "contribution_logodds": -0.0249,
+          "weight": 0.4
+        },
+        "reports": {
+          "score": 0.12,
+          "confidence": 0.2,
+          "status": "ok",
+          "contribution_logodds": 0.0,
+          "weight": 0.35
+        },
+        "impact": {
+          "score": 0.0492,
+          "confidence": 0.765,
+          "status": "ok",
+          "contribution_logodds": null,
+          "weight": 0.45
+        }
+      },
+      "conflicts": [],
+      "evidence": [
+        {
+          "role": "temporal",
+          "code": "flat_metrics",
+          "text": "Night flow +0.1% and apparent loss +0.1% of inflow vs baseline: within normal range",
+          "direction": "-",
+          "value": null,
+          "fields": [
+            "dma_metrics[DMA-MOT-012@2025-12-01T00:00:00Z].night_flow_kl_h"
+          ]
+        },
+        {
+          "role": "temporal",
+          "code": "baseline",
+          "text": "Baseline: 28 clean days (100% generated, labelled)",
+          "direction": "0",
+          "value": null,
+          "fields": []
+        },
+        {
+          "role": "hydraulic",
+          "code": "no_sensor",
+          "text": "No pressure sensor on record for this DMA",
+          "direction": "0",
+          "value": null,
+          "fields": []
+        },
+        {
+          "role": "reports",
+          "code": "no_reports",
+          "text": "No citizen reports for this DMA in the last 72h (absence is not evidence of no leak)",
+          "direction": "0",
+          "value": null,
+          "fields": []
+        },
+        {
+          "role": "impact",
+          "code": "population",
+          "text": "~12,000 people served",
+          "direction": "0",
+          "value": 12000,
+          "fields": [
+            "dma_master[DMA-MOT-012].population_est"
+          ]
+        }
+      ],
+      "nrw_band_kl_day": null,
+      "critical_sites": [],
+      "next_step": {
+        "code": "monitor",
+        "label": "No action: keep monitoring",
+        "crew_type": null,
+        "field": false
+      },
+      "hypotheses": [
+        {
+          "hypothesis": "no_issue",
+          "plausibility": 0.783,
+          "why": "signals within baseline"
+        },
+        {
+          "hypothesis": "local_supply_issue",
+          "plausibility": 0.103,
+          "why": "complaints without a DMA-level flow change"
+        },
+        {
+          "hypothesis": "physical_leak",
+          "plausibility": 0.076,
+          "why": "fused flow / pressure / report evidence"
+        }
+      ],
+      "human_decisions": [],
+      "caveats": [],
+      "degraded": false,
+      "rank_frozen_since": null,
+      "data_freshness": {
+        "metrics_obs_ts": "2025-12-01T00:00:00Z",
+        "metrics_flags": [
+          "ok"
+        ],
+        "sensors": [],
+        "reports_last_ts": null
+      },
+      "role_status": {
+        "temporal": "ok",
+        "hydraulic": "ok",
+        "reports": "ok",
+        "impact": "ok"
+      },
+      "policy_trace": [
+        {
+          "rule": "NO_SIGNAL",
+          "reason": "no rule matched"
+        }
+      ],
+      "coverage": 0.4607,
+      "policy_version": "fusion-policy-1.0.0",
+      "model_version": "roles-1.0.0",
+      "computed_at": "2025-12-01T18:00:00Z",
+      "ranker": "fusion",
+      "rank": 8,
+      "suggested_crew": null,
+      "dispatch": {
+        "requires_human_approval": true,
+        "auto_dispatch_allowed": false
+      },
+      "crew_note": "No field crew needed for this step",
+      "explanation_en": "PRIORITY CASE: DMA-MOT-012 | Rank #8\nAssessment: No significant signal\nPattern: No significant pattern\nEvidence: night flow +0.1% vs baseline (flat)\nImpact: no critical site / loss estimate\nNext step: No action: keep monitoring\nConfidence: high (0.83)\nAlternatives considered: no_issue 0.78, local_supply_issue 0.10, physical_leak 0.08",
+      "explanation_bn": "এই মূল্যায়নের ওপর আস্থা উচ্চ। পরবর্তী নিরাপদ পদক্ষেপ হলো পর্যবেক্ষণ চালিয়ে যাওয়া।",
+      "explanation_banglish": "Assessment er upor ashta beshi. Porer nirapod podokkhep: monitor chalie jawa."
+    }
+  ],
+  "unmapped_reports": [],
+  "role_health": {
+    "temporal": {
+      "ok": 8,
+      "degraded": 0,
+      "error": 0,
+      "missing": 0,
+      "disabled": 0
+    },
+    "hydraulic": {
+      "ok": 8,
+      "degraded": 0,
+      "error": 0,
+      "missing": 0,
+      "disabled": 0
+    },
+    "reports": {
+      "ok": 8,
+      "degraded": 0,
+      "error": 0,
+      "missing": 0,
+      "disabled": 0
+    },
+    "impact": {
+      "ok": 8,
+      "degraded": 0,
+      "error": 0,
+      "missing": 0,
+      "disabled": 0
+    }
+  },
+  "crews": {
+    "roster": [
+      {
+        "crew_id": "CREW-N1",
+        "crew_name": "Night Acoustic Crew 1",
+        "crew_type": "acoustic_survey",
+        "assignee_role": "crew_lead_night",
+        "status": "available",
+        "shift": "night",
+        "shift_start": "2025-12-01T16:00:00Z",
+        "shift_end": "2025-12-02T02:00:00Z",
+        "zone": "GUL",
+        "capacity": 2,
+        "capacity_left": 0
+      },
+      {
+        "crew_id": "CREW-N2",
+        "crew_name": "Night Repair Crew 1",
+        "crew_type": "excavation_repair",
+        "assignee_role": "crew_lead_night",
+        "status": "busy",
+        "shift": "night",
+        "shift_start": "2025-12-01T16:00:00Z",
+        "shift_end": "2025-12-02T02:00:00Z",
+        "zone": "GUL",
+        "capacity": 1,
+        "capacity_left": 0
+      },
+      {
+        "crew_id": "CREW-D1",
+        "crew_name": "Day Acoustic Crew 1",
+        "crew_type": "acoustic_survey",
+        "assignee_role": "crew_lead_day",
+        "status": "off_shift",
+        "shift": "day",
+        "shift_start": "2025-12-01T02:00:00Z",
+        "shift_end": "2025-12-01T12:00:00Z",
+        "zone": "DHN",
+        "capacity": 2,
+        "capacity_left": 0
+      },
+      {
+        "crew_id": "CREW-D2",
+        "crew_name": "Mirpur Pressure Survey Team",
+        "crew_type": "pressure_survey",
+        "assignee_role": "zone_engineer_mirpur",
+        "status": "off_shift",
+        "shift": "day",
+        "shift_start": "2025-12-01T02:00:00Z",
+        "shift_end": "2025-12-01T12:00:00Z",
+        "zone": "MDP",
+        "capacity": 2,
+        "capacity_left": 0
+      },
+      {
+        "crew_id": "CREW-D3",
+        "crew_name": "Meter Audit Team",
+        "crew_type": "meter_audit",
+        "assignee_role": "meter_audit_team",
+        "status": "off_shift",
+        "shift": "day",
+        "shift_start": "2025-12-01T02:00:00Z",
+        "shift_end": "2025-12-01T12:00:00Z",
+        "zone": "JTR",
+        "capacity": 3,
+        "capacity_left": 0
+      }
+    ],
+    "note": null
+  },
+  "system_caveats": [],
+  "as_of": "2025-12-01T18:00:00Z",
+  "state_version": 11,
+  "policy_version": "fusion-policy-1.0.0",
+  "model_version": "roles-1.0.0",
+  "global_ingest_status": "ok",
+  "compute_ms": 59.4
+}

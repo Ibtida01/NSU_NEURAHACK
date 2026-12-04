@@ -1,0 +1,24 @@
+{
+  "name": "billing_artifact",
+  "focus": [
+    "DMA-DHN-003"
+  ],
+  "steps": [
+    {
+      "op": "ingest",
+      "entity": "dma_metrics",
+      "csv": "billing.csv"
+    },
+    {
+      "op": "clock",
+      "timestamp": "2025-12-02T01:00:00Z",
+      "checks": [
+        {
+          "dma_id": "DMA-DHN-003",
+          "path": "pattern",
+          "equals": "billing_artifact"
+        }
+      ]
+    }
+  ]
+}

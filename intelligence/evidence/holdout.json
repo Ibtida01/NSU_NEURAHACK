@@ -1,0 +1,26 @@
+[
+  {
+    "dma_id": "DMA-BRD-005",
+    "expected": "physical_leak_onset",
+    "ingest": {
+      "accepted": 1,
+      "rejected": [],
+      "unchanged": 0
+    },
+    "pattern": "uncorroborated_night_flow",
+    "temporal_score": 0.63,
+    "night_uplift_pct": 66.08
+  },
+  {
+    "dma_id": "DMA-UTT-011",
+    "expected": "ok",
+    "ingest": {
+      "accepted": 1,
+      "rejected": [],
+      "unchanged": 0
+    },
+    "pattern": "stable_or_weak_signal",
+    "temporal_score": 0.0,
+    "night_uplift_pct": -0.37
+  }
+]

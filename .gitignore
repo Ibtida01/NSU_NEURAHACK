@@ -16,3 +16,5 @@ __MACOSX/
 /problem-set/*
 !/problem-set/data/
 /UI-inspo
+*.db-wal
+*.db-shm

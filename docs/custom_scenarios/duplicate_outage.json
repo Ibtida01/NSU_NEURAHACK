@@ -1,0 +1,82 @@
+{
+  "name": "duplicate_outage",
+  "focus": [
+    "DMA-DHN-003",
+    "DMA-GUL-014",
+    "DMA-MDP-007"
+  ],
+  "steps": [
+    {
+      "op": "replay",
+      "scenarios": "B"
+    },
+    {
+      "op": "ingest",
+      "entity": "citizen_reports",
+      "csv": "copied_reports.csv",
+      "checks": [
+        {
+          "dma_id": "DMA-DHN-003",
+          "path": "citizen_summary.raw_count",
+          "min": 100
+        },
+        {
+          "dma_id": "DMA-DHN-003",
+          "path": "next_step",
+          "equals": "verification"
+        }
+      ]
+    },
+    {
+      "op": "replay",
+      "scenarios": "C",
+      "checks": [
+        {
+          "dma_id": "DMA-GUL-014",
+          "path": "confidence",
+          "max": 0.35
+        },
+        {
+          "dma_id": "DMA-MDP-007",
+          "path": "confidence",
+          "max": 0.35
+        }
+      ]
+    },
+    {
+      "op": "roles",
+      "disabled": [
+        "temporal",
+        "hydraulic",
+        "citizen",
+        "impact"
+      ]
+    },
+    {
+      "op": "unavailable",
+      "checks": [
+        {
+          "path": "read_only",
+          "equals": true
+        },
+        {
+          "dma_id": "DMA-GUL-014",
+          "path": "crew_recommendation",
+          "equals": null
+        }
+      ]
+    },
+    {
+      "op": "recover"
+    },
+    {
+      "op": "reset",
+      "checks": [
+        {
+          "path": "read_only",
+          "equals": false
+        }
+      ]
+    }
+  ]
+}

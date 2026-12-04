@@ -15,6 +15,7 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
   const { id } = use(params);
   const { role, snapshot, cases } = useApp();
   const [data, setData] = useState<DmaDetail | null>(null);
+  const [reportOffset,setReportOffset]=useState(0);
   const [audit, setAudit] = useState<AuditRow[]>([]);
   const [error, setError] = useState<string | null>(null);
 
@@ -22,13 +23,13 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
 
   const load = useCallback(async () => {
     try {
-      setData(await api<DmaDetail>(`/dma/${id}`));
+      setData(await api<DmaDetail>(`/dma/${id}?offset=${reportOffset}&limit=100`));
       setError(null);
     } catch (e) {
       setError((e as Error).message);
     }
-  }, [id]);
-  useEffect(() => { load(); }, [load, snapshot?.ranked_at]);
+  }, [id,reportOffset]);
+  useEffect(() => { load(); }, [load, snapshot?.revision, snapshot?.ranked_at]);
   useEffect(() => {
     if (c) api<{ audit: AuditRow[] }>(`/cases/${c.case_id}`).then((r) => setAudit(r.audit)).catch(() => {});
   }, [c?.case_id, c?.updated_at]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -54,6 +55,7 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
         {role === "analyst" && <FalsePositiveForm dmaId={id} pattern={item?.patterns?.join("+")} />}
       </div>
 
+      {data.report_page && <ToneCard className="grid gap-2"><SectionLabel>Paginated citizen evidence</SectionLabel><p className="text-sm">Showing {data.reports.length} of {data.report_page.total} active mapped reports. Revision {data.report_page.revision}.</p><div className="flex gap-3"><button disabled={reportOffset===0} onClick={()=>setReportOffset(Math.max(0,reportOffset-100))}>Previous</button><button disabled={reportOffset+100>=data.report_page.total} onClick={()=>setReportOffset(reportOffset+100)}>Next</button></div><div className="max-h-64 overflow-auto">{data.reports.map(r=><p key={r.report_id} className="border-b py-1 text-xs">{r.report_id} · {r.text} · {r.duplicate_reason || "representative"}</p>)}</div></ToneCard>}
       {item && (
         <ToneCard tone={tone === "neutral" ? "green" : tone} className="py-4">
           {item.decision_label && <div className="mb-1 text-lg font-semibold">{item.decision_label}</div>}
@@ -122,7 +124,7 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
         </Step>
 
         {item && (
-          <Step n={2} title="How the findings were combined" hint="Each role moves the leak probability up or down. Strong, trusted findings move it more. Impact then scales the priority.">
+          <Step n={2} title="How the findings were combined" hint="Four role contributions and policy adjustments determine investigation priority. Confidence is a separate evidence index.">
             {item.reasoning ? <Combine item={item} r={item.reasoning} /> : <FusionTable data={data} />}
           </Step>
         )}
@@ -261,7 +263,7 @@ function RoleCard({ role, info, data }: { role: string; info: RoleSignal; data: 
       {!down && (
         <div className="grid gap-1">
           <Meter name="Strength" value={info.score} />
-          <Meter name="Trust" value={info.confidence} color="bg-zinc-300" />
+
         </div>
       )}
       {down ? <p className={cn("text-sm", t.sub)}>{info.reason ?? `Role ${info.role_status ?? "down"}`}. Fusion continues without it.</p> : (
@@ -276,7 +278,7 @@ function RoleCard({ role, info, data }: { role: string; info: RoleSignal; data: 
         <ul className="grid gap-1.5">
           {data.reports.slice(-2).map((r) => (
             <li key={r.report_id} className={cn("rounded-md bg-black/25 px-2.5 py-1.5 text-xs", r.duplicate_of && "text-muted-foreground")}>
-              “{r.text}” <span className="text-muted-foreground">· {r.channel}{r.duplicate_of ? " · duplicate" : ""}</span>
+              “{r.text}” <span className="text-muted-foreground">· {r.channel}{r.duplicate_reason || r.duplicate_of ? " · duplicate" : ""}</span>
             </li>
           ))}
         </ul>
@@ -296,86 +298,20 @@ function RoleCard({ role, info, data }: { role: string; info: RoleSignal; data: 
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 
-/** Engine's own numbers: log-odds push per role, leak probability, impact multiplier, priority. */
+/** Actual points supplied by v4.1; never recompute ranking in the browser. */
 function Combine({ item, r }: { item: QueueItem; r: Reasoning }) {
-  const rows = item.factors.filter((f) => f.role !== "impact");
-  const scale = Math.max(1, ...rows.map((f) => Math.abs(f.contribution ?? 0)));
-  const mult = r.impact_floor + (1 - r.impact_floor) * (r.impact ?? 0.3);
-  const adjusted = Math.abs(r.attention * mult - r.priority) > 0.005;
-  const frozen = !!item.rank_frozen_at;  // stale data: engine keeps the last good priority instead of re-ranking
-  const viaService = !frozen && Math.abs(r.attention - 0.8 * r.p_service) < 1e-3 && r.attention > r.p_loss;
-  return (
-    <ToneCard className="grid gap-6">
-      <table className="w-full text-left text-sm">
-        <thead className="text-xs uppercase tracking-wider text-muted-foreground">
-          <tr><th className="py-2 pr-4 font-medium">Role</th><th className="pr-4 font-medium">Strength</th><th className="pr-4 font-medium">Trust</th><th className="pr-4 font-medium">Weight</th><th className="font-medium">Effect on leak probability</th></tr>
-        </thead>
-        <tbody>
-          {rows.map((f) => {
-            const c = f.contribution ?? 0, excluded = f.contribution == null || ["missing", "error", "disabled"].includes(f.status ?? "");
-            return (
-              <tr key={f.role} className="border-t">
-                <td className="py-3 pr-4"><span className="inline-flex items-center gap-2"><span className={cn("size-2.5 rounded-sm", ROLE_COLOR[f.role])} />{f.name}</span></td>
-                <td className="pr-4 font-mono">{f.score?.toFixed(2) ?? "—"}</td>
-                <td className="pr-4 font-mono">{f.confidence?.toFixed(2) ?? "—"}</td>
-                <td className="pr-4 font-mono">{f.weight?.toFixed(2) ?? "—"}</td>
-                <td className="w-[45%]">
-                  {excluded ? <span className="text-amber-300">excluded ({f.status}) — no effect</span> : (
-                    <div className="flex items-center gap-3">
-                      <div className="relative h-2 flex-1 rounded-full bg-muted">
-                        <span className="absolute inset-y-0 left-1/2 w-px bg-zinc-500" />
-                        <span className={cn("absolute inset-y-0 rounded-full", c >= 0 ? "left-1/2 bg-red-400" : "right-1/2 bg-emerald-400")}
-                          style={{ width: `${(Math.abs(c) / scale) * 50}%` }} />
-                      </div>
-                      <span className="w-32 text-xs">{Math.abs(c) < 0.05 ? "no real effect" : `${c > 0 ? "raises" : "lowers"} (${c > 0 ? "+" : ""}${c.toFixed(2)})`}</span>
-                    </div>
-                  )}
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-      <p className="-mt-3 text-xs text-muted-foreground">Effect = weight × trust × how far the role’s strength is from the starting assumption (log-odds). Red raises, green lowers.</p>
-
-      <div className="grid items-stretch gap-3 lg:grid-cols-[1fr_auto_1fr_auto_1fr]">
-        <MathBox title="Leak probability" value={pct(r.p_loss)}>
-          Starts at {pct(r.prior)} (typical DMA), moved by the roles above.
-          {viaService && <> Local service problem ({pct(r.p_service)}) weighs more, so attention uses {r.attention.toFixed(2)}.</>}
-          {frozen && <> Lower now because stale data has low trust.</>}
-        </MathBox>
-        <span className="hidden self-center text-2xl text-muted-foreground lg:block">×</span>
-        <MathBox title="Impact multiplier" value={`× ${mult.toFixed(2)}`}>
-          From impact score {r.impact?.toFixed(2) ?? "n/a"} (people served, critical sites). Range × {r.impact_floor.toFixed(2)} to × 1.00.
-        </MathBox>
-        <span className="hidden self-center text-2xl text-muted-foreground lg:block">=</span>
-        <MathBox title="Priority" value={`${Math.round(r.priority * 100)} / 100`} strong>
-          {frozen ? <>Held at the last trusted value since {bdt(item.rank_frozen_at!)} BST: stale data must not move the rank.</>
-            : adjusted ? <>Adjusted by a rule from {Math.round(r.attention * mult * 100)} (see step 3).</> : <>{r.attention.toFixed(2)} × {mult.toFixed(2)} = {r.priority.toFixed(2)}. Queue is sorted by this.</>}
-        </MathBox>
-      </div>
-
-      <div className="rounded-lg border bg-black/20 p-4 text-sm">
-        <b>Confidence {r.confidence.toFixed(2)} ({confidenceBand(r.confidence)})</b> — how sure the system is about this rank, not how big the leak is.
-        It rises when trusted data covers the DMA (coverage {r.coverage.toFixed(2)}) and when the leak probability is clear-cut (far from 50%).
-        {item.confidence_capped_from != null && <> Capped from {item.confidence_capped_from.toFixed(2)} because a feed is stale.</>}
-      </div>
-    </ToneCard>
-  );
-}
-
-function MathBox({ title, value, strong, children }: { title: string; value: string; strong?: boolean; children: React.ReactNode }) {
-  return (
-    <div className={cn("rounded-lg border p-4", strong ? "border-blue-500/50 bg-blue-950/40" : "bg-black/20")}>
-      <div className="text-xs uppercase tracking-wider text-muted-foreground">{title}</div>
-      <div className="mt-1 font-mono text-2xl font-semibold">{value}</div>
-      <p className="mt-1 text-xs text-muted-foreground">{children}</p>
-    </div>
-  );
+  return <ToneCard className="grid gap-4">
+    <div className="grid gap-2">{item.factors.map(f => <div key={f.role} className="grid grid-cols-[9rem_1fr_5rem] items-center gap-3 text-sm">
+      <span>{f.name}</span><div className="h-2 rounded bg-muted overflow-hidden"><div className="h-full bg-g-blue" style={{width:`${Math.min(100,Math.max(0,f.points))}%`}}/></div><span className="font-mono text-right">{f.points.toFixed(3)}</span>
+    </div>)}</div>
+    <p className="text-xs text-muted-foreground">These are priority-point contributions reported by the engine. Final priority may include caps or fallback rules.</p>
+    <div className="grid grid-cols-2 gap-4"><div className="border rounded p-4">Priority <b className="block text-2xl">{r.priority.toFixed(2)}/100</b></div><div className="border rounded p-4">Evidence confidence <b className="block text-2xl">{r.confidence.toFixed(3)}</b></div></div>
+    <p className="text-sm">Confidence is an uncalibrated evidence-reliability index, not a leak probability. Human review is mandatory.</p>
+  </ToneCard>;
 }
 
 const RULE_TONE = (rule: string): Tone =>
-  rule === "HUMAN_REVIEW" ? "red" : /DEGRADED|GAP|CONFLICT|WITHOUT|DEDUP|ARTIFACT/.test(rule) ? "yellow" : "neutral";
+  rule.toUpperCase() === "HUMAN_REVIEW" ? "red" : /DEGRADED|GAP|CONFLICT|WITHOUT|DEDUP|ARTIFACT/.test(rule.toUpperCase()) ? "yellow" : "neutral";
 
 function Rules({ item }: { item: QueueItem }) {
   const trace = item.policy_trace ?? (item.rule_fired ? [{ rule: "RULE", reason: item.rule_fired }] : []);
@@ -410,12 +346,12 @@ function Alternatives({ alts }: { alts: NonNullable<QueueItem["alternatives"]> }
     <ToneCard className="grid gap-3">
       {alts.map((a, i) => (
         <div key={a.explanation} className="grid gap-1 sm:grid-cols-[12rem_1fr_3rem] sm:items-center sm:gap-4">
-          <span className={cn("text-sm", i === 0 ? "font-semibold" : "text-muted-foreground")}>{a.explanation}{i === 0 && " · most likely"}</span>
+          <span className={cn("text-sm", i === 0 ? "font-semibold" : "text-muted-foreground")}>{a.explanation}</span>
           <div>
-            <div className="h-2 overflow-hidden rounded-full bg-muted"><div className={cn("h-full rounded-full", i === 0 ? "bg-blue-400" : "bg-zinc-500")} style={{ width: `${(a.plausibility ?? 0) * 100}%` }} /></div>
+
             <div className="mt-0.5 text-xs text-muted-foreground">{fmtTimes(a.reason)}</div>
           </div>
-          <span className="text-right font-mono text-sm">{a.plausibility != null ? pct(a.plausibility) : a.status}</span>
+          <span className="text-right font-mono text-sm">{a.status.replace(/_/g," ")}</span>
         </div>
       ))}
     </ToneCard>

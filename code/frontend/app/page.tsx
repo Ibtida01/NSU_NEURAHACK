@@ -21,16 +21,16 @@ const t = (iso: string) => new Date(iso).getTime();
 export default function CommandCenter() {
   const { snapshot, dmas, crews, cases, role, filters, selected, setSelected, history } = useApp();
   const [geo, setGeo] = useState<Geo | null>(null);
-  useEffect(() => { api<Geo>("/geo").then(setGeo, () => {}); }, []);
+  useEffect(() => { api<Geo>("/geo").then(setGeo, () => {}); }, [snapshot?.revision]);
 
   if (!snapshot) return <div className="mt-4 h-[110px] animate-pulse bg-panel" aria-busy="true" />;
 
   const items = snapshot.items.filter((i) =>
     (filters.ward === "All" || dmas[i.dma_id]?.zone_code === filters.ward) &&
-    (filters.status === "All" || (filters.status === "Review required" ? i.review_required : filters.status === "Stale feed" ? feedDegraded(i.feed) : !i.review_required && !feedDegraded(i.feed))) &&
+    (filters.status === "All" || (filters.status === "Review required" ? i.review_required : filters.status === "Stale feed" ? (i.degraded || feedDegraded(i.feed)) : !i.review_required && !feedDegraded(i.feed))) &&
     (filters.confidence === "All" || confidenceBand(i.confidence) === filters.confidence));
   const current = snapshot.items.find((i) => i.dma_id === selected) ?? items[0];
-  const free = crews.filter((c) => c.status === "available" && c.active_jobs < c.max_jobs_per_shift).length;
+  const free = crews.filter((c) => c.status === "available" && c.active_jobs === 0 && Date.parse(c.shift_start)<=Date.parse(snapshot.as_of) && Date.parse(snapshot.as_of)<Date.parse(c.shift_end)).length;
   const last = history.at(-1);
   const spark = (k: keyof NonNullable<typeof last>) => history.map((h) => h[k]);
   const myJobs = cases.filter((c) => c.assigned_crew === "CREW-N1" && (c.status === "assigned" || c.status === "in_progress"));
@@ -42,7 +42,7 @@ export default function CommandCenter() {
         <Stat span={5} title="Review required" value={last?.review ?? 0} color={last?.review ? "red" : "neutral"} spark={spark("review")} />
         <Stat span={5} title="Stale/offline feeds" value={last?.stale ?? 0} color={last?.stale ? "orange" : "neutral"} spark={spark("stale")} />
         <Stat span={4} title="Crews free" value={`${free}/${crews.length}`} color={free ? "green" : "red"} spark={spark("free")} />
-        <Stat span={5} title="Est. NRW today" value={Math.round(last?.nrw ?? 0).toLocaleString()} unit="kL" spark={spark("nrw")} />
+        <Stat span={5} title="Apparent loss (observed)" value={Math.round(last?.nrw ?? 0).toLocaleString()} unit="kL/day" spark={spark("nrw")} />
       </Row>
 
       {role === "crew" && (
@@ -134,23 +134,23 @@ function SelectedCase({ item, name }: { item: QueueItem; name: string }) {
   const reports = d?.reports ?? [];
   const end = reports.length ? (Math.floor(Math.max(...reports.map((r) => t(r.ts))) / 3600e3) + 1) * 3600e3 : asOf;  // 24 h ending at the latest report
   const hours = Array.from({ length: 24 }, (_, k) => end - (24 - k) * 3600e3);
-  const inHour = (h: number, unique: boolean) => reports.filter((r) => t(r.ts) >= h && t(r.ts) < h + 3600e3 && (!unique || !r.duplicate_of)).length;
+  const inHour = (h: number, unique: boolean) => reports.filter((r) => t(r.ts) >= h && t(r.ts) < h + 3600e3 && (!unique || (!r.duplicate_of && !r.duplicate_reason))).length;
 
   return (
     <Row title={`Selected case · ${item.dma_id} ${name}`}>
       <Panel title="Night flow vs baseline [kL/h]" span={8}>
         <TimeSeries height={190} xDomain={dom} unit=""
           series={[{ name: "Night flow", color: G.blue, points: nf(false) }, { name: "Generated history", color: G.blue, dash: true, points: nf(true) }]}
-          band={base ? { lo: base.median - 3 * base.sigma, hi: base.median + 3 * base.sigma, name: "Baseline ±3σ" } : undefined}
-          thresholds={base ? [{ v: base.threshold, color: G.red, name: "Alert threshold" }] : []} />
+
+          thresholds={base ? [{ v: base.median, color: G.red, name: "Baseline median" }] : []} />
       </Panel>
       <Panel title="Pressure events [kPa]" span={8}>
         <TimeSeries height={190} xDomain={dom} series={[{ name: "Event pressure", color: G.green, points: pe }]}
           gaps={feedDegraded(feed) ? [{ from: t(feed!.last_live_at), to: asOf, name: `Feed ${feed!.feed_status}` }] : []} />
       </Panel>
-      <Panel title="Citizen reports per hour" span={8}>
+      <Panel title="Citizen reports per hour · current page" span={8}>
         <Bars height={190} categories={hours.map((h) => new Date(h).toLocaleString("en-GB", { timeZone: "Asia/Dhaka", hour: "2-digit", hour12: false }))}
-          series={[{ name: "Raw", color: G.yellow, values: hours.map((h) => inHour(h, false)) }, { name: "Unique", color: G.blue, values: hours.map((h) => inHour(h, true)) }]} />
+          series={[{ name: "Raw", color: G.yellow, values: hours.map((h) => inHour(h, false)) }, { name: "Representatives", color: G.blue, values: hours.map((h) => inHour(h, true)) }]} />
       </Panel>
 
       <Panel title="Case summary" span={14}>
@@ -159,7 +159,7 @@ function SelectedCase({ item, name }: { item: QueueItem; name: string }) {
           <dt className="text-muted-foreground">Evidence</dt>
           <dd><ul className="grid gap-1">{(item.evidence ?? []).slice(0, 4).map((e, k) => <li key={k}><span className={e.direction === "-" ? "text-g-green" : "text-g-red"}>{e.direction === "-" ? "▼" : "▲"}</span> {fmtTimes(e.text)}</li>)}</ul></dd>
           <dt className="text-muted-foreground">Impact</dt>
-          <dd>{item.impact?.nrw_kl_day_high != null ? <span className="font-mono">{item.impact.nrw_kl_day_low}–{item.impact.nrw_kl_day_high} kL/day</span> : "—"}
+          <dd>{item.impact?.apparent_loss_kl_day != null ? <span className="font-mono">{item.impact.apparent_loss_kl_day} kL/day apparent loss</span> : "—"}
             {item.impact?.critical_sites?.map((s) => ` · ${s.name}`)}</dd>
           <dt className="text-muted-foreground">Next step</dt><dd>{item.next_step ?? "—"}</dd>
           {!!item.caveats?.length && <><dt className="text-muted-foreground">Caveat</dt><dd className="text-g-orange"><ul className="grid gap-0.5">{caveatList(item.caveats).map((x) => <li key={x}>• {x}</li>)}</ul></dd></>}

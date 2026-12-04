@@ -33,7 +33,8 @@ export const feedDegraded = (f: Feed | null | undefined) => !!f && f.feed_status
 
 /** red = needs human review, yellow = degraded data or medium/low confidence, neutral otherwise. */
 export function itemTone(i: QueueItem): Tone {
-  if (i.review_required) return "red";
+  if (i.degraded) return "yellow";
+  if (i.priority_score>=60) return "red";
   if (feedDegraded(i.feed) || i.role_gaps.length || i.confidence < 0.75) return "yellow";
   return "neutral";
 }
@@ -49,6 +50,7 @@ export function itemStatus(i: QueueItem): string {
 
 export function itemSubStatus(i: QueueItem): string {
   const parts: string[] = [];
+  if (i.degraded) parts.push("Degraded evidence");
   if (i.feed && i.feed.feed_status !== "live") parts.push(`Pressure ${i.feed.feed_status}`);
   if (i.rank_frozen_at) parts.push(`rank frozen ${bdt(i.rank_frozen_at)}`);
   if (i.role_gaps.length) parts.push(`${Object.keys(i.agreement ?? {}).length - i.role_gaps.length} of ${Object.keys(i.agreement ?? {}).length || 4} roles`);

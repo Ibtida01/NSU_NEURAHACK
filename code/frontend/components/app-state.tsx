@@ -56,7 +56,10 @@ export function AppState({ children }: { children: React.ReactNode }) {
 
   const refresh = useCallback(async () => {
     try {
-      const [s, d, cr] = await Promise.all([api<Snapshot>("/queue"), api<Dma[]>("/dmas"), api<Crew[]>("/crews")]);
+      const s=await api<Snapshot>("/queue");
+      setSnapshot(s);
+      if(s.read_only){setError("Read-only stale snapshot; database unavailable"); return;}
+      const [d, cr] = await Promise.all([api<Dma[]>("/dmas"), api<Crew[]>("/crews")]);
       const cs = await api<Case[]>("/cases");
       setSnapshot(s);
       setDmas(Object.fromEntries(d.map((x) => [x.dma_id, x])));
@@ -65,9 +68,9 @@ export function AppState({ children }: { children: React.ReactNode }) {
       setHistory((h) => [...h.slice(-59), {
         open: cs.filter((c) => c.status !== "closed").length,
         review: s.items.filter((i) => i.review_required).length,
-        stale: s.items.filter((i) => i.feed && i.feed.feed_status !== "live").length,
+        stale: s.items.filter((i) => i.degraded || (i.feed && i.feed.feed_status !== "live")).length,
         free: cr.filter((c) => c.status === "available" && c.active_jobs < c.max_jobs_per_shift).length,
-        nrw: s.items.reduce((a, i) => a + ((i.impact?.nrw_kl_day_low ?? 0) + (i.impact?.nrw_kl_day_high ?? 0)) / 2, 0),
+        nrw: s.items.reduce((a, i) => a + (i.impact?.apparent_loss_kl_day ?? 0), 0),
       }]);
       setError(null);
       setLastOk(new Date());

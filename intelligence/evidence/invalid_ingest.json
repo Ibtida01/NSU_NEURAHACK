@@ -1,0 +1,42 @@
+{
+  "accepted": 0,
+  "rejected": [
+    {
+      "entity": "dma_metrics",
+      "row": 1,
+      "source": "invalid_fixture",
+      "reason": "schema:metered_consumption_kl:minimum"
+    },
+    {
+      "entity": "dma_metrics",
+      "row": 2,
+      "source": "invalid_fixture",
+      "reason": "invalid numeric or timestamp"
+    },
+    {
+      "entity": "dma_metrics",
+      "row": 3,
+      "source": "invalid_fixture",
+      "reason": "unknown DMA"
+    },
+    {
+      "entity": "dma_metrics",
+      "row": 4,
+      "source": "invalid_fixture",
+      "reason": "schema:data_quality_flags.0:enum"
+    },
+    {
+      "entity": "dma_metrics",
+      "row": 5,
+      "source": "invalid_fixture",
+      "reason": "invalid numeric or timestamp"
+    },
+    {
+      "entity": "dma_metrics",
+      "row": 6,
+      "source": "invalid_fixture",
+      "reason": "schema:dma_id:type"
+    }
+  ],
+  "unchanged": 0
+}

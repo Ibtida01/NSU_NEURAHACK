@@ -13,6 +13,9 @@ export function OpsControls() {
   const [health, setHealth] = useState<Health | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [dbDown, setDbDown] = useState(false);
+  const [entity,setEntity]=useState("dma_metrics");
+  const [file,setFile]=useState<File|null>(null);
+  const [clock,setClock]=useState("2025-12-02T01:00:00Z");
 
   const load = async () => {
     try {
@@ -58,6 +61,7 @@ export function OpsControls() {
         <button onClick={() => setOpen(false)} className="text-xs text-link hover:underline">Hide</button>
       </div>
 
+      <button className={btn} onClick={()=>{const t=window.prompt("Operator write token (if configured)");if(t!==null)sessionStorage.setItem("operator-token",t);}}>Set operator token</button>
       <h3 className="mb-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">Incoming data batches</h3>
       <div className="grid grid-cols-2 gap-2">
         {batches.map((b) => (
@@ -65,7 +69,7 @@ export function OpsControls() {
             onClick={() => run(b.batch_id, () => api(`/batches/${b.batch_id}/ingest`, { method: "POST" }),
               `Batch ${b.batch_id} ingested`)}
             className={cn(btn, b.status !== "pending" && "border-g-green/50 bg-g-green/12")}>
-            <span className="font-medium">{b.batch_id === "INVALID" ? "Ingest invalid file" : b.batch_id}</span>
+            <span className="font-medium">{b.batch_id === "INVALID" ? "Ingest invalid file" : b.batch_id === "FLOOD_C" ? "10k reports + outage" : b.batch_id === "MASS_INVALID" ? "5k invalid records" : b.batch_id}</span>
             <span className="block truncate text-xs text-muted-foreground">
               {b.status === "pending" ? b.name : `${b.accepted} ok · ${b.rejected} rejected`}
             </span>
@@ -78,6 +82,10 @@ export function OpsControls() {
         </button>
       </div>
 
+      <h3 className="mt-5 mb-2 text-xs uppercase text-muted-foreground">Custom scenario</h3>
+      <div className="grid gap-2"><select className={btn} value={entity} onChange={e=>setEntity(e.target.value)}>{["dma_metrics","citizen_reports","pressure_events","pressure_feed_status","work_orders","work_order_update","crews","dma_master","critical_sites","landmark_gazetteer"].map(x=><option key={x}>{x}</option>)}</select><input type="file" accept=".csv,.json" onChange={e=>setFile(e.target.files?.[0]??null)} />
+      <button className={btn} disabled={!file||busy!==null||dbIsDown} onClick={()=>run("upload",async()=>{const form=new FormData();form.append("file",file!);const r=await api<{accepted:number;rejected:number}>(`/ingest/${entity}`,{method:"POST",body:form});toast.info(`${r.accepted} accepted, ${r.rejected} rejected`);},"Upload processed")}>Upload scenario data</button>
+      <input className={btn} value={clock} onChange={e=>setClock(e.target.value)} aria-label="UTC replay timestamp"/><button className={btn} disabled={busy!==null||dbIsDown} onClick={()=>run("clock",()=>api("/ops/clock",{json:{as_of:clock}}),"Replay clock advanced")}>Advance replay clock (UTC)</button></div>
       <h3 className="mt-5 mb-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">Simulate failure</h3>
       <div className="grid gap-2">
         <Toggle on={reportsDown} label="Reports role down" busy={busy}

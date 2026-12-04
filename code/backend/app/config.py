@@ -5,12 +5,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]  # repo root
 
-DATA_DIR = Path(os.getenv("DATA_DIR", ROOT / "problem-set/data/Data_Pack"))
+DATA_DIR = Path(os.getenv("DATA_DIR", ROOT / "intelligence/Data_Pack"))
 HISTORY_FILE = Path(os.getenv("HISTORY_FILE", ROOT / "model/data/dma_metrics_history.csv"))
-DB_PATH = Path(os.getenv("DB_PATH", ROOT / "code/backend/app.db"))
+DB_PATH = Path(os.getenv("DB_PATH", ROOT / "code/backend/app-v41.db"))
 
 USE_MOCK = os.getenv("USE_MOCK", "0") == "1"  # 1 = static fixtures (model/mock), 0 = real intelligence
-ENGINE = os.getenv("ENGINE", "nrw")  # "nrw" = engine/nrw_engine; anything else = plug-in modules from MODEL_PACKAGE
+ENGINE = "v4.1"  # primary engine; USE_MOCK=1 is legacy test-only
 MODEL_PACKAGE = "model.mock" if USE_MOCK else os.getenv("MODEL_PACKAGE", "model")
 ROLES = [r.strip() for r in os.getenv("ROLES", "temporal,hydraulic,reports,impact").split(",") if r.strip()]
 ROLE_TIMEOUT_S = float(os.getenv("ROLE_TIMEOUT_S", "5"))

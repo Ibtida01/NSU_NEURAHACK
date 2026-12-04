@@ -14,7 +14,7 @@ export function AssignPanel({ item }: { item: QueueItem }) {
   const sorted = [...crews].sort((a, b) =>
     Number(b.crew_type === item.next_step_crew_type) - Number(a.crew_type === item.next_step_crew_type) ||
     Number(b.status === "available") - Number(a.status === "available"));
-  const usable = (c: (typeof crews)[number]) => c.status === "available" && c.active_jobs < c.max_jobs_per_shift;
+  const usable = (c: (typeof crews)[number]) => c.status === "available" && c.active_jobs === 0 && c.crew_id===item.suggested_crew?.crew_id && !!snapshot && Date.parse(c.shift_start)<=Date.parse(snapshot.as_of) && Date.parse(snapshot.as_of)<Date.parse(c.shift_end);
   const suggested = crews.find((c) => c.crew_id === item.suggested_crew?.crew_id && usable(c));  // engine suggestion, human approves
   const [crewId, setCrewId] = useState<string | undefined>(suggested?.crew_id ?? sorted.find(usable)?.crew_id);
   const [reviewed, setReviewed] = useState(false);
@@ -46,6 +46,7 @@ export function AssignPanel({ item }: { item: QueueItem }) {
 
   return (
     <div>
+      {!suggested && <p className="text-xs text-g-orange">No eligible immediate crew. Verify evidence or escalate the case.</p>}
       <fieldset className="grid gap-2">
         <legend className="sr-only">Crew</legend>
         {sorted.map((c) => (
@@ -68,7 +69,7 @@ export function AssignPanel({ item }: { item: QueueItem }) {
           I reviewed the evidence and caveats for this review-required item.
         </label>
       )}
-      <button onClick={assign} disabled={busy || !crewId || (item.review_required && !reviewed) || !!snapshot?.read_only}
+      <button onClick={assign} disabled={busy || !crewId || !sorted.some(c=>c.crew_id===crewId && usable(c)) || (item.review_required && !reviewed) || !!snapshot?.read_only}
         className="mt-4 rounded-lg bg-foreground px-5 py-2 text-sm font-semibold text-background hover:opacity-90 disabled:opacity-40">
         {busy ? "Assigning…" : existing ? "Assign" : "Create case & assign"}
       </button>

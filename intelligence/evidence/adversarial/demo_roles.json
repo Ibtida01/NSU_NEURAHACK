@@ -1,0 +1,98 @@
+{
+  "case": "roles",
+  "policy_version": "3.0.0",
+  "as_of": "2025-12-01T18:00:00Z",
+  "dma_count": 8,
+  "auto_dispatch": false,
+  "elapsed_seconds": 0.0,
+  "top_queue": [
+    {
+      "rank": 1,
+      "dma_id": "DMA-GUL-014",
+      "priority_score": 14.0,
+      "confidence": 0.3,
+      "pattern": "manual_review_fallback",
+      "next_step": "verification",
+      "degraded": true,
+      "mode": "fallback",
+      "review_required": true
+    },
+    {
+      "rank": 2,
+      "dma_id": "DMA-JTR-002",
+      "priority_score": 12.0,
+      "confidence": 0.3,
+      "pattern": "manual_review_fallback",
+      "next_step": "verification",
+      "degraded": true,
+      "mode": "fallback",
+      "review_required": true
+    },
+    {
+      "rank": 3,
+      "dma_id": "DMA-MDP-007",
+      "priority_score": 8.0,
+      "confidence": 0.3,
+      "pattern": "manual_review_fallback",
+      "next_step": "verification",
+      "degraded": true,
+      "mode": "fallback",
+      "review_required": true
+    },
+    {
+      "rank": 4,
+      "dma_id": "DMA-BRD-005",
+      "priority_score": 0.0,
+      "confidence": 0.3,
+      "pattern": "manual_review_fallback",
+      "next_step": "verification",
+      "degraded": true,
+      "mode": "fallback",
+      "review_required": true
+    },
+    {
+      "rank": 5,
+      "dma_id": "DMA-DHN-003",
+      "priority_score": 0.0,
+      "confidence": 0.3,
+      "pattern": "manual_review_fallback",
+      "next_step": "verification",
+      "degraded": true,
+      "mode": "fallback",
+      "review_required": true
+    },
+    {
+      "rank": 6,
+      "dma_id": "DMA-MDP-019",
+      "priority_score": 0.0,
+      "confidence": 0.3,
+      "pattern": "manual_review_fallback",
+      "next_step": "verification",
+      "degraded": true,
+      "mode": "fallback",
+      "review_required": true
+    },
+    {
+      "rank": 7,
+      "dma_id": "DMA-MOT-012",
+      "priority_score": 0.0,
+      "confidence": 0.3,
+      "pattern": "manual_review_fallback",
+      "next_step": "verification",
+      "degraded": true,
+      "mode": "fallback",
+      "review_required": true
+    },
+    {
+      "rank": 8,
+      "dma_id": "DMA-UTT-011",
+      "priority_score": 0.0,
+      "confidence": 0.3,
+      "pattern": "manual_review_fallback",
+      "next_step": "verification",
+      "degraded": true,
+      "mode": "fallback",
+      "review_required": true
+    }
+  ]
+}
