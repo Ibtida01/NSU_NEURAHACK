@@ -82,5 +82,7 @@ def predict_batch(texts: list[str]) -> list[dict]: ...
 
 - **10:42** — Backend v1 done on mock fixtures: `docs/INTERFACE.md` (ML plug-in contract), `code/backend/app/` (config, db, obs, ingest, cases, pipeline, batches, api/{queue,cases,data,ops}, main). `model/mock/` fixtures (no logic). Smoke test `code/backend/tests/test_api.py` passes: invalid feed 6/6 rejected, scenario C degraded, scenario E closes WO-8831 with audit, case workflow, role-down gap, fusion-down fallback, DB-down read-only, reset.
 
+- **10:49** — `./run.sh` added: syncs backend venv + npm deps, optional `--pull`, loads `.env`, starts backend :8000 and frontend :3000, Ctrl+C stops both. Verified both respond.
+
 ## In progress / next
 - Next: frontend (queue page, case page, ops page) on the real API.
