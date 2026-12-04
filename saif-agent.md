@@ -86,5 +86,9 @@ def predict_batch(texts: list[str]) -> list[dict]: ...
 
 - **11:27** — Frontend v1 from `UI-inspo/`: Command Center (`/`: crew strip, colour-coded queue with role factor bars, selected panel with assign, monitoring after repair, crew "My jobs"), Case page (`/dma/[id]`: confidence banner, workflow stepper, evidence by role, fusion table, BN/EN alert, audit + CSV export), System Health (`/health`), Methodology (`/about`), floating Ops controls. Backend added `/feeds`, `/ops/loadtest`, `/ops/validation`; contract gained optional `summary`, `rule_fired`.
 
+- **11:26** — Saved rubric ownership + review instruction in `docs/REVIEW_CHECKLIST.md`. Plan: load test → docker compose → README → review pass against the checklist → fixes.
+
+- **11:45** — First pass done: `scripts/loadtest.py` (50 users/30 s on GET /queue: 0 errors, ~248 req/s, p95 ~570 ms client, ~4 ms server), `docker-compose.yml` + Dockerfiles (verified `docker compose up --build`, all pages 200), `README.md`, `docs/JUDGE_QA.md`. Review-pass fixes: per-DMA stale safety rail (confidence capped, review_required), Scenario C `latest_reading`, Bangla/EN alert template fallback (`alerts.py`), false-positive log (analyst), ownership card, map page (`/map`, `/geo`), CLI `scripts/replay.py`, `/metrics` as route.
+
 ## In progress / next
 - Next: load-test script, docker compose, README. ML modules to swap in when ready.

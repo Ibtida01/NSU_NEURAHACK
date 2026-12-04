@@ -29,7 +29,14 @@ def test_end_to_end():
 
         # scenario C: feed status stored, global status degraded
         c.post("/batches/C/ingest")
-        assert c.get("/queue").json()["global_ingest_status"] == "degraded"
+        q = c.get("/queue").json()
+        assert q["global_ingest_status"] == "degraded"
+        mdp = next(i for i in q["items"] if i["dma_id"] == "DMA-MDP-007")  # offline feed -> safety rail
+        assert mdp["review_required"] and mdp["confidence"] < 0.75 and "stale_feed" in mdp["review_reasons"]
+        latest = c.get("/dma/DMA-GUL-014").json()["latest_reading"]  # last reading keeps its own ts, flags applied
+        assert latest["observed_at"] == "2025-12-01T00:00:00Z" and "stale" in latest["data_quality_flags"]
+        assert latest["flags_applied_at"] == "2025-12-01T18:00:00Z"
+        assert mdp["alert_bn"] and mdp["alert_en"]
 
         # scenario E: WO-8831 closed via ingest, owner preserved, audited
         c.post("/batches/E/ingest")
@@ -41,7 +48,8 @@ def test_end_to_end():
         new = c.post("/cases", json={"dma_id": "DMA-MDP-007", "actor": "OPS-01"}).json()
         cid = new["case_id"]
         assert c.post(f"/cases/{cid}/transition", json={"action": "assign", "actor": "OPS-01", "crew_id": "CREW-N2"}).status_code == 409  # busy crew
-        assert c.post(f"/cases/{cid}/transition", json={"action": "assign", "actor": "OPS-01", "crew_id": "CREW-N1"}).status_code == 200
+        assert c.post(f"/cases/{cid}/transition", json={"action": "assign", "actor": "OPS-01", "crew_id": "CREW-N1"}).status_code == 409  # review gate
+        assert c.post(f"/cases/{cid}/transition", json={"action": "assign", "actor": "OPS-01", "crew_id": "CREW-N1", "reviewed": True}).status_code == 200
         assert c.post(f"/cases/{cid}/transition", json={"action": "acknowledge", "actor": "CREW-N1"}).json()["case"]["status"] == "in_progress"
         assert c.post(f"/cases/{cid}/transition", json={"action": "close", "actor": "CREW-N1"}).status_code == 409  # needs resolution_code
         done = c.post(f"/cases/{cid}/transition", json={"action": "close", "actor": "CREW-N1", "resolution_code": "no_leak_found"}).json()
@@ -62,4 +70,4 @@ def test_end_to_end():
         r = c.post("/ops/reset").json()
         assert r["ranker_mode"] == "fusion" and r["role_gaps"] == []
         assert c.get("/cases/WO-8831").json()["case"]["status"] == "open"
-        assert "http_requests_total" in c.get("/metrics/").text
+        assert "http_requests_total" in c.get("/metrics").text

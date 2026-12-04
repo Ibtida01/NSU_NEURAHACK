@@ -1,13 +1,16 @@
+import json
+
 from fastapi import APIRouter, HTTPException
 
-from .. import db, pipeline
+from .. import config, db, pipeline
+from ..obs import event
 
 router = APIRouter(tags=["queue"])
 
 
 @router.get("/queue")
-def get_queue():
-    """Ranked queue. Served from the in-memory snapshot, so it keeps working when the DB is down."""
+async def get_queue():
+    """Ranked queue. Served from the in-memory snapshot (async: no threadpool hop), so it keeps working when the DB is down."""
     if pipeline.latest is None:
         try:
             pipeline.run("first request")
@@ -26,6 +29,49 @@ def list_dmas():
     return db.get_records("dma_master")
 
 
+def latest_reading(metrics: list[dict], overlays: list[dict]) -> dict | None:
+    """Scenario C: last known reading keeps its own observation ts; newer flag-only overlays are applied on top."""
+    real = [m for m in metrics if not m.get("is_generated")] or metrics
+    if not real:
+        return None
+    last = dict(real[-1])
+    newer = sorted((o for o in overlays if o["ts"] >= last["ts"]), key=lambda o: o["ts"])
+    flags = set(last.get("data_quality_flags", []))
+    for o in newer:
+        flags |= set(o["data_quality_flags"])
+    flags.discard("ok") if len(flags) > 1 else None
+    return {**last, "observed_at": last["ts"], "data_quality_flags": sorted(flags),
+            "flags_applied_at": newer[-1]["ts"] if newer else None}
+
+
+@router.post("/false-positives")
+def mark_false_positive(body: dict):
+    """NRW analyst documents a false positive (billing batch, demand surge, viral repetition, ...)."""
+    required = {"dma_id", "cause", "actor"}
+    if not required <= set(body) or not all(isinstance(body[k], str) and body[k] for k in required):
+        raise HTTPException(422, f"needs {sorted(required)}")
+    entry = {k: str(body.get(k, ""))[:500] for k in ("dma_id", "cause", "actor", "notes", "pattern")}
+    entry["ts"] = db.now()
+    db.put_record("false_positives", f"{entry['dma_id']}|{entry['ts']}", entry, "ui")
+    event("false_positive_logged", dma_id=entry["dma_id"], cause=entry["cause"], actor=entry["actor"])
+    return entry
+
+
+@router.get("/false-positives")
+def list_false_positives():
+    return sorted(db.get_records("false_positives"), key=lambda r: r["ts"], reverse=True)
+
+
+@router.get("/geo")
+def geo():
+    """Map layers: DMA polygons (only some DMAs have one), critical sites, located citizen reports."""
+    path = config.DATA_DIR / "samples/dma_boundaries.geojson"
+    boundaries = json.loads(path.read_text()) if path.exists() else {"type": "FeatureCollection", "features": []}
+    reports = [r for r in db.get_records("citizen_reports") if r.get("lat") is not None and r.get("lon") is not None]
+    return {"boundaries": boundaries, "sites": db.get_records("critical_sites"),
+            "reports": [{k: r.get(k) for k in ("report_id", "ts", "channel", "lat", "lon", "dma_id_hint")} for r in reports]}
+
+
 @router.get("/feeds")
 def list_feeds():
     return db.get_records("feed_status")
@@ -37,9 +83,11 @@ def dma_detail(dma_id: str):
     if not master:
         raise HTTPException(404, f"unknown DMA '{dma_id}'")
     by_dma = lambda entity: [r for r in db.get_records(entity) if r.get("dma_id") == dma_id]  # noqa: E731
+    metrics = sorted(by_dma("dma_metrics"), key=lambda r: r["ts"])
     return {
         "dma": master,
-        "metrics": sorted(by_dma("dma_metrics"), key=lambda r: r["ts"]),
+        "metrics": metrics,
+        "latest_reading": latest_reading(metrics, by_dma("dma_flag_overlays")),
         "flag_overlays": by_dma("dma_flag_overlays"),
         "feeds": by_dma("feed_status"),
         "reports": sorted([r for r in db.get_records("citizen_reports") if r.get("dma_id_hint") == dma_id],

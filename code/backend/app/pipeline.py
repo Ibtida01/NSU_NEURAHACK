@@ -11,7 +11,7 @@ from datetime import datetime
 
 import pandas as pd
 
-from . import cases, config, db
+from . import alerts, cases, config, db
 from .obs import FUSION_RUNS, ROLE_RUNS, ROLE_SECONDS, event
 
 sys.path.insert(0, str(config.ROOT))  # makes the repo-root `model` package importable
@@ -106,6 +106,8 @@ def run(reason: str) -> dict:
         if c["status"] != "closed":
             open_cases.setdefault(c["dma_id"], c["case_id"])
     feeds = _feeds_by_dma(state)
+    degraded = _degraded_dmas(state)
+    dma_names = {} if state["dma_master"].empty else dict(zip(state["dma_master"]["dma_id"], state["dma_master"]["name"]))
     for rank, item in enumerate(items, start=1):
         item["rank"] = rank
         item["previous_rank"] = previous.get(item["dma_id"])
@@ -113,10 +115,14 @@ def run(reason: str) -> dict:
         item["feed"] = feeds.get(item["dma_id"])
         item["role_gaps"] = gaps
         if mode != "fusion":
-            item["review_required"] = True
-            item.setdefault("review_reasons", [])
-            if "fallback_ranker" not in item["review_reasons"]:
-                item["review_reasons"].append("fallback_ranker")
+            _flag(item, "fallback_ranker")
+        if gaps:
+            _flag(item, "role_down")
+        if item["dma_id"] in degraded:
+            _safety_rail(item, degraded[item["dma_id"]])
+        if not item.get("alert_bn") or not item.get("alert_en"):
+            item.update({k: v for k, v in alerts.render(item, dma_names.get(item["dma_id"], item["dma_id"])).items()
+                         if not item.get(k)})
 
     snapshot = {
         "ranked_at": db.now(), "as_of": as_of.isoformat(), "reason": reason, "ranker_mode": mode,
@@ -127,6 +133,45 @@ def run(reason: str) -> dict:
     latest = snapshot
     event("fusion_run", mode=mode, items=len(items), gaps=gaps, reason=reason)
     return snapshot
+
+
+def _flag(item: dict, reason: str) -> None:
+    item["review_required"] = True
+    item.setdefault("review_reasons", [])
+    if reason not in item["review_reasons"]:
+        item["review_reasons"].append(reason)
+
+
+HIGH_CONFIDENCE = 0.75
+
+
+def _degraded_dmas(state) -> dict[str, str]:
+    """Per-DMA degraded mode: DMAs whose sensor feed is not live or whose latest overlay carries stale/estimated flags."""
+    out = {}
+    feeds = state["feed_status"]
+    if not feeds.empty:
+        for f in feeds.to_dict("records"):
+            if f["feed_status"] != "live":
+                out[f["dma_id"]] = f"pressure feed {f['feed_status']} since {f['last_live_at']}"
+    overlays = state["dma_flag_overlays"]
+    if not overlays.empty:
+        for o in overlays.sort_values("ts").to_dict("records"):
+            bad = {"stale", "estimated"} & set(o["data_quality_flags"])
+            if bad:
+                out.setdefault(o["dma_id"], f"metrics flagged {'/'.join(sorted(bad))} at {o['ts']}")
+    return out
+
+
+def _safety_rail(item: dict, why: str) -> None:
+    """s3 'never show high confidence on stale data': cap confidence below High and require review.
+    This does not re-rank or re-score; it only bounds what the UI may claim."""
+    _flag(item, "stale_feed")
+    if item["confidence"] >= HIGH_CONFIDENCE:
+        item["confidence_capped_from"] = item["confidence"]
+        item["confidence"] = HIGH_CONFIDENCE - 0.01
+    caveat = f"Degraded data: {why}. Confidence capped below High; human review required."
+    if caveat not in item.get("caveats", []):
+        item["caveats"] = [*item.get("caveats", []), caveat]
 
 
 def _fallback(state) -> tuple[list, str]:

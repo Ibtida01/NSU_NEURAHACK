@@ -50,11 +50,13 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
           </p>
         </div>
         {c && role !== "analyst" && <CaseActions c={c} />}
+        {role === "analyst" && <FalsePositiveForm dmaId={id} pattern={item?.patterns?.join("+")} />}
       </div>
 
       {item && (
         <ToneCard tone={tone === "neutral" ? "green" : tone} className="py-4">
-          <b className={TONE[tone === "neutral" ? "green" : tone].text}>Confidence: {confidenceBand(item.confidence)} ({item.confidence.toFixed(2)}).</b>{" "}
+          <b className={TONE[tone === "neutral" ? "green" : tone].text}>Confidence: {confidenceBand(item.confidence)} ({item.confidence.toFixed(2)}
+            {item.confidence_capped_from != null && `, capped from ${item.confidence_capped_from.toFixed(2)}`}).</b>{" "}
           {item.review_required && `Review required: ${(item.review_reasons ?? []).map(label).join(", ") || "see caveats"}. `}
           {feedDegraded(feed) && `Pressure feed ${feed.feed_status} (last live ${bdt(feed.last_live_at)} BST). `}
           {item.rank_frozen_at && `Rank frozen at ${bdt(item.rank_frozen_at)}. `}
@@ -65,14 +67,38 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
       <section>
         <SectionLabel>Workflow</SectionLabel>
         <Workflow c={c} audit={audit} />
-        <p className="mt-3 text-sm text-muted-foreground">
-          Next step: {c?.next_step ?? item?.next_step ?? "—"}
-          {c?.sla_hours_remaining != null && ` · SLA ${c.sla_hours_remaining} h remaining`}
-        </p>
+        <dl className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          {[
+            ["Sent to", c?.assigned_crew ?? "Not assigned"],
+            ["Owner", c?.owner ?? "—"],
+            ["Next step", c?.next_step ?? item?.next_step ?? "—"],
+            ["Status", c ? label(c.status) : "No case"],
+            ["SLA", c?.sla_hours_remaining != null ? `${c.sla_hours_remaining} h remaining` : "—"],
+          ].map(([k, v]) => (
+            <div key={k} className="rounded-xl border bg-card px-4 py-3">
+              <dt className="text-xs uppercase tracking-wider text-muted-foreground">{k}</dt>
+              <dd className="mt-1 font-medium">{v}</dd>
+            </div>
+          ))}
+        </dl>
         {role === "coordinator" && item && (!c || c.status === "open" || c.status === "escalated") && (
           <ToneCard className="mt-4 max-w-xl"><SectionLabel>Assign verifier</SectionLabel><AssignPanel item={item} /></ToneCard>
         )}
       </section>
+
+      {data.latest_reading && (
+        <section>
+          <SectionLabel>Latest reading</SectionLabel>
+          <ToneCard tone={data.latest_reading.data_quality_flags.some((f) => f !== "ok") ? "yellow" : "neutral"} className="flex flex-wrap gap-x-8 gap-y-2 py-4 text-sm">
+            <span>Observed <b>{bdt(data.latest_reading.observed_at, true)}</b> BST</span>
+            <span>Inflow <b>{data.latest_reading.inflow_kl ?? "—"}</b> kL/day</span>
+            <span>Metered <b>{data.latest_reading.metered_consumption_kl}</b> kL/day</span>
+            <span>Night flow <b>{data.latest_reading.night_flow_kl_h}</b> kL/h</span>
+            <span>Flags <b>{data.latest_reading.data_quality_flags.join(", ")}</b>
+              {data.latest_reading.flags_applied_at && ` (applied ${bdt(data.latest_reading.flags_applied_at, true)}; values kept from observation time)`}</span>
+          </ToneCard>
+        </section>
+      )}
 
       <section>
         <SectionLabel>Evidence by intelligence role</SectionLabel>
@@ -256,6 +282,40 @@ function FusionTable({ data }: { data: DmaDetail }) {
         })}
       </tbody>
     </table>
+  );
+}
+
+const FP_CAUSES = ["billing_batch", "demand_surge", "viral_repetition", "sensor_fault", "ambiguous_location", "other"];
+
+function FalsePositiveForm({ dmaId, pattern }: { dmaId: string; pattern?: string }) {
+  const { actor } = useApp();
+  const [open, setOpen] = useState(false);
+  const [cause, setCause] = useState("");
+  const [notes, setNotes] = useState("");
+  if (!open) return <button onClick={() => setOpen(true)} className="rounded-lg border px-4 py-2 text-sm hover:bg-secondary">Mark false positive…</button>;
+  return (
+    <form className="flex w-full max-w-md flex-col gap-2 rounded-xl border bg-card p-4"
+      onSubmit={async (e) => {
+        e.preventDefault();
+        try {
+          await api("/false-positives", { json: { dma_id: dmaId, cause, notes, actor, pattern } });
+          toast.success("False positive logged");
+          setOpen(false); setCause(""); setNotes("");
+        } catch (err) {
+          toast.error((err as Error).message);
+        }
+      }}>
+      <select required value={cause} onChange={(e) => setCause(e.target.value)} className="rounded-lg border bg-secondary px-2 py-2 text-sm">
+        <option value="">Actual cause…</option>
+        {FP_CAUSES.map((c) => <option key={c} value={c}>{label(c)}</option>)}
+      </select>
+      <textarea value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={500} rows={2} placeholder="Notes"
+        className="rounded-lg border bg-secondary px-3 py-2 text-sm" />
+      <div className="flex justify-end gap-2">
+        <button type="button" onClick={() => setOpen(false)} className="rounded-lg border px-4 py-2 text-sm">Cancel</button>
+        <button type="submit" className="rounded-lg bg-foreground px-4 py-2 text-sm font-semibold text-background">Log false positive</button>
+      </div>
+    </form>
   );
 }
 

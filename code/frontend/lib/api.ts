@@ -16,6 +16,7 @@ export type QueueItem = {
   impact?: { nrw_kl_day_low?: number; nrw_kl_day_high?: number; population?: number; critical_site_ids?: string[] };
   rank_frozen_at?: string | null; alert_bn?: string; alert_en?: string; summary?: string; rule_fired?: string;
   case_id: string | null; feed: Feed | null; role_gaps: string[];
+  confidence_capped_from?: number; alert_source?: string;
 };
 
 export type RoleInfo = { status: "up" | "down" | "unknown"; reason?: string; ms?: number; version?: string; signals?: number };
@@ -34,13 +35,15 @@ export type Case = {
 };
 export type AuditRow = { id: number; case_id: string; ts: string; actor: string; action: string; from_status: string | null; to_status: string | null; details: Record<string, unknown> };
 export type Crew = { crew_id: string; crew_name: string; crew_type: string; assignee_role: string; shift: string; shift_start: string; shift_end: string; status: "available" | "busy" | "off_shift"; max_jobs_per_shift: number; active_jobs: number };
-export type Dma = { dma_id: string; name: string; zone_code: string; population_est?: number };
+export type Dma = { dma_id: string; name: string; zone_code: string; population_est?: number; centroid_lat: number; centroid_lon: number };
+export type FalsePositive = { dma_id: string; cause: string; actor: string; notes?: string; pattern?: string; ts: string };
 export type Signal = { dma_id: string; role: string; pattern: string; score: number; confidence: number; evidence: Evidence[]; caveats?: string[] };
 export type Metric = { dma_id: string; ts: string; metered_consumption_kl: number; night_flow_kl_h: number; inflow_kl?: number; data_quality_flags: string[]; is_generated: boolean };
 export type Report = { report_id: string; ts: string; channel: string; text: string; language: string; duplicate_of?: string };
 
 export type DmaDetail = {
-  dma: Dma; metrics: Metric[]; feeds: Feed[]; reports: Report[]; cases: Case[];
+  dma: Dma; metrics: Metric[]; feeds: Feed[];
+  latest_reading: (Metric & { observed_at: string; flags_applied_at: string | null }) | null; reports: Report[]; cases: Case[];
   critical_sites: { site_id: string; name: string; site_type: string }[];
   queue_item: QueueItem | null; signals: Record<string, RoleInfo & { signals: Signal[] }>;
 };

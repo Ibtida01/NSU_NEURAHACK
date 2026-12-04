@@ -1,0 +1,17 @@
+{
+  "path": "GET /queue",
+  "users": 50,
+  "duration_s": 30,
+  "requests": 7432,
+  "rps": 247.7,
+  "p50_ms": 139.2,
+  "p95_ms": 569.6,
+  "p99_ms": 1103.7,
+  "mean_ms": 201.8,
+  "max_ms": 2914.0,
+  "errors": 0,
+  "error_rate": 0.0,
+  "error_kinds": [],
+  "ran_at": "2026-12-04T05:36:36+00:00",
+  "tool": "scripts/loadtest.py (httpx asyncio)"
+}

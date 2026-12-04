@@ -7,6 +7,7 @@ import { ROLES, useApp, type Role } from "./app-state";
 
 const NAV = [
   { href: "/", label: "Command Center" },
+  { href: "/map", label: "Map" },
   { href: "/health", label: "System Health" },
 ];
 

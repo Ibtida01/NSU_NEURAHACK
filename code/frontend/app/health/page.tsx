@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useApp } from "@/components/app-state";
 import { Empty, Stat, ToneCard } from "@/components/bits";
-import { api, type Feed, type Health } from "@/lib/api";
+import { api, type FalsePositive, type Feed, type Health } from "@/lib/api";
 import { bdt, label, ROLE_LABEL, TONE, type Tone } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
@@ -21,6 +21,7 @@ export default function HealthPage() {
   const [events, setEvents] = useState<Event[]>([]);
   const [load, setLoad] = useState<LoadTest | null>(null);
   const [validation, setValidation] = useState<Validation | null>(null);
+  const [fps, setFps] = useState<FalsePositive[]>([]);
   const [error, setError] = useState<string | null>(null);
 
   const fetchAll = useCallback(async () => {
@@ -29,6 +30,7 @@ export default function HealthPage() {
       setEvents(await api<Event[]>("/ops/events?limit=40"));
       setLoad(await api<LoadTest | null>("/ops/loadtest"));
       setValidation(await api<Validation | null>("/ops/validation"));
+      setFps(await api<FalsePositive[]>("/false-positives"));
       const [f, s, r] = await Promise.all([api<Feed[]>("/feeds"), api<Summary>("/ingest/summary"), api<Reject[]>("/ingest/rejects")]);
       setFeeds(f); setSummary(s); setRejects(r);
       setError(null);
@@ -145,6 +147,13 @@ export default function HealthPage() {
                 {validation.note && <p className="text-sm text-muted-foreground">{validation.note}</p>}
               </dl>
             ) : <p className="text-sm text-muted-foreground">Validation results not supplied yet (docs/validation.json).</p>}
+            <div className="mt-5 border-t pt-4">
+              <div className="mb-2 flex justify-between text-sm"><span>False positives logged by analysts</span><span className="font-mono">{fps.length}</span></div>
+              {fps.slice(0, 5).map((f) => (
+                <p key={f.ts + f.dma_id} className="text-sm text-muted-foreground">{bdt(f.ts)} · {f.dma_id} · {label(f.cause)}{f.notes ? ` · ${f.notes}` : ""} · {f.actor}</p>
+              ))}
+              <p className="mt-2 text-sm text-muted-foreground">Known false-positive types: billing batch, demand surge (heat), viral repetition.</p>
+            </div>
           </ToneCard>
         </section>
 
