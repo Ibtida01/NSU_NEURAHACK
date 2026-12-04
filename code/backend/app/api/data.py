@@ -1,0 +1,51 @@
+import json
+
+from fastapi import APIRouter, HTTPException, UploadFile
+
+from .. import batches, db, ingest, pipeline
+
+router = APIRouter(tags=["data"])
+MAX_UPLOAD = 5 * 1024 * 1024
+
+
+@router.post("/ingest/{entity}")
+async def upload(entity: str, file: UploadFile):
+    if entity not in ingest.ENTITIES:
+        raise HTTPException(400, f"unknown entity '{entity}'. Allowed: {sorted(ingest.ENTITIES)}")
+    content = await file.read(MAX_UPLOAD + 1)
+    if len(content) > MAX_UPLOAD:
+        raise HTTPException(413, "file larger than 5 MB")
+    try:
+        result = ingest.ingest_bytes(entity, content, file.filename or "upload")
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise HTTPException(400, f"could not parse file: {exc}")
+    pipeline.run(f"upload {entity}")
+    return result
+
+
+@router.get("/ingest/summary")
+def summary():
+    accepted = db.q("SELECT entity, COUNT(*) AS rows, SUM(generated) AS generated, MAX(ingested_at) AS last_ingest "
+                    "FROM records GROUP BY entity")
+    accepted.append({**db.q("SELECT COUNT(*) AS rows, MAX(updated_at) AS last_ingest FROM cases", one=True),
+                     "entity": "work_orders", "generated": 0})
+    rejected = db.q("SELECT entity, COUNT(*) AS rows FROM rejects GROUP BY entity")
+    return {"accepted": accepted, "rejected": rejected}
+
+
+@router.get("/ingest/rejects")
+def rejects():
+    rows = db.q("SELECT * FROM rejects ORDER BY id DESC LIMIT 200")
+    return [{**r, "reasons": json.loads(r["reasons"]), "raw": json.loads(r["raw"])} for r in rows]
+
+
+@router.get("/batches")
+def list_batches():
+    return batches.list_batches()
+
+
+@router.post("/batches/{batch_id}/ingest")
+def ingest_batch(batch_id: str):
+    if batch_id not in batches.BATCHES:
+        raise HTTPException(404, f"unknown batch '{batch_id}'")
+    return batches.run_batch(batch_id)

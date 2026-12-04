@@ -1,0 +1,46 @@
+"""FastAPI entry point: `uvicorn app.main:app` from code/backend."""
+import time
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from prometheus_client import make_asgi_app
+
+from . import config, db, ingest, pipeline
+from .api import cases, data, ops, queue
+from .obs import LATENCY, REQUESTS, event
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    db.connect()
+    if not db.get_records("dma_master"):
+        ingest.load_starter()
+    pipeline.run("startup")
+    event("startup", model_package=config.MODEL_PACKAGE, roles=config.ROLES)
+    yield
+
+
+app = FastAPI(title="Water Loss & Leak Prioritization API", version="0.1.0", lifespan=lifespan)
+app.add_middleware(CORSMiddleware, allow_origins=config.CORS_ORIGINS, allow_methods=["*"], allow_headers=["*"])
+app.mount("/metrics", make_asgi_app())
+for module in (queue, cases, data, ops):
+    app.include_router(module.router)
+
+
+@app.middleware("http")
+async def metrics(request: Request, call_next):
+    start = time.perf_counter()
+    response = await call_next(request)
+    route = request.scope.get("route")
+    path = getattr(route, "path", "unmatched")  # route template keeps label cardinality low
+    REQUESTS.labels(request.method, path, response.status_code).inc()
+    LATENCY.labels(path).observe(time.perf_counter() - start)
+    return response
+
+
+@app.exception_handler(db.DBUnavailable)
+async def db_down(_: Request, exc: db.DBUnavailable):
+    event("db_unavailable", error=str(exc))
+    return JSONResponse(status_code=503, content={"detail": "Database unavailable. Read-only mode: queue snapshot still served."})

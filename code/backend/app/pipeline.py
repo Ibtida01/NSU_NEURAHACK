@@ -1,0 +1,158 @@
+"""Orchestrates the ML modules: roles -> fusion -> queue snapshot. Survives their failures.
+
+No intelligence here: this module only calls, times, validates shape, and degrades safely.
+"""
+import importlib
+import json
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
+
+import pandas as pd
+
+from . import cases, config, db
+from .obs import FUSION_RUNS, ROLE_RUNS, ROLE_SECONDS, event
+
+sys.path.insert(0, str(config.ROOT))  # makes the repo-root `model` package importable
+
+STATE_ENTITIES = ["dma_master", "dma_metrics", "dma_flag_overlays", "feed_status", "citizen_reports",
+                  "pressure_events", "critical_sites", "crews", "landmark_gazetteer"]
+SIGNAL_KEYS = {"dma_id", "role", "pattern", "score", "confidence", "evidence"}
+ITEM_KEYS = {"dma_id", "priority_score", "confidence", "review_required", "factors"}
+
+disabled_roles: set[str] = set()  # toggled from the Ops page (one-role-down demo)
+force_fusion_failure = False     # toggled from the Ops page (fallback-ranker demo)
+as_of: datetime = config.AS_OF_DEFAULT
+latest: dict | None = None       # last snapshot served by /queue (also the DB-down cache)
+last_signals: dict[str, list | None] = {}
+_pool = ThreadPoolExecutor(max_workers=8)
+
+
+def _load(name: str):
+    try:
+        return importlib.import_module(f"{config.MODEL_PACKAGE}.{name}")
+    except Exception as exc:  # missing file, syntax error, bad import inside ML code
+        event("module_load_failed", module=name, error=repr(exc))
+        return None
+
+
+def build_state() -> dict[str, pd.DataFrame]:
+    state = {e: pd.DataFrame(db.get_records(e)) for e in STATE_ENTITIES}
+    state["work_orders"] = pd.DataFrame(cases.list_cases()).rename(columns={"case_id": "wo_id"})
+    for df in state.values():  # s12: ground_truth_tag is for offline validation only
+        df.drop(columns=["ground_truth_tag"], errors="ignore", inplace=True)
+    return state
+
+
+def _run_role(name: str, state: dict) -> tuple[list | None, dict]:
+    if name in disabled_roles:
+        return None, {"status": "down", "reason": "disabled by operator"}
+    module = _load(f"roles.{name}")
+    if module is None:
+        return None, {"status": "down", "reason": "module failed to load"}
+    start = time.perf_counter()
+    try:
+        signals = _pool.submit(module.run, state, as_of).result(timeout=config.ROLE_TIMEOUT_S)
+        bad = [s for s in signals if not SIGNAL_KEYS <= set(s)]
+        if bad:
+            raise ValueError(f"{len(bad)} signals missing keys {SIGNAL_KEYS}")
+        result = "ok"
+        info = {"status": "up", "signals": len(signals)}
+    except TimeoutError:
+        signals, result, info = None, "timeout", {"status": "down", "reason": f"timed out after {config.ROLE_TIMEOUT_S}s"}
+    except Exception as exc:
+        signals, result, info = None, "error", {"status": "down", "reason": repr(exc)[:200]}
+    ms = round((time.perf_counter() - start) * 1000, 1)
+    ROLE_RUNS.labels(name, result).inc()
+    ROLE_SECONDS.labels(name).observe(ms / 1000)
+    event("role_run", role=name, result=result, ms=ms)
+    return signals, {**info, "ms": ms, "version": getattr(module, "VERSION", "unknown")}
+
+
+def _feeds_by_dma(state) -> dict:
+    feeds = state["feed_status"]
+    return {} if feeds.empty else {r["dma_id"]: r for r in feeds.to_dict("records")}
+
+
+def run(reason: str) -> dict:
+    """Run all roles + fusion, store and return the new snapshot."""
+    global latest
+    state = build_state()
+    results = {name: _run_role(name, state) for name in config.ROLES}
+    signals = {name: sig for name, (sig, _) in results.items()}
+    roles = {name: info for name, (_, info) in results.items()}
+    gaps = [n for n, sig in signals.items() if sig is None]
+    last_signals.clear()
+    last_signals.update(signals)
+
+    fusion = _load("fusion")
+    mode, items, policy_version = "fusion", None, getattr(fusion, "VERSION", "unknown")
+    try:
+        if force_fusion_failure or fusion is None:
+            raise RuntimeError("fusion disabled by operator" if force_fusion_failure else "fusion module failed to load")
+        items = fusion.fuse(signals, state, as_of)
+        bad = [i for i in items if not ITEM_KEYS <= set(i)]
+        if bad:
+            raise ValueError(f"{len(bad)} queue items missing keys {ITEM_KEYS}")
+    except Exception as exc:
+        event("fusion_failed", error=repr(exc)[:200])
+        items, mode = _fallback(state)
+    FUSION_RUNS.labels(mode).inc()
+
+    previous = {i["dma_id"]: i["rank"] for i in (latest or {}).get("items", [])}
+    open_cases = {}
+    for c in cases.list_cases():
+        if c["status"] != "closed":
+            open_cases.setdefault(c["dma_id"], c["case_id"])
+    feeds = _feeds_by_dma(state)
+    for rank, item in enumerate(items, start=1):
+        item["rank"] = rank
+        item["previous_rank"] = previous.get(item["dma_id"])
+        item["case_id"] = open_cases.get(item["dma_id"])
+        item["feed"] = feeds.get(item["dma_id"])
+        item["role_gaps"] = gaps
+        if mode != "fusion":
+            item["review_required"] = True
+            item.setdefault("review_reasons", [])
+            if "fallback_ranker" not in item["review_reasons"]:
+                item["review_reasons"].append("fallback_ranker")
+
+    snapshot = {
+        "ranked_at": db.now(), "as_of": as_of.isoformat(), "reason": reason, "ranker_mode": mode,
+        "model_package": config.MODEL_PACKAGE, "policy_version": policy_version, "roles": roles,
+        "role_gaps": gaps, "global_ingest_status": _global_status(state), "items": items,
+    }
+    db.q("INSERT INTO snapshots (ts, data) VALUES (?,?)", (snapshot["ranked_at"], json.dumps(snapshot, default=str)))
+    latest = snapshot
+    event("fusion_run", mode=mode, items=len(items), gaps=gaps, reason=reason)
+    return snapshot
+
+
+def _fallback(state) -> tuple[list, str]:
+    module = _load("fallback")
+    if module is not None:
+        try:
+            return module.rank(state, as_of), "fallback"
+        except Exception as exc:
+            event("fallback_failed", error=repr(exc)[:200])
+    previous = (latest or {}).get("items")
+    if previous is None:
+        row = db.q("SELECT data FROM snapshots WHERE json_extract(data,'$.ranker_mode')='fusion' ORDER BY id DESC LIMIT 1",
+                   one=True)
+        previous = json.loads(row["data"])["items"] if row else []
+    return [dict(i) for i in previous], "last_snapshot"
+
+
+def _global_status(state) -> str:
+    feeds = state["feed_status"]
+    if feeds.empty or "global_ingest_status" not in feeds:
+        return "ok"
+    return str(feeds["global_ingest_status"].iloc[-1])
+
+
+def signals_for(dma_id: str) -> dict:
+    """Per-role signals for one DMA from the last run (Workbench)."""
+    return {name: {**(latest or {}).get("roles", {}).get(name, {}),
+                   "signals": [s for s in (sig or []) if s["dma_id"] == dma_id]}
+            for name, sig in last_signals.items()}

@@ -80,5 +80,7 @@ def predict_batch(texts: list[str]) -> list[dict]: ...
 
 - **10:37** — Decision: no "run all" or "B + C together" button. Scenarios are separate incoming data batches on the Ops page, ingested one at a time, so judges see each step through the normal product screens.
 
+- **11:05** — Backend v1 done on mock fixtures: `docs/INTERFACE.md` (ML plug-in contract), `code/backend/app/` (config, db, obs, ingest, cases, pipeline, batches, api/{queue,cases,data,ops}, main). `model/mock/` fixtures (no logic). Smoke test `code/backend/tests/test_api.py` passes: invalid feed 6/6 rejected, scenario C degraded, scenario E closes WO-8831 with audit, case workflow, role-down gap, fusion-down fallback, DB-down read-only, reset.
+
 ## In progress / next
-- Agree the role → fusion → queue contract with the ML teammates, then scaffold the repo.
+- Next: frontend (queue page, case page, ops page) on the real API.
