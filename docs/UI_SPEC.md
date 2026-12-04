@@ -11,6 +11,18 @@ scores, confidence, patterns, dedup or explanations. Every intelligence field be
 
 ---
 
+## Visual design (from `UI-inspo/`)
+
+- Dark theme, IBM Plex Sans/Mono, Noto Sans Bengali for Bangla. Brand: **NRW Command**.
+- Top bar: brand, nav (Command Center, System Health), degraded-feed pill, fallback badge, simulated clock (BST), Methodology link, role selector.
+- **Card colour rule:** any card that states a level is coloured — red = needs human review / role down / offline / rejected,
+  yellow = degraded data (stale feed, role gap) or medium/low confidence, green = safe / free / resolved, neutral otherwise.
+  The colour is derived only from fields the ML layer and backend return (`review_required`, `confidence`, `feed_status`, role status).
+- Factor bar colours by role: night flow blue, pressure & work orders teal, citizen reports orange, impact violet.
+- Floating **Ops controls** panel (bottom right) for data batches A–E + invalid feed, reset, and failure toggles.
+
+---
+
 ## Page map (one page per job, no duplicates)
 
 Roles share pages. A role changes the **default page** and the **actions** visible, not the page layout.

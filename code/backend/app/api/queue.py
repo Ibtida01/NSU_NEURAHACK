@@ -26,6 +26,11 @@ def list_dmas():
     return db.get_records("dma_master")
 
 
+@router.get("/feeds")
+def list_feeds():
+    return db.get_records("feed_status")
+
+
 @router.get("/dma/{dma_id}")
 def dma_detail(dma_id: str):
     master = next((d for d in db.get_records("dma_master") if d["dma_id"] == dma_id), None)

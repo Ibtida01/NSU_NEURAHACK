@@ -102,7 +102,9 @@ QueueItem:
   "evidence": [ /* Signal evidence items you want on the case card */ ],
   "impact": {"nrw_kl_day_low": 42, "nrw_kl_day_high": 55, "population": 42000, "critical_site_ids": ["SITE-001"]},
   "rank_frozen_at": "2025-12-01T14:32:00Z",   # or null
-  "alert_bn": "…", "alert_en": "…"             # text bound to evidence fields only
+  "alert_bn": "…", "alert_en": "…",            # text bound to evidence fields only
+  "summary": "Many reports, meters normal. Treat as unverified.",   # optional, 1 sentence for the queue panel
+  "rule_fired": "reports high while meters flat → verify first"      # optional, shown in the fusion box
 }
 ```
 

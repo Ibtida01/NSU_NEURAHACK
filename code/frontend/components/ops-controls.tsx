@@ -1,0 +1,108 @@
+"use client";
+// Floating ops panel: ingest scenario batches one at a time, simulate failures, reset.
+import { useState } from "react";
+import { toast } from "sonner";
+import { api, type Batch, type Health } from "@/lib/api";
+import { cn } from "@/lib/utils";
+import { useApp } from "./app-state";
+
+export function OpsControls() {
+  const { refresh, snapshot } = useApp();
+  const [open, setOpen] = useState(false);
+  const [batches, setBatches] = useState<Batch[]>([]);
+  const [health, setHealth] = useState<Health | null>(null);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [dbDown, setDbDown] = useState(false);
+
+  const load = async () => {
+    try {
+      const [b, h] = await Promise.all([api<Batch[]>("/batches"), api<Health>("/health")]);
+      setBatches(b);
+      setHealth(h);
+    } catch (e) {
+      toast.error((e as Error).message);
+    }
+  };
+
+  const run = async (key: string, fn: () => Promise<unknown>, ok: string) => {
+    setBusy(key);
+    try {
+      await fn();
+      toast.success(ok);
+      await Promise.all([refresh(), load()]);
+    } catch (e) {
+      toast.error((e as Error).message);
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const reportsDown = health?.roles.reports?.status === "down" && health.roles.reports.reason === "disabled by operator";
+  const fusionDown = !!health?.fusion_forced_failure;
+  const dbIsDown = dbDown || !!snapshot?.read_only;
+
+  if (!open) {
+    return (
+      <button onClick={() => { setOpen(true); load(); }}
+        className="fixed right-6 bottom-6 z-40 rounded-full border bg-card px-5 py-2.5 text-sm shadow-lg hover:bg-secondary">
+        Ops controls ▴
+      </button>
+    );
+  }
+
+  const btn = "rounded-lg border px-3 py-2 text-left text-sm hover:bg-secondary disabled:opacity-50";
+  return (
+    <aside className="fixed right-4 bottom-4 z-40 max-h-[85vh] w-[min(380px,calc(100vw-2rem))] overflow-y-auto rounded-xl border bg-card p-5 shadow-2xl">
+      <div className="mb-4 flex items-center justify-between">
+        <h2 className="font-semibold">Ops controls</h2>
+        <button onClick={() => setOpen(false)} className="text-sm text-blue-300 hover:text-blue-200">Hide</button>
+      </div>
+
+      <h3 className="mb-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">Incoming data batches</h3>
+      <div className="grid grid-cols-2 gap-2">
+        {batches.map((b) => (
+          <button key={b.batch_id} disabled={busy !== null} title={`${b.name}: ${b.expect}`}
+            onClick={() => run(b.batch_id, () => api(`/batches/${b.batch_id}/ingest`, { method: "POST" }),
+              `Batch ${b.batch_id} ingested`)}
+            className={cn(btn, b.status !== "pending" && "border-emerald-500/50 bg-emerald-950/40")}>
+            <span className="font-medium">{b.batch_id === "INVALID" ? "Invalid feed" : b.batch_id}</span>
+            <span className="block truncate text-xs text-muted-foreground">
+              {b.status === "pending" ? b.name : `${b.accepted} ok · ${b.rejected} rejected`}
+            </span>
+          </button>
+        ))}
+        <button disabled={busy !== null} className={btn}
+          onClick={() => run("reset", () => api("/ops/reset", { method: "POST" }), "Reset to baseline")}>
+          <span className="font-medium">Reset baseline</span>
+          <span className="block text-xs text-muted-foreground">Starter data only</span>
+        </button>
+      </div>
+
+      <h3 className="mt-5 mb-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">Simulate failure</h3>
+      <div className="grid gap-2">
+        <Toggle on={reportsDown} label="Reports role down" busy={busy}
+          onClick={() => run("reports", () => api("/ops/roles/reports", { json: { enabled: reportsDown } }),
+            reportsDown ? "Reports role restored" : "Reports role disabled")} />
+        <Toggle on={fusionDown} label="Model unavailable (fusion)" busy={busy}
+          onClick={() => run("fusion", () => api("/ops/fusion", { json: { enabled: fusionDown } }),
+            fusionDown ? "Fusion restored" : "Fusion disabled · fallback active")} />
+        <Toggle on={dbIsDown} label="Database down" busy={busy}
+          onClick={() => run("db", async () => { await api("/ops/db", { json: { enabled: dbIsDown } }); setDbDown(!dbIsDown); },
+            dbIsDown ? "Database restored" : "Database down · read-only")} />
+      </div>
+      <p className="mt-4 text-xs text-muted-foreground">
+        Mode: <span className="font-mono">{health?.ranker_mode ?? "…"}</span> · models: <span className="font-mono">{health?.model_package ?? "…"}</span>
+      </p>
+    </aside>
+  );
+}
+
+function Toggle({ on, label, onClick, busy }: { on: boolean; label: string; onClick: () => void; busy: string | null }) {
+  return (
+    <button onClick={onClick} disabled={busy !== null} aria-pressed={on}
+      className={cn("flex items-center justify-between rounded-lg border px-3 py-2 text-sm hover:bg-secondary disabled:opacity-50",
+        on && "border-red-500/60 bg-red-950/50 text-red-200")}>
+      {label}<span className="text-xs">{on ? "ON · click to restore" : "off"}</span>
+    </button>
+  );
+}

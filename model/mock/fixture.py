@@ -50,8 +50,8 @@ SIGNALS = {
 
 
 def _item(dma, score, conf, review, reasons, patterns, factors, agreement, step, crew, alts, caveats, impact,
-          bn, en):
-    return {"dma_id": dma, "priority_score": score, "confidence": conf, "review_required": review,
+          bn, en, summary="", rule=""):
+    return {"summary": summary, "rule_fired": rule, "dma_id": dma, "priority_score": score, "confidence": conf, "review_required": review,
             "review_reasons": reasons, "patterns": patterns,
             "factors": [{"role": r, "name": n, "value": v, "points": p} for r, n, v, p in factors],
             "agreement": agreement, "next_step": step, "next_step_crew_type": crew,
@@ -70,7 +70,9 @@ QUEUE = [
           [("Demand surge", "rejected", "Night flow rose while consumption stayed flat")],
           [], {"nrw_kl_day_low": 140, "nrw_kl_day_high": 170, "population": 55000, "critical_site_ids": ["SITE-004"]},
           "মিরপুর-১০ ব্লক এ এলাকায় রাতের পানির প্রবাহ স্বাভাবিকের চেয়ে বেশি। সম্ভাব্য লিক, যাচাই প্রয়োজন।",
-          "Night flow in Mirpur-10 Block A is above its baseline. Suspected loss — needs verification."),
+          "Night flow in Mirpur-10 Block A is above its baseline. Suspected loss — needs verification.",
+          "Night flow well above baseline with a pressure drop. Suspected physical loss.",
+          "Temporal and hydraulic agree → acoustic survey first, no excavation before verification."),
     _item("DMA-GUL-014", 78.0, 0.64, False, [], ["night_flow_uplift", "report_cluster"],
           [("temporal", "Night-flow uplift", "+15% vs baseline", 24.0), ("hydraulic", "Pressure + WO age", "142 kPa; WO-8831 13d", 20.0),
            ("reports", "Report cluster", "2 unique / 6h", 14.0), ("impact", "Critical sites", "clinic, school", 20.0)],
@@ -79,7 +81,9 @@ QUEUE = [
           [("Billing artifact", "rejected", "Inflow rose with night flow")],
           [], {"nrw_kl_day_low": 30, "nrw_kl_day_high": 45, "population": 42000, "critical_site_ids": ["SITE-001", "SITE-002"]},
           "মোহাম্মদপুর বেড়িবাঁধ এলাকায় গত ৬ ঘণ্টায় পানির চাপ কম থাকার ২টি অভিযোগ এসেছে। রাতের প্রবাহ ১৫% বেশি। যাচাই প্রয়োজন।",
-          "2 unique low-pressure reports in 6 h near Beribadh; night flow +15%. Suspected loss — needs verification."),
+          "2 unique low-pressure reports in 6 h near Beribadh; night flow +15%. Suspected loss — needs verification.",
+          "Night flow rising and residents report low pressure near a clinic and a school.",
+          "All four roles agree → acoustic survey, verify before excavation."),
     _item("DMA-JTR-002", 31.0, 0.5, True, ["low_confidence"], ["aged_work_order"],
           [("hydraulic", "Open work order", "WO-9155, 48h SLA", 15.0), ("impact", "Critical sites", "hospital", 16.0)],
           {"temporal": "missing", "hydraulic": "agrees", "reports": "neutral", "impact": "agrees"},
@@ -87,7 +91,9 @@ QUEUE = [
           ["Only 1 day of metric history"], {"nrw_kl_day_low": 5, "nrw_kl_day_high": 15, "population": 47000,
                                              "critical_site_ids": ["SITE-005"]},
           "যাত্রাবাড়ী এলাকায় একটি খোলা কাজের আদেশ আছে। তথ্য সীমিত, পর্যালোচনা প্রয়োজন।",
-          "Open work order in Jatrabari; limited data — needs review."),
+          "Open work order in Jatrabari; limited data — needs review.",
+          "Only one day of metrics. An open leak work order is the main signal.",
+          "Temporal role has no baseline → confidence lowered, review_required."),
     _item("DMA-DHN-003", 12.0, 0.75, False, [], ["billing_artifact"],
           [("temporal", "Billing artifact", "apparent loss −129 kL", 2.0), ("impact", "Critical sites", "clinic", 10.0)],
           {"temporal": "neutral", "hydraulic": "neutral", "reports": "neutral", "impact": "agrees"},
@@ -95,5 +101,7 @@ QUEUE = [
           [("Physical loss", "rejected", "Inflow did not move; only metered consumption rose")],
           [], {"nrw_kl_day_low": 0, "nrw_kl_day_high": 10, "population": 31000, "critical_site_ids": ["SITE-003"]},
           "ধানমন্ডি ২৭ এলাকায় বিলিং ব্যাচের কারণে তথ্যে অস্বাভাবিকতা। লিকের প্রমাণ নেই।",
-          "Billing batch distorted Dhanmondi 27 readings. No evidence of physical loss."),
+          "Billing batch distorted Dhanmondi 27 readings. No evidence of physical loss.",
+          "Consumption spiked but inflow did not. Billing batch artifact, not physical loss.",
+          "Negative apparent loss with billing_batch flag → data issue, meter review only."),
 ]

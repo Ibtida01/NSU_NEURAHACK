@@ -84,5 +84,7 @@ def predict_batch(texts: list[str]) -> list[dict]: ...
 
 - **10:52** — Replaced `run.sh` with `run-backend.sh` and `run-frontend.sh` (each syncs its deps, optional `--pull`, loads `.env`). Run each in its own terminal. Both verified (200).
 
+- **11:27** — Frontend v1 from `UI-inspo/`: Command Center (`/`: crew strip, colour-coded queue with role factor bars, selected panel with assign, monitoring after repair, crew "My jobs"), Case page (`/dma/[id]`: confidence banner, workflow stepper, evidence by role, fusion table, BN/EN alert, audit + CSV export), System Health (`/health`), Methodology (`/about`), floating Ops controls. Backend added `/feeds`, `/ops/loadtest`, `/ops/validation`; contract gained optional `summary`, `rule_fired`.
+
 ## In progress / next
-- Next: frontend (queue page, case page, ops page) on the real API.
+- Next: load-test script, docker compose, README. ML modules to swap in when ready.

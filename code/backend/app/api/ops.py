@@ -1,3 +1,4 @@
+import json
 from datetime import datetime
 
 from fastapi import APIRouter, HTTPException
@@ -75,6 +76,20 @@ def set_clock(body: Clock):
     pipeline.as_of = body.as_of
     event("clock_set", as_of=body.as_of.isoformat())
     return pipeline.run("clock changed")
+
+
+@router.get("/ops/loadtest")
+def loadtest_results():
+    """Latest load-test report written by scripts/loadtest.py (null until it has been run)."""
+    path = config.ROOT / "docs/loadtest/results.json"
+    return json.loads(path.read_text()) if path.exists() else None
+
+
+@router.get("/ops/validation")
+def validation_results():
+    """Role validation numbers supplied by the ML team in docs/validation.json (null until provided)."""
+    path = config.ROOT / "docs/validation.json"
+    return json.loads(path.read_text()) if path.exists() else None
 
 
 @router.post("/ops/reset")
