@@ -24,7 +24,7 @@ Each component lives in exactly one place and is reused, never re-built.
 | Map `[P1]` | `/map` | Map (3.4) | yes | yes | yes |
 | Workbench `[P1]` | `/dma/[id]` | Time series (5.1), role outputs (5.2), reports (5.4) | read | — | default |
 | Data `[P0]` | `/data` | Ingest summary + reject log (5.7), false positives (5.5), validation (5.6) | read | — | yes |
-| Ops `[P0]` | `/ops` | Scenario replay, resilience toggles, health, event log, load test (6) | yes | — | yes |
+| Ops `[P0]` | `/ops` | Data batches (A–E, one at a time), reset, resilience toggles, health, event log, load test (6) | yes | — | yes |
 | About `[P0]` | `/about` | Architecture, roles, data note, responsible design, limitations (6A) | yes | yes | yes |
 
 Shared building blocks (one component each): `ConfidenceChip`, `FlagChip` (`REVIEW REQUIRED`, `DEGRADED`, `ROLE GAP`, `FALLBACK`),
@@ -346,12 +346,17 @@ Each factor shows its value and its points in the score:
 
 ---
 
-## 6. Ops / Demo panel (system admin; for judges)
+## 6. Ops panel (system admin)
 
-- **Scenario replay** buttons A–E, each with description + expected behaviour; shows what changed (rank before → after, confidence before → after)
-- **Replay B + C together** button (tie-break rule in s9: same baseline)
-- **Reset to baseline** (needed if judges ask for B + C on the same baseline)
-- **Event log** `[P0]` (s11: fusion/case events logged): live tail of structured events — `ingest_accepted`, `ingest_rejected`, `role_run` (ms, ok/error), `fusion_run`, `fallback_used`, `case_transition`, `scenario_replayed`. Filter by type. PII redacted (s11 hygiene).
+Built as a real product's admin screen, not a demo remote. Scenarios are just incoming data batches,
+ingested the same way production feeds would be. Judges see each scenario step by step through normal screens.
+
+- **Incoming data batches**: one row per scenario file (A–E), each ingested on its own with its own button.
+  - Row shows: batch name, source type, files, status (`pending` / `ingested` / `rejected`), ingested at, rows accepted/rejected
+  - After ingest: "What changed" summary — DMAs affected, rank before → after, confidence before → after, link to the affected case/DMA
+  - No combined "run all" or "B + C together" button. Each step is triggered and explained one at a time.
+- **Reset to baseline**: clears scenario data, cases and audit back to the starter load (between demo runs, or when judges ask to replay on a clean baseline)
+- **Event log** `[P0]` (s11: fusion/case events logged): live tail of structured events — `ingest_accepted`, `ingest_rejected`, `role_run` (ms, ok/error), `fusion_run`, `fallback_used`, `case_transition`, `batch_ingested`. Filter by type. PII redacted (s11 hygiene).
 - **Ingest upload**: choose type + file → accepted/rejected counts, link to reject log
 - **Resilience toggles**: disable a role (one-role-down), force model failure (fallback ranker), simulate DB failure (cached snapshot read-only)
 - **Health**: `/health` per component (API, DB, ingest, each role) with last run + latency

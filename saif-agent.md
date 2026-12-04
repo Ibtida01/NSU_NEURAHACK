@@ -78,5 +78,7 @@ def predict_batch(texts: list[str]) -> list[dict]: ...
 
 - **10:38** — `docs/UI_SPEC.md` updated against s6/11/13/14/15/16: page map (8 pages, shared components, no duplicates), P0/P1/P2 tags, role-grouped factor bar, About/Methodology page, event log, B+C combined replay, rubric→UI and s6→UI tables. UI displays ML output only.
 
+- **10:37** — Decision: no "run all" or "B + C together" button. Scenarios are separate incoming data batches on the Ops page, ingested one at a time, so judges see each step through the normal product screens.
+
 ## In progress / next
 - Agree the role → fusion → queue contract with the ML teammates, then scaffold the repo.
