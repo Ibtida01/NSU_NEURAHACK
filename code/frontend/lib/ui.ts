@@ -10,6 +10,11 @@ export const TONE: Record<Tone, { card: string; text: string; sub: string }> = {
   neutral: { card: "border-border bg-card", text: "text-foreground", sub: "text-muted-foreground" },
 };
 
+// Map: vivid, mutually distinct hues on a grey basemap. Neutral is cyan (not grey) so it never blends into the map.
+export const MAP_COLOR: Record<Tone, string> = { red: "#ff3b5c", yellow: "#ffb020", green: "#22e07a", neutral: "#22d3ee" };
+export const SITE_COLOR = "#e879f9";
+export const REPORT_COLOR = "#ff8a3d";
+
 export const ROLE_COLOR: Record<string, string> = {
   temporal: "bg-blue-500", hydraulic: "bg-teal-500", reports: "bg-orange-500", impact: "bg-violet-400",
 };

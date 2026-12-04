@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useApp } from "@/components/app-state";
 import { Empty } from "@/components/bits";
 import type { Geo } from "@/components/dma-map";
+import { MAP_COLOR, REPORT_COLOR, SITE_COLOR } from "@/lib/ui";
 import { api } from "@/lib/api";
 
 const DmaMap = dynamic(() => import("@/components/dma-map"), {
@@ -12,8 +13,8 @@ const DmaMap = dynamic(() => import("@/components/dma-map"), {
 });
 
 const LEGEND = [
-  ["#f87171", "Review required"], ["#fbbf24", "Degraded / medium-low confidence"], ["#94a3b8", "Normal / not in queue"],
-  ["#a78bfa", "Critical site"], ["#fb923c", "Citizen report"],
+  [MAP_COLOR.red, "Review required"], [MAP_COLOR.yellow, "Degraded / medium-low confidence"], [MAP_COLOR.neutral, "Normal / not in queue"],
+  [SITE_COLOR, "Critical site"], [REPORT_COLOR, "Citizen report"],
 ];
 
 export default function MapPage() {

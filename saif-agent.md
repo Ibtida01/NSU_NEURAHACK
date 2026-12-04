@@ -94,5 +94,7 @@ def predict_batch(texts: list[str]) -> list[dict]: ...
 
 - **11:50** — Map: synthetic-data notice on the map, view fits data bounds (no hard-coded centre), layer control for sites/reports/DMAs, smaller site/report dots under DMA markers, permanent DMA id labels.
 
+- **11:58** — Map: monochrome grey basemap + vivid distinct marker colours (red/amber/green/cyan, white outline; sites magenta, reports orange). System Health: services/roles/feeds green when up, yellow degraded, red down.
+
 ## In progress / next
 - Next: load-test script, docker compose, README. ML modules to swap in when ready.

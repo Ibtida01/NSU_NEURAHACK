@@ -47,14 +47,14 @@ export default function HealthPage() {
   const degradedFeeds = feeds.filter((f) => f.feed_status !== "live").length;
 
   const services: { name: string; value: string; tone: Tone }[] = health ? [
-    { name: "API", value: "Up", tone: "neutral" },
-    { name: "Database", value: health.database === "up" ? `Up · snapshot ${bdt(health.last_ranked_at)}` : "Down · read-only", tone: health.database === "up" ? "neutral" : "red" },
+    { name: "API", value: "Up", tone: "green" },
+    { name: "Database", value: health.database === "up" ? `Up · snapshot ${bdt(health.last_ranked_at)}` : "Down · read-only", tone: health.database === "up" ? "green" : "red" },
     ...Object.entries(health.roles).map(([r, info]) => ({
       name: `${ROLE_LABEL[r] ?? r} role`,
       value: info.status === "down" ? `Down · ${info.reason ?? ""}` : r === "hydraulic" && degradedFeeds ? `Degraded · ${degradedFeeds} DMA feed(s) not live` : `Up · ${info.version ?? ""} · ${info.ms ?? "?"} ms`,
-      tone: (info.status === "down" ? "red" : r === "hydraulic" && degradedFeeds ? "yellow" : "neutral") as Tone,
+      tone: (info.status === "down" ? "red" : r === "hydraulic" && degradedFeeds ? "yellow" : "green") as Tone,
     })),
-    { name: "Fusion + ranker", value: health.ranker_mode === "fusion" ? `Up · ${health.policy_version}` : `Fallback · ${health.ranker_mode}`, tone: health.ranker_mode === "fusion" ? "neutral" : "red" },
+    { name: "Fusion + ranker", value: health.ranker_mode === "fusion" ? `Up · ${health.policy_version}` : `Fallback · ${health.ranker_mode}`, tone: health.ranker_mode === "fusion" ? "green" : "red" },
   ] : [];
 
   return (
@@ -79,7 +79,7 @@ export default function HealthPage() {
         {feeds.length === 0 ? <Empty>No feed status received yet. All feeds assumed live.</Empty> : (
           <div className="grid gap-3 md:grid-cols-3">
             {feeds.map((f) => {
-              const tone: Tone = f.feed_status === "offline" ? "red" : f.feed_status === "stale" ? "yellow" : "neutral";
+              const tone: Tone = f.feed_status === "offline" ? "red" : f.feed_status === "stale" ? "yellow" : "green";
               return (
                 <ToneCard key={f.sensor_id} tone={tone}>
                   <div className="font-semibold">{f.dma_id}</div>

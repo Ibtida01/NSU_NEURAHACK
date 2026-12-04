@@ -5,9 +5,9 @@ import "leaflet/dist/leaflet.css";
 import Link from "next/link";
 import { CircleMarker, GeoJSON, LayerGroup, LayersControl, MapContainer, Popup, TileLayer, Tooltip } from "react-leaflet";
 import type { Dma, QueueItem } from "@/lib/api";
-import { itemStatus, itemTone, type Tone } from "@/lib/ui";
+import { itemStatus, itemTone, MAP_COLOR, REPORT_COLOR, SITE_COLOR, type Tone } from "@/lib/ui";
 
-const COLOR: Record<Tone, string> = { red: "#f87171", yellow: "#fbbf24", green: "#34d399", neutral: "#94a3b8" };
+const COLOR = MAP_COLOR;
 
 export type Geo = {
   boundaries: GeoJSON.FeatureCollection;
@@ -42,7 +42,7 @@ export default function DmaMap({ dmas, items, geo }: { dmas: Dma[]; items: Queue
           <LayersControl.Overlay checked name="Critical sites">
             <LayerGroup>
               {geo.sites.map((s) => (
-                <CircleMarker key={s.site_id} center={[s.lat, s.lon]} radius={3} pathOptions={{ color: "#a78bfa", weight: 1, fillOpacity: 0.9 }}>
+                <CircleMarker key={s.site_id} center={[s.lat, s.lon]} radius={3} pathOptions={{ color: "#111", weight: 1, fillColor: SITE_COLOR, fillOpacity: 1 }}>
                   <Tooltip>{s.site_type}: {s.name}</Tooltip>
                 </CircleMarker>
               ))}
@@ -51,7 +51,7 @@ export default function DmaMap({ dmas, items, geo }: { dmas: Dma[]; items: Queue
           <LayersControl.Overlay checked name="Citizen reports">
             <LayerGroup>
               {geo.reports.map((r) => (
-                <CircleMarker key={r.report_id} center={[r.lat, r.lon]} radius={2} pathOptions={{ color: "#fb923c", weight: 1, fillOpacity: 0.9 }}>
+                <CircleMarker key={r.report_id} center={[r.lat, r.lon]} radius={3} pathOptions={{ color: "#111", weight: 1, fillColor: REPORT_COLOR, fillOpacity: 1 }}>
                   <Tooltip>{r.report_id} · {r.channel}</Tooltip>
                 </CircleMarker>
               ))}
@@ -60,12 +60,12 @@ export default function DmaMap({ dmas, items, geo }: { dmas: Dma[]; items: Queue
           <LayersControl.Overlay checked name="DMAs">
             <LayerGroup>
               <GeoJSON key={items.map((i) => i.dma_id + itemTone(i)).join()} data={geo.boundaries}
-                style={(f) => ({ color: COLOR[tone(f?.properties?.dma_id)], weight: 2, fillOpacity: 0.15 })} />
+                style={(f) => ({ color: COLOR[tone(f?.properties?.dma_id)], weight: 3, fillOpacity: 0.25 })} />
               {dmas.map((d) => {
                 const item = byDma[d.dma_id];
                 return (
-                  <CircleMarker key={d.dma_id} center={[d.centroid_lat, d.centroid_lon]} radius={withPolygon.has(d.dma_id) ? 7 : 10}
-                    pathOptions={{ color: COLOR[tone(d.dma_id)], fillOpacity: 0.35, weight: 2.5 }}>
+                  <CircleMarker key={d.dma_id} center={[d.centroid_lat, d.centroid_lon]} radius={withPolygon.has(d.dma_id) ? 8 : 11}
+                    pathOptions={{ color: "#ffffff", weight: 2, fillColor: COLOR[tone(d.dma_id)], fillOpacity: 0.9 }}>
                     <Tooltip permanent direction="right" offset={[10, 0]} className="dma-label">
                       {d.dma_id}{item ? ` · #${item.rank}` : ""}
                     </Tooltip>
