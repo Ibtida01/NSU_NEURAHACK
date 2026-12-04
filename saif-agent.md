@@ -96,5 +96,7 @@ def predict_batch(texts: list[str]) -> list[dict]: ...
 
 - **11:58** — Map: monochrome grey basemap + vivid distinct marker colours (red/amber/green/cyan, white outline; sites magenta, reports orange). System Health: services/roles/feeds green when up, yellow degraded, red down.
 
+- **12:10** — Read `TEAM_SYNC.md` (AI handoff: `neura_ai` v3, not in repo). Found `engine/nrw_engine` on `origin/daiyan`. Appended §8 to TEAM_SYNC.md: our routes, adapter plan, open questions. Waiting on which engine to integrate.
+
 ## In progress / next
 - Next: load-test script, docker compose, README. ML modules to swap in when ready.
