@@ -16,6 +16,9 @@ import httpx
 OUT = Path(__file__).resolve().parents[1] / "docs/loadtest"
 
 
+stamps: list[float] = []  # request start times, same order as latencies (for the per-second timeline)
+
+
 async def worker(client: httpx.AsyncClient, path: str, deadline: float, latencies: list, errors: list):
     while time.perf_counter() < deadline:
         start = time.perf_counter()
@@ -26,6 +29,16 @@ async def worker(client: httpx.AsyncClient, path: str, deadline: float, latencie
         except httpx.HTTPError as exc:
             errors.append(type(exc).__name__)
         latencies.append((time.perf_counter() - start) * 1000)
+        stamps.append(start)
+
+
+def timeline(latencies: list, t0: float, seconds: int) -> list[dict]:
+    """Per-second p50/p95/p99 and request count, for the System Health latency chart."""
+    buckets: dict[int, list] = {}
+    for ms, st in zip(latencies, stamps):
+        buckets.setdefault(min(int(st - t0), seconds - 1), []).append(ms)
+    return [{"s": s, "n": len(v), "p50": pct(sorted(v), .5), "p95": pct(sorted(v), .95), "p99": pct(sorted(v), .99)}
+            for s, v in sorted(buckets.items())]
 
 
 def pct(sorted_ms: list, p: float) -> float:
@@ -37,7 +50,8 @@ async def main(url: str, path: str, users: int, seconds: int):
     errors: list = []
     limits = httpx.Limits(max_connections=users)
     async with httpx.AsyncClient(base_url=url, timeout=10, limits=limits) as client:
-        deadline = time.perf_counter() + seconds
+        t0 = time.perf_counter()
+        deadline = t0 + seconds
         await asyncio.gather(*(worker(client, path, deadline, latencies, errors) for _ in range(users)))
     ms = sorted(latencies)
     result = {
@@ -47,6 +61,7 @@ async def main(url: str, path: str, users: int, seconds: int):
         "errors": len(errors), "error_rate": round(len(errors) / max(len(ms), 1), 4),
         "error_kinds": sorted({str(e) for e in errors}), "ran_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "tool": "scripts/loadtest.py (httpx asyncio)",
+        "timeline": timeline(latencies, t0, seconds),
     }
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "results.json").write_text(json.dumps(result, indent=2))

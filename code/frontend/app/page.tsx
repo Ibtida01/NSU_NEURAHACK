@@ -1,189 +1,169 @@
 "use client";
+// Command Center, Grafana layout: Overview stats · Queue table + geomap · Selected case charts and actions.
+import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useState } from "react";
-import { useApp } from "@/components/app-state";
+import { useEffect, useState } from "react";
+import { RANGES, useApp } from "@/components/app-state";
 import { AssignPanel } from "@/components/assign-panel";
+import { FactorBar } from "@/components/bits";
 import { CaseActions } from "@/components/case-actions";
-import { Empty, FactorBar, RoleLegend, SectionLabel, ToneCard } from "@/components/bits";
-import type { QueueItem } from "@/lib/api";
-import { bdt, confidenceBand, itemStatus, itemSubStatus, itemTone, label, ROLE_LABEL, TONE } from "@/lib/ui";
+import type { Geo } from "@/components/dma-map";
+import { FalsePositiveForm } from "@/components/false-positive";
+import { Bars, Panel, Row, Stat, TimeSeries } from "@/components/panel";
+import { api, type DmaDetail, type QueueItem } from "@/lib/api";
+import { bdt, confColor, confidenceBand, feedDegraded, G, itemTone, label, prioColor } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
+const DmaMap = dynamic(() => import("@/components/dma-map"), { ssr: false, loading: () => <div className="h-[420px] animate-pulse bg-secondary" /> });
+
+const t = (iso: string) => new Date(iso).getTime();
+
 export default function CommandCenter() {
-  const { snapshot, dmas, crews, cases, role } = useApp();
-  const [selected, setSelected] = useState<string | null>(null);
+  const { snapshot, dmas, crews, cases, role, filters, selected, setSelected, history } = useApp();
+  const [geo, setGeo] = useState<Geo | null>(null);
+  useEffect(() => { api<Geo>("/geo").then(setGeo, () => {}); }, []);
 
-  if (!snapshot) return <QueueSkeleton />;
+  if (!snapshot) return <div className="mt-4 h-[110px] animate-pulse bg-panel" aria-busy="true" />;
 
-  const items = snapshot.items;
-  const current = items.find((i) => i.dma_id === selected) ?? items[0];
-  const closed = cases.filter((c) => c.status === "closed" && c.resolution_code);
+  const items = snapshot.items.filter((i) =>
+    (filters.ward === "All" || dmas[i.dma_id]?.zone_code === filters.ward) &&
+    (filters.status === "All" || (filters.status === "Review required" ? i.review_required : filters.status === "Stale feed" ? feedDegraded(i.feed) : !i.review_required && !feedDegraded(i.feed))) &&
+    (filters.confidence === "All" || confidenceBand(i.confidence) === filters.confidence));
+  const current = snapshot.items.find((i) => i.dma_id === selected) ?? items[0];
+  const free = crews.filter((c) => c.status === "available" && c.active_jobs < c.max_jobs_per_shift).length;
+  const last = history.at(-1);
+  const spark = (k: keyof NonNullable<typeof last>) => history.map((h) => h[k]);
   const myJobs = cases.filter((c) => c.assigned_crew === "CREW-N1" && (c.status === "assigned" || c.status === "in_progress"));
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(340px,1fr)]">
-      <section>
-        <div className="mb-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <h1 className="text-2xl font-semibold">Investigation queue</h1>
-          <span className="text-muted-foreground">
-            {items.length} open · ranked by {snapshot.ranker_mode === "fusion" ? "fused priority" : "fallback ranker"} · refreshed {bdt(snapshot.ranked_at)}
-          </span>
-        </div>
+    <>
+      <Row title="Overview">
+        <Stat span={5} title="Open cases" value={last?.open ?? "—"} spark={spark("open")} />
+        <Stat span={5} title="Review required" value={last?.review ?? 0} color={last?.review ? "red" : "neutral"} spark={spark("review")} />
+        <Stat span={5} title="Stale/offline feeds" value={last?.stale ?? 0} color={last?.stale ? "orange" : "neutral"} spark={spark("stale")} />
+        <Stat span={4} title="Crews free" value={`${free}/${crews.length}`} color={free ? "green" : "red"} spark={spark("free")} />
+        <Stat span={5} title="Est. NRW today" value={Math.round(last?.nrw ?? 0).toLocaleString()} unit="kL" spark={spark("nrw")} />
+      </Row>
 
-        {role === "crew" && (
-          <div className="mb-6">
-            <SectionLabel>My jobs · Night Acoustic Crew 1</SectionLabel>
-            {myJobs.length === 0 ? <Empty>No jobs assigned to your crew.</Empty> : (
-              <div className="grid gap-3">
-                {myJobs.map((c) => (
-                  <ToneCard key={c.case_id} className="flex flex-wrap items-start justify-between gap-4">
-                    <div>
-                      <Link href={`/dma/${c.dma_id}`} className="font-semibold hover:underline">{c.dma_id} · {dmas[c.dma_id]?.name}</Link>
-                      <p className="text-muted-foreground">{c.next_step ?? "No next step set"}</p>
-                      <p className="mt-1 text-sm text-muted-foreground">Case {c.case_id} · {label(c.status)}</p>
-                    </div>
-                    <CaseActions c={c} />
-                  </ToneCard>
-                ))}
+      {role === "crew" && (
+        <Row title="My jobs · Night Acoustic Crew 1">
+          <Panel title={`Assigned to CREW-N1 (${myJobs.length})`}>
+            {myJobs.length === 0 ? <p className="py-4 text-center text-sm text-muted-foreground">No jobs</p> : myJobs.map((c) => (
+              <div key={c.case_id} className="flex flex-wrap items-center justify-between gap-3 border-t py-2 first:border-t-0">
+                <span><span className="font-mono">{c.case_id}</span> · {c.dma_id} · {dmas[c.dma_id]?.name} · {c.next_step ?? "—"}</span>
+                <CaseActions c={c} />
               </div>
-            )}
-          </div>
-        )}
-
-        <div className="mb-5 grid gap-3 sm:grid-cols-3">
-          {crews.slice(0, 3).map((c) => {
-            const free = c.status === "available" && c.active_jobs < c.max_jobs_per_shift;
-            return (
-              <ToneCard key={c.crew_id} tone={free ? "green" : "neutral"} className="px-4 py-3">
-                <div className={cn("text-sm font-medium", free ? "text-emerald-300" : "text-muted-foreground")}>{c.crew_name}</div>
-                <div className="text-sm">
-                  {free ? `Free now · ${c.max_jobs_per_shift - c.active_jobs} slot(s)` : c.status === "off_shift" ? `Off shift until ${bdt(c.shift_start)}` : `Busy · ${c.active_jobs} job(s)`}
-                </div>
-              </ToneCard>
-            );
-          })}
-        </div>
-
-        <div className="mb-4"><RoleLegend /></div>
-
-        {items.length === 0 ? <Empty>No items need attention. Last ranked {bdt(snapshot.ranked_at)}.</Empty> : (
-          <ol className="grid gap-3">
-            {items.map((i) => (
-              <QueueRow key={i.dma_id} item={i} name={dmas[i.dma_id]?.name} active={current?.dma_id === i.dma_id}
-                onSelect={() => setSelected(i.dma_id)} />
             ))}
-          </ol>
-        )}
+          </Panel>
+        </Row>
+      )}
 
-        {closed.length > 0 && (
-          <div className="mt-10">
-            <h2 className="mb-3 text-lg font-medium text-muted-foreground">Monitoring after repair</h2>
-            <div className="grid gap-3">
-              {closed.map((c) => (
-                <ToneCard key={c.case_id} tone="green" className="flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <div className="font-semibold text-emerald-200">{c.dma_id} · {c.case_id} closed {bdt(c.closed_at)}</div>
-                    <div className="text-sm text-emerald-300/80">Resolution: {label(c.resolution_code!)}{c.notes ? ` · ${c.notes}` : ""}</div>
-                  </div>
-                  <Link href={`/dma/${c.dma_id}`} className="text-sm text-emerald-300 underline underline-offset-4">View audit →</Link>
-                </ToneCard>
-              ))}
-            </div>
-          </div>
-        )}
-      </section>
+      <Row title="Queue">
+        <Panel title={`Investigation queue · ${snapshot.ranker_mode === "fusion" ? "fused priority" : "fallback ranker"} · ${bdt(snapshot.ranked_at)} BST`} span={15} bodyClass="px-0 overflow-x-auto">
+          <QueueTable items={items} names={Object.fromEntries(Object.values(dmas).map((d) => [d.dma_id, `${d.name} · ${d.zone_code}`]))}
+            owners={Object.fromEntries(cases.filter((c) => c.status !== "closed").map((c) => [c.dma_id, c.assigned_crew ?? c.owner ?? "—"]))}
+            selected={current?.dma_id} onSelect={setSelected} />
+        </Panel>
+        <Panel title="DMA map · priority" span={9} bodyClass="px-0 pb-0">
+          {geo ? <DmaMap dmas={Object.values(dmas)} items={items} geo={geo} selected={current?.dma_id} onSelect={setSelected} height={Math.max(300, 34 + items.length * 33)} /> : <div className="h-[420px] animate-pulse bg-secondary" />}
+        </Panel>
+      </Row>
 
-      {current && <SelectedPanel key={current.dma_id} item={current} name={dmas[current.dma_id]?.name} roles={Object.keys(snapshot.roles)} canAssign={role === "coordinator"} />}
-    </div>
+      {current && <SelectedCase key={current.dma_id} item={current} name={dmas[current.dma_id]?.name ?? ""} />}
+    </>
   );
 }
 
-function QueueRow({ item, name, active, onSelect }: { item: QueueItem; name?: string; active: boolean; onSelect: () => void }) {
-  const tone = itemTone(item);
-  const t = TONE[tone];
+function QueueTable({ items, names, owners, selected, onSelect }:
+  { items: QueueItem[]; names: Record<string, string>; owners: Record<string, string>; selected?: string; onSelect: (id: string) => void }) {
+  if (!items.length) return <p className="py-10 text-center text-sm text-muted-foreground">No items match the filters</p>;
+  const th = "px-2 py-1.5 text-left text-xs font-medium text-g-blue";
   return (
-    <li>
-      <button onClick={onSelect} aria-current={active}
-        className={cn("w-full rounded-xl border p-5 text-left transition hover:brightness-125", t.card, active && "ring-2 ring-blue-400/60")}>
-        <div className="flex gap-5">
-          <span className={cn("w-6 text-2xl", tone === "neutral" ? "text-muted-foreground" : t.text)}>{item.rank}</span>
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
-              <div className="min-w-0">
-                <div className="text-lg"><b>{item.dma_id}</b> <span className={tone === "neutral" ? "text-muted-foreground" : t.sub}>· {name ?? "—"}</span></div>
-                <div className="text-sm">{item.patterns?.map(label).join(" + ") || "Unusual pattern"}</div>
-              </div>
-              <div className="text-right">
-                <div className={cn("font-semibold", t.text)}>{itemStatus(item)}</div>
-                <div className={cn("text-sm", t.sub)}>{itemSubStatus(item)}</div>
-              </div>
-            </div>
-            <div className="mt-4"><FactorBar factors={item.factors} gaps={item.role_gaps} /></div>
-          </div>
-        </div>
-      </button>
-    </li>
+    <table className="w-full min-w-[760px] whitespace-nowrap text-[13px]">
+      <thead className="border-b"><tr>
+        <th className={th}>#</th><th className={th}>DMA</th><th className={th}>Ward</th><th className={th}>Suspected pattern</th>
+        <th className={cn(th, "w-28")}>Factors</th><th className={cn(th, "text-right")}>Priority</th><th className={th}>Confidence</th><th className={th}>Status</th><th className={th}>Owner</th>
+      </tr></thead>
+      <tbody>
+        {items.map((i) => {
+          const stale = feedDegraded(i.feed);
+          return (
+            <tr key={i.dma_id} onClick={() => onSelect(i.dma_id)} aria-selected={i.dma_id === selected}
+              className={cn("cursor-pointer border-b border-border/60 hover:bg-white/5", i.review_required ? "bg-g-red/12" : stale && "bg-g-orange/12",
+                i.dma_id === selected && "outline outline-1 -outline-offset-1 outline-g-blue")}>
+              <td className="px-2 py-[7px] font-mono">{i.rank}</td>
+              <td className="px-2 font-mono">{i.dma_id}</td>
+              <td className="max-w-40 truncate px-2">{names[i.dma_id] ?? "—"}</td>
+              <td className="max-w-56 truncate px-2" title={i.decision_label}>{i.decision_label ?? label(i.patterns?.[0] ?? "—")}</td>
+              <td className="px-2"><FactorBar factors={i.factors} gaps={i.role_gaps} /></td>
+              <td className="px-2 text-right font-mono" style={{ color: prioColor(i.priority_score) }}>{Math.round(i.priority_score)}</td>
+              <td className="px-2"><span className="block px-1.5 py-0.5 text-center font-mono text-black" style={{ background: confColor(i.confidence) }}>{i.confidence.toFixed(2)}</span></td>
+              <td className="px-2 whitespace-nowrap">{i.review_required ? <span className="text-g-red">Review</span> : stale ? <span className="text-g-orange">{label(i.feed!.feed_status)}</span> : "OK"}{i.rank_frozen_at ? " · frozen" : ""}</td>
+              <td className="px-2 font-mono text-xs text-muted-foreground">{owners[i.dma_id] ?? "—"}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
   );
 }
 
-function SelectedPanel({ item, name, roles, canAssign }: { item: QueueItem; name?: string; roles: string[]; canAssign: boolean }) {
+function SelectedCase({ item, name }: { item: QueueItem; name: string }) {
+  const { snapshot, range, role, cases } = useApp();
+  const [d, setD] = useState<DmaDetail | null>(null);
+  useEffect(() => { api<DmaDetail>(`/dma/${item.dma_id}`).then(setD, () => {}); }, [item.dma_id, snapshot?.ranked_at]);
+  const asOf = t(snapshot!.as_of);
+  const dom: [number, number] = [asOf - RANGES[range], asOf];
   const tone = itemTone(item);
-  const t = TONE[tone];
-  const conflicts = Object.values(item.agreement ?? {}).includes("conflicts");
-  return (
-    <aside className="lg:sticky lg:top-24 lg:self-start">
-      <ToneCard tone={tone} className="p-6">
-        <div className={cn("text-xs font-semibold uppercase tracking-wider", t.text)}>
-          Selected · Rank {item.rank}{item.review_required ? " · Review required" : ""}
-        </div>
-        <h2 className="mt-2 text-2xl font-semibold">{item.dma_id} · {name}</h2>
-        {item.summary && <p className={cn("mt-2", t.sub)}>{item.summary}</p>}
+  const c = cases.find((x) => x.dma_id === item.dma_id && x.status !== "closed");
 
-        <SectionLabel className={cn("mt-6", t.text)}>{conflicts ? "Signals disagree" : "Signals"}</SectionLabel>
-        <dl className="grid gap-2 text-sm">
-          {roles.map((r) => {
-            const pts = item.factors.filter((f) => f.role === r);
-            const state = item.role_gaps.includes(r) ? "missing" : item.agreement?.[r] ?? "neutral";
-            return (
-              <div key={r} className="flex justify-between gap-4">
-                <dt>{ROLE_LABEL[r] ?? r}{pts.length ? `: ${pts.map((f) => f.value).join(", ")}` : ""}</dt>
-                <dd className={cn("shrink-0", state === "conflicts" || state === "missing" ? "text-red-300" : "text-muted-foreground")}>
-                  {state === "missing" ? "no input" : label(state)}
-                </dd>
-              </div>
-            );
-          })}
+  const metrics = d?.metrics ?? [];
+  const nf = (gen: boolean) => metrics.filter((m) => m.is_generated === gen && t(m.ts) >= dom[0]).map((m) => ({ t: t(m.ts), v: m.night_flow_kl_h }));
+  const base = d?.night_flow_baseline;
+  const feed = d?.feeds[0];
+  const pe = (d?.pressure_events ?? []).flatMap((e) => [{ t: t(e.ts_start), v: e.pressure_kpa }, { t: t(e.ts_end ?? e.ts_start), v: e.pressure_kpa }, { t: t(e.ts_end ?? e.ts_start) + 1, v: null }]);
+  const reports = d?.reports ?? [];
+  const end = reports.length ? (Math.floor(Math.max(...reports.map((r) => t(r.ts))) / 3600e3) + 1) * 3600e3 : asOf;  // 24 h ending at the latest report
+  const hours = Array.from({ length: 24 }, (_, k) => end - (24 - k) * 3600e3);
+  const inHour = (h: number, unique: boolean) => reports.filter((r) => t(r.ts) >= h && t(r.ts) < h + 3600e3 && (!unique || !r.duplicate_of)).length;
+
+  return (
+    <Row title={`Selected case · ${item.dma_id} ${name}`}>
+      <Panel title="Night flow vs baseline [kL/h]" span={8}>
+        <TimeSeries height={190} xDomain={dom} unit=""
+          series={[{ name: "Night flow", color: G.blue, points: nf(false) }, { name: "Generated history", color: G.blue, dash: true, points: nf(true) }]}
+          band={base ? { lo: base.median - 3 * base.sigma, hi: base.median + 3 * base.sigma, name: "Baseline ±3σ" } : undefined}
+          thresholds={base ? [{ v: base.threshold, color: G.red, name: "Alert threshold" }] : []} />
+      </Panel>
+      <Panel title="Pressure events [kPa]" span={8}>
+        <TimeSeries height={190} xDomain={dom} series={[{ name: "Event pressure", color: G.green, points: pe }]}
+          gaps={feedDegraded(feed) ? [{ from: t(feed!.last_live_at), to: asOf, name: `Feed ${feed!.feed_status}` }] : []} />
+      </Panel>
+      <Panel title="Citizen reports per hour" span={8}>
+        <Bars height={190} categories={hours.map((h) => new Date(h).toLocaleString("en-GB", { timeZone: "Asia/Dhaka", hour: "2-digit", hour12: false }))}
+          series={[{ name: "Raw", color: G.yellow, values: hours.map((h) => inHour(h, false)) }, { name: "Unique", color: G.blue, values: hours.map((h) => inHour(h, true)) }]} />
+      </Panel>
+
+      <Panel title="Case summary" span={14}>
+        <dl className="grid grid-cols-[7rem_1fr] gap-x-3 gap-y-2 text-sm">
+          <dt className="text-muted-foreground">Pattern</dt><dd>{item.decision_label ?? item.patterns?.map(label).join(", ")} · <span className="font-mono">{item.confidence.toFixed(2)}</span> {confidenceBand(item.confidence)}</dd>
+          <dt className="text-muted-foreground">Evidence</dt>
+          <dd><ul className="grid gap-1">{(item.evidence ?? []).slice(0, 4).map((e, k) => <li key={k}><span className={e.direction === "-" ? "text-g-green" : "text-g-red"}>{e.direction === "-" ? "▼" : "▲"}</span> {e.text}</li>)}</ul></dd>
+          <dt className="text-muted-foreground">Impact</dt>
+          <dd>{item.impact?.nrw_kl_day_high != null ? <span className="font-mono">{item.impact.nrw_kl_day_low}–{item.impact.nrw_kl_day_high} kL/day</span> : "—"}
+            {item.impact?.critical_sites?.map((s) => ` · ${s.name}`)}</dd>
+          <dt className="text-muted-foreground">Next step</dt><dd>{item.next_step ?? "—"}</dd>
+          {!!item.caveats?.length && <><dt className="text-muted-foreground">Caveat</dt><dd className="text-g-orange">{item.caveats.join(" · ")}</dd></>}
+          <dt className="text-muted-foreground">বাংলা</dt><dd lang="bn" className="leading-relaxed">{item.alert_bn ?? "—"}</dd>
         </dl>
-
-        {item.rule_fired && (
-          <div className="mt-5 rounded-lg bg-black/30 p-4 text-sm">
-            Fusion rule: {item.rule_fired}. Overall confidence: <b>{confidenceBand(item.confidence)}</b> ({item.confidence.toFixed(2)}).
-          </div>
-        )}
-        {!!item.caveats?.length && <ul className={cn("mt-4 list-disc pl-5 text-sm", t.sub)}>{item.caveats.map((c) => <li key={c}>{c}</li>)}</ul>}
-
-        <SectionLabel className={cn("mt-6", t.text)}>Next step</SectionLabel>
-        <p>{item.next_step ?? "—"}</p>
-
-        {canAssign && (
-          <>
-            <SectionLabel className={cn("mt-6", t.text)}>Assign verifier</SectionLabel>
-            <AssignPanel item={item} />
-          </>
-        )}
-        <div className="mt-6 flex items-center justify-between gap-4">
-          <p className={cn("text-sm", t.sub)}>Humans decide dispatch and closure. The system only suggests.</p>
-          <Link href={`/dma/${item.dma_id}`} className="shrink-0 text-sm text-blue-300 underline underline-offset-4">Open case →</Link>
+      </Panel>
+      <Panel title={`Actions${item.review_required ? " · review required" : ""}`} span={10} tone={tone} right={<Link href={`/dma/${item.dma_id}`} className="text-xs text-link hover:underline">Why this rank →</Link>}>
+        <div className="grid gap-4">
+          {role === "coordinator" && (!c || c.status === "open" || c.status === "escalated") && <AssignPanel item={item} />}
+          {c && role !== "analyst" && c.status !== "open" && <div><div className="mb-1 text-xs text-muted-foreground">Case <span className="font-mono">{c.case_id}</span> · {label(c.status)}</div><CaseActions c={c} /></div>}
+          {role === "analyst" && <FalsePositiveForm dmaId={item.dma_id} pattern={item.patterns?.join("+")} />}
         </div>
-      </ToneCard>
-    </aside>
-  );
-}
-
-function QueueSkeleton() {
-  return (
-    <div className="grid gap-3" aria-busy="true" aria-label="Loading queue">
-      {[0, 1, 2, 3].map((i) => <div key={i} className="h-28 animate-pulse rounded-xl bg-card" />)}
-    </div>
+      </Panel>
+    </Row>
   );
 }

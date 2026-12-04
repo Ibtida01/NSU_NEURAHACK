@@ -10,14 +10,24 @@ export const ROLES: Record<Role, { label: string; user: string }> = {
   analyst: { label: "NRW analyst", user: "NRW-01" },
 };
 
+export type Filters = { ward: string; status: string; confidence: string };
+/** One point per poll: the stat sparklines show what the operator has seen this session (real values, no history invented). */
+export type Tick = { open: number; review: number; stale: number; free: number; nrw: number };
+export const RANGES = { "Last 24 hours": 86400e3, "Last 7 days": 7 * 86400e3, "Last 30 days": 30 * 86400e3 } as const;
+export const REFRESH = { Off: 0, "5s": 5000, "30s": 30000, "1m": 60000 } as const;
+
 type State = {
   snapshot: Snapshot | null; dmas: Record<string, Dma>; crews: Crew[]; cases: Case[];
   error: string | null; lastOk: Date | null; refresh: () => Promise<void>;
   role: Role; setRole: (r: Role) => void; actor: string;
+  range: keyof typeof RANGES; setRange: (r: keyof typeof RANGES) => void;
+  every: keyof typeof REFRESH; setEvery: (r: keyof typeof REFRESH) => void;
+  filters: Filters; setFilters: (f: Filters) => void;
+  selected: string | null; setSelected: (id: string | null) => void;
+  history: Tick[];
 };
 
 const Ctx = createContext<State | null>(null);
-const POLL_MS = 5000;
 
 export function AppState({ children }: { children: React.ReactNode }) {
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
@@ -27,6 +37,11 @@ export function AppState({ children }: { children: React.ReactNode }) {
   const [error, setError] = useState<string | null>(null);
   const [lastOk, setLastOk] = useState<Date | null>(null);
   const [role, setRoleState] = useState<Role>("coordinator");
+  const [range, setRange] = useState<keyof typeof RANGES>("Last 7 days");
+  const [every, setEvery] = useState<keyof typeof REFRESH>("30s");
+  const [filters, setFilters] = useState<Filters>({ ward: "All", status: "All", confidence: "All" });
+  const [selected, setSelected] = useState<string | null>(null);
+  const [history, setHistory] = useState<Tick[]>([]);
 
   useEffect(() => {
     try {
@@ -42,10 +57,18 @@ export function AppState({ children }: { children: React.ReactNode }) {
   const refresh = useCallback(async () => {
     try {
       const [s, d, cr] = await Promise.all([api<Snapshot>("/queue"), api<Dma[]>("/dmas"), api<Crew[]>("/crews")]);
+      const cs = await api<Case[]>("/cases");
       setSnapshot(s);
       setDmas(Object.fromEntries(d.map((x) => [x.dma_id, x])));
       setCrews(cr);
-      setCases(await api<Case[]>("/cases"));
+      setCases(cs);
+      setHistory((h) => [...h.slice(-59), {
+        open: cs.filter((c) => c.status !== "closed").length,
+        review: s.items.filter((i) => i.review_required).length,
+        stale: s.items.filter((i) => i.feed && i.feed.feed_status !== "live").length,
+        free: cr.filter((c) => c.status === "available" && c.active_jobs < c.max_jobs_per_shift).length,
+        nrw: s.items.reduce((a, i) => a + ((i.impact?.nrw_kl_day_low ?? 0) + (i.impact?.nrw_kl_day_high ?? 0)) / 2, 0),
+      }]);
       setError(null);
       setLastOk(new Date());
     } catch (e) {
@@ -53,14 +76,16 @@ export function AppState({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
+  useEffect(() => { refresh(); }, [refresh]);
   useEffect(() => {
-    refresh();
-    const t = setInterval(refresh, POLL_MS);
+    if (!REFRESH[every]) return;
+    const t = setInterval(refresh, REFRESH[every]);
     return () => clearInterval(t);
-  }, [refresh]);
+  }, [refresh, every]);
 
   return (
-    <Ctx.Provider value={{ snapshot, dmas, crews, cases, error, lastOk, refresh, role, setRole, actor: ROLES[role].user }}>
+    <Ctx.Provider value={{ snapshot, dmas, crews, cases, error, lastOk, refresh, role, setRole, actor: ROLES[role].user,
+      range, setRange, every, setEvery, filters, setFilters, selected, setSelected, history }}>
       {children}
     </Ctx.Provider>
   );

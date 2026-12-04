@@ -104,4 +104,5 @@ def dma_detail(dma_id: str):
         "cases": db.q("SELECT * FROM cases WHERE dma_id=? ORDER BY updated_at DESC", (dma_id,)),
         "queue_item": next((i for i in (pipeline.latest or {}).get("items", []) if i["dma_id"] == dma_id), None),
         "signals": eng["roles"] if eng else pipeline.signals_for(dma_id),
+        "night_flow_baseline": eng.get("night_flow_baseline") if eng else None,
     }

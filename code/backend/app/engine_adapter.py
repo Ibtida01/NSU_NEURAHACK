@@ -20,6 +20,7 @@ DOWN = {"missing", "error", "disabled"}
 
 engine = None  # nrw_engine.Engine instance, or None when the engine is unavailable
 FUSION: dict = {}  # engine's published fusion constants (prior, impact_floor), for display only
+TEMPORAL: dict = {}  # engine's temporal thresholds (night-flow z / pct), for the chart threshold line
 
 
 def start() -> bool:
@@ -29,6 +30,8 @@ def start() -> bool:
         from nrw_engine import Engine
         from nrw_engine.config import FUSION as fusion_constants
         FUSION.update(fusion_constants)
+        from nrw_engine import config as engine_config
+        TEMPORAL.update(next((v for v in vars(engine_config).values() if isinstance(v, dict) and "nf_up_z" in v), {}))
         engine = Engine(data_dir=config.DATA_DIR)
         engine.load_baseline()
         event("engine_started", version=getattr(sys.modules.get("nrw_engine.config"), "MODEL_VERSION", "?"))
@@ -202,4 +205,9 @@ def detail(dma_id: str) -> dict | None:
                 "night_flow_kl_h": t["night_flow_kl_h"], "inflow_kl": t["inflow_kl"],
                 "apparent_loss_kl": t.get("apparent_loss_kl"), "data_quality_flags": t.get("flags", []),
                 "is_generated": t["is_generated"]} for t in d.get("timeseries", [])]
-    return {"roles": roles, "metrics": metrics}
+    base = (d.get("roles", {}).get("temporal", {}).get("details") or {}).get("baseline", {}).get("night_flow_kl_h")
+    t = TEMPORAL or {}
+    if base:  # engine's robust baseline; the flag fires above both median + z*sigma and median*(1+pct)
+        base = {**base, "threshold": round(max(base["median"] + t.get("nf_up_z", 3) * base["sigma"],
+                                               base["median"] * (1 + t.get("nf_up_pct", 0.06))), 3)}
+    return {"roles": roles, "metrics": metrics, "night_flow_baseline": base}

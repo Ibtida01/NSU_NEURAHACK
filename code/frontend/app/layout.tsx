@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans, Noto_Sans_Bengali } from "next/font/google";
+import { Hind_Siliguri, Inter, Roboto_Mono } from "next/font/google";
 import { Toaster } from "sonner";
 import { AppState } from "@/components/app-state";
 import { OpsControls } from "@/components/ops-controls";
 import { TopBar } from "@/components/top-bar";
 import "./globals.css";
 
-const sans = IBM_Plex_Sans({ variable: "--font-plex", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
-const mono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin"], weight: ["400", "500"] });
-const bangla = Noto_Sans_Bengali({ variable: "--font-bangla", subsets: ["bengali"], weight: ["400", "500", "600"] });
+const sans = Inter({ variable: "--font-inter", subsets: ["latin"], weight: ["400", "500", "600"] });
+const mono = Roboto_Mono({ variable: "--font-roboto-mono", subsets: ["latin"], weight: ["400", "500"] });
+const bangla = Hind_Siliguri({ variable: "--font-hind", subsets: ["bengali"], weight: ["400", "500", "600"] });
 
 export const metadata: Metadata = {
   title: "NRW Command",
@@ -19,10 +19,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className="dark">
       <body className={`${sans.variable} ${mono.variable} ${bangla.variable} antialiased`}
-        style={{ fontFamily: "var(--font-plex), var(--font-bangla), sans-serif" }}>
+        style={{ fontFamily: "var(--font-inter), var(--font-hind), sans-serif" }}>
         <AppState>
           <TopBar />
-          <main className="mx-auto max-w-[1500px] px-4 py-8 md:px-8">{children}</main>
+          <main className="px-4 pb-24 pt-2">{children}</main>
           <OpsControls />
           <Toaster theme="dark" position="top-center" richColors />
         </AppState>

@@ -31,7 +31,10 @@ def summary():
     accepted.append({**db.q("SELECT COUNT(*) AS rows, MAX(updated_at) AS last_ingest FROM cases", one=True),
                      "entity": "work_orders", "generated": 0})
     rejected = db.q("SELECT entity, COUNT(*) AS rows FROM rejects GROUP BY entity")
-    return {"accepted": accepted, "rejected": rejected}
+    by_source = db.q("SELECT source, SUM(n_ok) AS accepted, SUM(n_bad) AS rejected FROM ("
+                     " SELECT source, COUNT(*) AS n_ok, 0 AS n_bad FROM records WHERE generated=0 GROUP BY source"
+                     " UNION ALL SELECT source, 0, COUNT(*) FROM rejects GROUP BY source) GROUP BY source ORDER BY source")
+    return {"accepted": accepted, "rejected": rejected, "by_source": by_source}
 
 
 @router.get("/ingest/rejects")

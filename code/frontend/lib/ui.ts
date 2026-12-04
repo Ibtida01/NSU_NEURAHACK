@@ -4,19 +4,26 @@ import type { Feed, QueueItem } from "./api";
 export type Tone = "red" | "yellow" | "green" | "neutral";
 
 export const TONE: Record<Tone, { card: string; text: string; sub: string }> = {
-  red: { card: "border-red-500/50 bg-red-950/40", text: "text-red-300", sub: "text-red-300/80" },
-  yellow: { card: "border-amber-500/50 bg-amber-950/40", text: "text-amber-300", sub: "text-amber-300/80" },
-  green: { card: "border-emerald-500/50 bg-emerald-950/40", text: "text-emerald-300", sub: "text-emerald-300/80" },
+  red: { card: "border-g-red/40 bg-g-red/12", text: "text-g-red", sub: "text-foreground/80" },
+  yellow: { card: "border-g-orange/40 bg-g-orange/12", text: "text-g-orange", sub: "text-foreground/80" },
+  green: { card: "border-g-green/40 bg-g-green/12", text: "text-g-green", sub: "text-foreground/80" },
   neutral: { card: "border-border bg-card", text: "text-foreground", sub: "text-muted-foreground" },
 };
 
-// Map: vivid, mutually distinct hues on a grey basemap. Neutral is cyan (not grey) so it never blends into the map.
-export const MAP_COLOR: Record<Tone, string> = { red: "#ff3b5c", yellow: "#ffb020", green: "#22e07a", neutral: "#22d3ee" };
-export const SITE_COLOR = "#e879f9";
-export const REPORT_COLOR = "#ff8a3d";
+/** Grafana palette (hex, for SVG/Leaflet). */
+export const G = { green: "#73BF69", yellow: "#FADE2A", orange: "#FF9830", red: "#F2495C", blue: "#5794F2", purple: "#B877D9", text: "#CCCCDC", dim: "rgba(204,204,220,0.65)", grid: "rgba(204,204,220,0.08)" };
+// Map follows queue tone: red review, orange degraded, green fine; blue = not in queue.
+export const MAP_COLOR: Record<Tone, string> = { red: G.red, yellow: G.orange, green: G.green, neutral: G.blue };
+export const SITE_COLOR = G.purple;
+export const REPORT_COLOR = G.yellow;
+
+/** Threshold colour for a 0..1 confidence (Grafana-style steps). */
+export const confColor = (c: number) => (c >= 0.75 ? G.green : c >= 0.45 ? G.yellow : G.red);
+/** Threshold colour for priority 0..100. */
+export const prioColor = (p: number) => (p >= 60 ? G.red : p >= 30 ? G.orange : p >= 15 ? G.yellow : G.green);
 
 export const ROLE_COLOR: Record<string, string> = {
-  temporal: "bg-blue-500", hydraulic: "bg-teal-500", reports: "bg-orange-500", impact: "bg-violet-400",
+  temporal: "bg-g-blue", hydraulic: "bg-g-green", reports: "bg-g-yellow", impact: "bg-g-purple",
 };
 export const ROLE_LABEL: Record<string, string> = {
   temporal: "Night flow", hydraulic: "Pressure & work orders", reports: "Citizen reports", impact: "Impact",
