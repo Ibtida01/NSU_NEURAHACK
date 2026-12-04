@@ -60,8 +60,32 @@ export function itemSubStatus(i: QueueItem): string {
 export function fmtTimes(text?: string | null): string {
   if (!text) return "";
   return text
+    .replace(/\b(\d+(?:\.\d+)?) ([a-z]+)\(s\)/g, (_, n, w) => `${n} ${Number(n) === 1 ? w : w + "s"}`)  // "1 report(s)" -> "1 report"
     .replace(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?/g, (m) => `${bdt(/Z|[+-]\d{2}:?\d{2}$/.test(m) ? m : m + "Z", true)} BST`)
     .replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g, (m) => new Date(`${m}T00:00:00Z`).toLocaleDateString("en-GB", { day: "2-digit", month: "short", timeZone: "UTC" }));
+}
+
+/** Unique caveat sentences, one per bullet, timestamps formatted. Drops "human review required" (the headline says it). */
+export function caveatList(caveats: string[] = []): string[] {
+  const seen = new Set<string>(), out: string[] = [];
+  for (const c of caveats) {
+    for (let s of fmtTimes(c).split(/\.\s+(?=[A-Z])/)) {
+      s = s.trim().replace(/[.;\s]+$/, "").replace(/[;,]\s*human review required$/i, "").replace(/;\s+/g, ", ");
+      if (!s) continue;
+      s = s[0].toUpperCase() + s.slice(1);
+      const k = s.toLowerCase().replace(/[^a-z0-9]/g, "");
+      if (seen.has(k) || k === "humanreviewrequired") continue;
+      seen.add(k);
+      out.push(`${s}.`);
+    }
+  }
+  return out;
+}
+
+/** Queue "pattern" text. A DMA with an open case but no model signal reads as a work order, not "no signal". */
+export function patternText(i: QueueItem, hasCase: boolean): string {
+  if (i.decision === "no_action" && hasCase) return "Open work order · no flow signal";
+  return i.decision_label ?? label(i.patterns?.[0] ?? "—");
 }
 
 export const label = (snake: string) => snake.replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase());

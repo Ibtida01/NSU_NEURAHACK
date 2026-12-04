@@ -8,7 +8,7 @@ import { CaseActions } from "@/components/case-actions";
 import { FalsePositiveForm } from "@/components/false-positive";
 import { Empty, SectionLabel, ToneCard } from "@/components/bits";
 import { API, api, type AuditRow, type Case, type DmaDetail, type Evidence, type Metric, type QueueItem, type Reasoning, type RoleSignal } from "@/lib/api";
-import { bdt, confidenceBand, feedDegraded, fmtTimes, itemTone, label, ROLE_COLOR, ROLE_LABEL, TONE, type Tone } from "@/lib/ui";
+import { bdt, caveatList, confidenceBand, feedDegraded, fmtTimes, itemTone, label, ROLE_COLOR, ROLE_LABEL, TONE, type Tone } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 export default function CasePage({ params }: { params: Promise<{ id: string }> }) {
@@ -57,12 +57,17 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
       {item && (
         <ToneCard tone={tone === "neutral" ? "green" : tone} className="py-4">
           {item.decision_label && <div className="mb-1 text-lg font-semibold">{item.decision_label}</div>}
-          <b className={TONE[tone === "neutral" ? "green" : tone].text}>Confidence: {confidenceBand(item.confidence)} ({item.confidence.toFixed(2)}
-            {item.confidence_capped_from != null && `, capped from ${item.confidence_capped_from.toFixed(2)}`}).</b>{" "}
-          {item.review_required && `Review required: ${(item.review_reasons ?? []).map(label).join(", ") || "see caveats"}. `}
-          {feedDegraded(feed) && `Pressure feed ${feed.feed_status} (last live ${bdt(feed.last_live_at)} BST). `}
-          {item.rank_frozen_at && `Rank frozen at ${bdt(item.rank_frozen_at)}. `}
-          {item.caveats?.map(fmtTimes).join(" ")}
+          <b className={TONE[tone === "neutral" ? "green" : tone].text}>
+            Confidence: {confidenceBand(item.confidence)} ({item.confidence.toFixed(2)}{item.confidence_capped_from != null && `, capped from ${item.confidence_capped_from.toFixed(2)}`})
+            {item.review_required && " · Review required"}
+          </b>
+          {(() => {
+            // engine caveats first; our own feed / freeze lines only when the model sent none
+            const own = [feedDegraded(feed) ? `Pressure feed ${feed.feed_status} (last live ${bdt(feed.last_live_at, true)} BST)` : "",
+              item.rank_frozen_at ? `Rank frozen at ${bdt(item.rank_frozen_at, true)} BST` : ""].filter(Boolean);
+            const list = caveatList(item.caveats?.length ? item.caveats : own);
+            return list.length > 0 && <ul className="mt-2 grid list-disc gap-0.5 pl-5 text-sm">{list.map((x) => <li key={x}>{x}</li>)}</ul>;
+          })()}
           {!!item.human_decisions?.length && <p className="mt-2 text-sm text-muted-foreground">Human decides: {item.human_decisions.join(" · ")}</p>}
         </ToneCard>
       )}
@@ -72,10 +77,11 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
         <Workflow c={c} audit={audit} />
         <dl className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {[
-            ["Sent to", c?.assigned_crew ?? "Not assigned"],
-            ["Owner", c?.owner ?? "—"],
+            ["Sent to", c?.assigned_crew ?? "No crew dispatched yet"],
+            ["Owner", c?.owner ?? "Unassigned"],
             ["Next step", c?.next_step ?? item?.next_step ?? "—"],
-            ["Status", c ? label(c.status) : "No case"],
+            ["Status", !c ? "No case" : c.status === "assigned" && !c.assigned_crew ? "Assigned to owner · awaiting dispatch"
+              : c.status === "assigned" ? "Dispatched · awaiting acknowledgement" : c.status === "in_progress" ? "In field" : label(c.status)],
             ["SLA", c?.sla_hours_remaining != null ? `${c.sla_hours_remaining} h remaining` : "—"],
           ].map(([k, v]) => (
             <div key={k} className="rounded-xl border bg-card px-4 py-3">
@@ -283,7 +289,7 @@ function RoleCard({ role, info, data }: { role: string; info: RoleSignal; data: 
           {others.map((p) => <span key={p} className="rounded bg-secondary px-1.5 py-0.5 text-[11px] text-muted-foreground">{label(p)}</span>)}
         </div>
       )}
-      {!!info.caveats?.length && <p className={cn("text-xs", t.sub)}>{info.caveats.map(fmtTimes).join(" · ")}</p>}
+      {!!info.caveats?.length && <p className={cn("text-xs", t.sub)}>{caveatList(info.caveats).join(" ")}</p>}
     </ToneCard>
   );
 }

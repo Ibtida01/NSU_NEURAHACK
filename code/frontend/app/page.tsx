@@ -11,7 +11,7 @@ import type { Geo } from "@/components/dma-map";
 import { FalsePositiveForm } from "@/components/false-positive";
 import { Bars, Panel, Row, Stat, TimeSeries } from "@/components/panel";
 import { api, type DmaDetail, type QueueItem } from "@/lib/api";
-import { bdt, confidenceBand, feedDegraded, fmtTimes, G, itemTone, label, prioColor } from "@/lib/ui";
+import { bdt, caveatList, confidenceBand, feedDegraded, fmtTimes, G, itemTone, label, patternText, prioColor } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 const DmaMap = dynamic(() => import("@/components/dma-map"), { ssr: false, loading: () => <div className="h-[420px] animate-pulse bg-secondary" /> });
@@ -98,7 +98,7 @@ function QueueTable({ items, names, owners, selected, onSelect }:
               <td className="px-2 py-[7px] font-mono">{i.rank}</td>
               <td className="px-2 font-mono">{i.dma_id}</td>
               <td className="max-w-40 truncate px-2">{names[i.dma_id] ?? "—"}</td>
-              <td className="max-w-56 truncate px-2" title={i.decision_label}>{i.decision_label ?? label(i.patterns?.[0] ?? "—")}</td>
+              <td className="max-w-56 truncate px-2" title={patternText(i, !!owners[i.dma_id])}>{patternText(i, !!owners[i.dma_id])}</td>
               <td className="px-2"><FactorBar factors={i.factors} gaps={i.role_gaps} /></td>
               <td className="px-2 text-right font-mono" style={{ color: prioColor(i.priority_score) }}>{Math.round(i.priority_score)}</td>
               <td className="px-2"><span className="flex items-center gap-2 font-mono"><span className="block h-1.5 w-12 bg-muted"><span className="block h-full bg-foreground/40" style={{ width: `${i.confidence * 100}%` }} /></span>{i.confidence.toFixed(2)}</span></td>
@@ -155,14 +155,14 @@ function SelectedCase({ item, name }: { item: QueueItem; name: string }) {
 
       <Panel title="Case summary" span={14}>
         <dl className="grid grid-cols-[7rem_1fr] gap-x-3 gap-y-2 text-sm">
-          <dt className="text-muted-foreground">Pattern</dt><dd>{item.decision_label ?? item.patterns?.map(label).join(", ")} · <span className="font-mono">{item.confidence.toFixed(2)}</span> {confidenceBand(item.confidence)}</dd>
+          <dt className="text-muted-foreground">Pattern</dt><dd>{patternText(item, !!c)} · <span className="font-mono">{item.confidence.toFixed(2)}</span> {confidenceBand(item.confidence)}</dd>
           <dt className="text-muted-foreground">Evidence</dt>
           <dd><ul className="grid gap-1">{(item.evidence ?? []).slice(0, 4).map((e, k) => <li key={k}><span className={e.direction === "-" ? "text-g-green" : "text-g-red"}>{e.direction === "-" ? "▼" : "▲"}</span> {fmtTimes(e.text)}</li>)}</ul></dd>
           <dt className="text-muted-foreground">Impact</dt>
           <dd>{item.impact?.nrw_kl_day_high != null ? <span className="font-mono">{item.impact.nrw_kl_day_low}–{item.impact.nrw_kl_day_high} kL/day</span> : "—"}
             {item.impact?.critical_sites?.map((s) => ` · ${s.name}`)}</dd>
           <dt className="text-muted-foreground">Next step</dt><dd>{item.next_step ?? "—"}</dd>
-          {!!item.caveats?.length && <><dt className="text-muted-foreground">Caveat</dt><dd className="text-g-orange">{item.caveats.map(fmtTimes).join(" · ")}</dd></>}
+          {!!item.caveats?.length && <><dt className="text-muted-foreground">Caveat</dt><dd className="text-g-orange"><ul className="grid gap-0.5">{caveatList(item.caveats).map((x) => <li key={x}>• {x}</li>)}</ul></dd></>}
           <dt className="text-muted-foreground">বাংলা</dt><dd lang="bn" className="leading-relaxed">{item.alert_bn ?? "—"}</dd>
         </dl>
       </Panel>
