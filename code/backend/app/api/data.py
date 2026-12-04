@@ -34,7 +34,12 @@ def summary():
     by_source = db.q("SELECT source, SUM(n_ok) AS accepted, SUM(n_bad) AS rejected FROM ("
                      " SELECT source, COUNT(*) AS n_ok, 0 AS n_bad FROM records WHERE generated=0 GROUP BY source"
                      " UNION ALL SELECT source, 0, COUNT(*) FROM rejects GROUP BY source) GROUP BY source ORDER BY source")
-    return {"accepted": accepted, "rejected": rejected, "by_source": by_source}
+    gen = engine_adapter.generated_history()
+    if gen is None:  # mock / plug-in mode: generated rows live in our own records table
+        g = db.q("SELECT COUNT(*) AS rows, MIN(json_extract(data,'$.ts')) AS 'from', MAX(json_extract(data,'$.ts')) AS 'to', "
+                 "COUNT(DISTINCT json_extract(data,'$.dma_id')) AS dmas FROM records WHERE entity='dma_metrics' AND generated=1", one=True)
+        gen = dict(g) if g else None
+    return {"accepted": accepted, "rejected": rejected, "by_source": by_source, "generated_history": gen}
 
 
 @router.get("/ingest/rejects")

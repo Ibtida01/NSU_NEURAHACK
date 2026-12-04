@@ -7,7 +7,7 @@ import { api, type FalsePositive, type Feed, type Health } from "@/lib/api";
 import { bdt, G, label, ROLE_LABEL, type Tone } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
-type Summary = { by_source: { source: string; accepted: number; rejected: number }[] };
+type Summary = { by_source: { source: string; accepted: number; rejected: number }[]; generated_history: { rows: number; from: string | null; to: string | null; dmas: number } | null };
 type Reject = { id: number; entity: string; source: string; row_number: number; reasons: string[]; ts: string };
 type Event = { ts: string; event: string; [k: string]: unknown };
 type LoadTest = { path: string; users: number; duration_s: number; requests: number; rps: number; p50_ms: number; p95_ms: number; p99_ms: number; error_rate: number; ran_at: string; timeline?: { s: number; n: number; p50: number; p95: number; p99: number }[] };
@@ -70,7 +70,7 @@ export default function HealthPage() {
       </Row>
 
       <Row title="Performance & ingest">
-        <Panel title={load ? `API latency [ms] · ${load.path} · ${load.users} users · ${load.rps} req/s` : "API latency [ms]"} span={14}>
+        <Panel title={load ? `API latency [ms] · ${load.path} · ${load.users} users · ${load.rps} req/s` : "API latency [ms]"} span={12}>
           {tl.length ? (
             <TimeSeries height={230} xLabel={(s) => `${Math.round(s)}s`}
               series={[{ name: "p50", color: G.green, points: tl.map((p) => ({ t: p.s, v: p.p50 })) },
@@ -81,7 +81,7 @@ export default function HealthPage() {
             <span>p50 {load.p50_ms} ms</span><span>p95 {load.p95_ms} ms</span><span>p99 {load.p99_ms} ms</span><span>errors {(load.error_rate * 100).toFixed(1)}%</span><span>{bdt(load.ran_at, true)} BST</span>
           </div>}
         </Panel>
-        <Panel title="Rows per file · accepted vs rejected" span={10}>
+        <Panel title="Rows per file · accepted vs rejected" span={7}>
           <div className="grid gap-2 pt-1">
             {(summary?.by_source ?? []).map((s) => (
               <div key={s.source} className="grid grid-cols-[minmax(0,11rem)_1fr_5.5rem] items-center gap-2 text-xs">
@@ -95,6 +95,15 @@ export default function HealthPage() {
             ))}
             <Legend items={[{ name: "Accepted", color: G.green }, { name: "Rejected", color: G.red }]} />
           </div>
+        </Panel>
+        <Panel title="Generated history" span={5}>
+          {summary?.generated_history?.rows ? (
+            <div className="grid h-full content-center gap-1 py-4 text-center">
+              <div className="font-mono text-4xl font-medium">{summary.generated_history.rows}</div>
+              <div className="text-xs text-muted-foreground">rows · {summary.generated_history.dmas} DMAs</div>
+              <div className="font-mono text-xs">{bdt(summary.generated_history.from, true).split(",")[0]} – {bdt(summary.generated_history.to, true).split(",")[0]}</div>
+            </div>
+          ) : <p className="py-6 text-center text-sm text-muted-foreground">None</p>}
         </Panel>
       </Row>
 

@@ -41,7 +41,7 @@ export function Stat({ title, value, unit, color = "neutral", spark, span = 24 }
     <div className="relative flex h-[110px] min-w-0 flex-col overflow-hidden rounded-[2px] border"
       style={{ gridColumn: `span ${span} / span ${span}`, background: filled ? BG[color] : "#181B1F" }}>
       <h3 className={cn("z-10 px-2 pt-1.5 text-sm font-medium", filled && "text-black/80")}>{title}</h3>
-      {spark && spark.length > 1 && <Spark values={spark} color={filled ? "rgba(0,0,0,.25)" : "rgba(87,148,242,.35)"} />}
+      {spark && spark.length >= 3 && Math.max(...spark) !== Math.min(...spark) && <Spark values={spark} color={filled ? "rgba(0,0,0,.25)" : "rgba(87,148,242,.35)"} />}
       <div className={cn("z-10 flex flex-1 items-center justify-center font-mono text-4xl font-medium", filled ? "text-black/85" : "text-foreground")}>
         {value}{unit && <span className="ml-1 text-xl">{unit}</span>}
       </div>

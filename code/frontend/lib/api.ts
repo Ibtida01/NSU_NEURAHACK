@@ -21,7 +21,7 @@ export type QueueItem = {
   rank_frozen_at?: string | null; alert_bn?: string; alert_en?: string; summary?: string; rule_fired?: string;
   case_id: string | null; feed: Feed | null; role_gaps: string[];
   confidence_capped_from?: number; alert_source?: string;
-  confidence_label?: string; degraded?: boolean; decision_label?: string; alert_banglish?: string;
+  confidence_label?: string; degraded?: boolean; decision?: string; decision_label?: string; alert_banglish?: string;
   human_decisions?: string[]; policy_trace?: { rule: string; reason: string }[]; reasoning?: Reasoning; suggested_crew?: SuggestedCrew | null; crew_note?: string;
 };
 

@@ -154,7 +154,7 @@ def to_item(q: dict) -> dict:
         "alert_en": q.get("explanation_en"), "alert_bn": q.get("explanation_bn"),
         "alert_banglish": q.get("explanation_banglish"),
         "summary": q.get("headline"),
-        "decision_label": q.get("decision_label"),
+        "decision": q.get("decision"), "decision_label": q.get("decision_label"),
         "rule_fired": "; ".join(f"{t['rule']}: {t['reason']}" for t in trace),
         "human_decisions": q.get("human_decisions", []),
         "suggested_crew": q.get("suggested_crew"),
@@ -190,6 +190,16 @@ def rank(as_of=None) -> dict:
             "as_of": r.get("as_of"), "global_ingest_status": r.get("global_ingest_status", "ok"),
             "system_caveats": r.get("system_caveats", []), "unmapped_reports": r.get("unmapped_reports", []),
             "fallback_reason": r.get("fallback_reason")}
+
+
+def generated_history() -> dict | None:
+    """Rows of generated dma_metrics history inside the engine, and the date range they cover."""
+    def run():
+        m = engine.state.table("dma_metrics")
+        g = m[m["is_generated"].astype(bool)] if "is_generated" in m else m.iloc[0:0]
+        return {"rows": int(len(g)), "from": g["ts"].min().isoformat() if len(g) else None,
+                "to": g["ts"].max().isoformat() if len(g) else None, "dmas": int(g["dma_id"].nunique()) if len(g) else 0}
+    return _safe("generated_history", run)
 
 
 def detail(dma_id: str) -> dict | None:

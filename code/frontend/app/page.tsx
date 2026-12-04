@@ -11,7 +11,7 @@ import type { Geo } from "@/components/dma-map";
 import { FalsePositiveForm } from "@/components/false-positive";
 import { Bars, Panel, Row, Stat, TimeSeries } from "@/components/panel";
 import { api, type DmaDetail, type QueueItem } from "@/lib/api";
-import { bdt, confColor, confidenceBand, feedDegraded, G, itemTone, label, prioColor } from "@/lib/ui";
+import { bdt, confidenceBand, feedDegraded, fmtTimes, G, itemTone, label, prioColor } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 const DmaMap = dynamic(() => import("@/components/dma-map"), { ssr: false, loading: () => <div className="h-[420px] animate-pulse bg-secondary" /> });
@@ -76,7 +76,11 @@ export default function CommandCenter() {
 
 function QueueTable({ items, names, owners, selected, onSelect }:
   { items: QueueItem[]; names: Record<string, string>; owners: Record<string, string>; selected?: string; onSelect: (id: string) => void }) {
+  const [showNormal, setShowNormal] = useState(false);
   if (!items.length) return <p className="py-10 text-center text-sm text-muted-foreground">No items match the filters</p>;
+  // Rows = open cases + anything the model flags. DMAs with no signal and no case collapse into one row.
+  const normal = items.filter((i) => i.decision === "no_action" && !owners[i.dma_id] && !i.review_required);
+  const shown = showNormal ? items : items.filter((i) => !normal.includes(i));
   const th = "px-2 py-1.5 text-left text-xs font-medium text-g-blue";
   return (
     <table className="w-full min-w-[760px] whitespace-nowrap text-[13px]">
@@ -85,7 +89,7 @@ function QueueTable({ items, names, owners, selected, onSelect }:
         <th className={cn(th, "w-28")}>Factors</th><th className={cn(th, "text-right")}>Priority</th><th className={th}>Confidence</th><th className={th}>Status</th><th className={th}>Owner</th>
       </tr></thead>
       <tbody>
-        {items.map((i) => {
+        {shown.map((i) => {
           const stale = feedDegraded(i.feed);
           return (
             <tr key={i.dma_id} onClick={() => onSelect(i.dma_id)} aria-selected={i.dma_id === selected}
@@ -97,12 +101,17 @@ function QueueTable({ items, names, owners, selected, onSelect }:
               <td className="max-w-56 truncate px-2" title={i.decision_label}>{i.decision_label ?? label(i.patterns?.[0] ?? "—")}</td>
               <td className="px-2"><FactorBar factors={i.factors} gaps={i.role_gaps} /></td>
               <td className="px-2 text-right font-mono" style={{ color: prioColor(i.priority_score) }}>{Math.round(i.priority_score)}</td>
-              <td className="px-2"><span className="block px-1.5 py-0.5 text-center font-mono text-black" style={{ background: confColor(i.confidence) }}>{i.confidence.toFixed(2)}</span></td>
+              <td className="px-2"><span className="flex items-center gap-2 font-mono"><span className="block h-1.5 w-12 bg-muted"><span className="block h-full bg-foreground/40" style={{ width: `${i.confidence * 100}%` }} /></span>{i.confidence.toFixed(2)}</span></td>
               <td className="px-2 whitespace-nowrap">{i.review_required ? <span className="text-g-red">Review</span> : stale ? <span className="text-g-orange">{label(i.feed!.feed_status)}</span> : "OK"}{i.rank_frozen_at ? " · frozen" : ""}</td>
               <td className="px-2 font-mono text-xs text-muted-foreground">{owners[i.dma_id] ?? "—"}</td>
             </tr>
           );
         })}
+        {normal.length > 0 && (
+          <tr className="cursor-pointer text-muted-foreground hover:bg-white/5" onClick={() => setShowNormal(!showNormal)} aria-expanded={showNormal}>
+            <td className="px-2 py-[7px]" colSpan={9}>{showNormal ? "▾ Hide" : "▸"} {normal.length} DMAs normal</td>
+          </tr>
+        )}
       </tbody>
     </table>
   );
@@ -148,12 +157,12 @@ function SelectedCase({ item, name }: { item: QueueItem; name: string }) {
         <dl className="grid grid-cols-[7rem_1fr] gap-x-3 gap-y-2 text-sm">
           <dt className="text-muted-foreground">Pattern</dt><dd>{item.decision_label ?? item.patterns?.map(label).join(", ")} · <span className="font-mono">{item.confidence.toFixed(2)}</span> {confidenceBand(item.confidence)}</dd>
           <dt className="text-muted-foreground">Evidence</dt>
-          <dd><ul className="grid gap-1">{(item.evidence ?? []).slice(0, 4).map((e, k) => <li key={k}><span className={e.direction === "-" ? "text-g-green" : "text-g-red"}>{e.direction === "-" ? "▼" : "▲"}</span> {e.text}</li>)}</ul></dd>
+          <dd><ul className="grid gap-1">{(item.evidence ?? []).slice(0, 4).map((e, k) => <li key={k}><span className={e.direction === "-" ? "text-g-green" : "text-g-red"}>{e.direction === "-" ? "▼" : "▲"}</span> {fmtTimes(e.text)}</li>)}</ul></dd>
           <dt className="text-muted-foreground">Impact</dt>
           <dd>{item.impact?.nrw_kl_day_high != null ? <span className="font-mono">{item.impact.nrw_kl_day_low}–{item.impact.nrw_kl_day_high} kL/day</span> : "—"}
             {item.impact?.critical_sites?.map((s) => ` · ${s.name}`)}</dd>
           <dt className="text-muted-foreground">Next step</dt><dd>{item.next_step ?? "—"}</dd>
-          {!!item.caveats?.length && <><dt className="text-muted-foreground">Caveat</dt><dd className="text-g-orange">{item.caveats.join(" · ")}</dd></>}
+          {!!item.caveats?.length && <><dt className="text-muted-foreground">Caveat</dt><dd className="text-g-orange">{item.caveats.map(fmtTimes).join(" · ")}</dd></>}
           <dt className="text-muted-foreground">বাংলা</dt><dd lang="bn" className="leading-relaxed">{item.alert_bn ?? "—"}</dd>
         </dl>
       </Panel>

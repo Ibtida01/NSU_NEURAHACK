@@ -8,7 +8,7 @@ import { CaseActions } from "@/components/case-actions";
 import { FalsePositiveForm } from "@/components/false-positive";
 import { Empty, SectionLabel, ToneCard } from "@/components/bits";
 import { API, api, type AuditRow, type Case, type DmaDetail, type Evidence, type Metric, type QueueItem, type Reasoning, type RoleSignal } from "@/lib/api";
-import { bdt, confidenceBand, feedDegraded, itemTone, label, ROLE_COLOR, ROLE_LABEL, TONE, type Tone } from "@/lib/ui";
+import { bdt, confidenceBand, feedDegraded, fmtTimes, itemTone, label, ROLE_COLOR, ROLE_LABEL, TONE, type Tone } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 export default function CasePage({ params }: { params: Promise<{ id: string }> }) {
@@ -62,7 +62,7 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
           {item.review_required && `Review required: ${(item.review_reasons ?? []).map(label).join(", ") || "see caveats"}. `}
           {feedDegraded(feed) && `Pressure feed ${feed.feed_status} (last live ${bdt(feed.last_live_at)} BST). `}
           {item.rank_frozen_at && `Rank frozen at ${bdt(item.rank_frozen_at)}. `}
-          {item.caveats?.join(" ")}
+          {item.caveats?.map(fmtTimes).join(" ")}
           {!!item.human_decisions?.length && <p className="mt-2 text-sm text-muted-foreground">Human decides: {item.human_decisions.join(" · ")}</p>}
         </ToneCard>
       )}
@@ -226,7 +226,7 @@ function EvidenceLine({ e }: { e: Evidence }) {
       <span aria-hidden className={cn("mt-0.5 shrink-0 font-mono text-xs", up ? "text-red-300" : down ? "text-emerald-300" : "text-muted-foreground")}>
         {up ? "▲" : down ? "▼" : "•"}
       </span>
-      <span>{e.text}</span>
+      <span>{fmtTimes(e.text)}</span>
     </li>
   );
 }
@@ -283,7 +283,7 @@ function RoleCard({ role, info, data }: { role: string; info: RoleSignal; data: 
           {others.map((p) => <span key={p} className="rounded bg-secondary px-1.5 py-0.5 text-[11px] text-muted-foreground">{label(p)}</span>)}
         </div>
       )}
-      {!!info.caveats?.length && <p className={cn("text-xs", t.sub)}>{info.caveats.join(" · ")}</p>}
+      {!!info.caveats?.length && <p className={cn("text-xs", t.sub)}>{info.caveats.map(fmtTimes).join(" · ")}</p>}
     </ToneCard>
   );
 }
@@ -383,7 +383,7 @@ function Rules({ item }: { item: QueueItem }) {
               <span className="font-mono text-muted-foreground">{i + 1}</span>
               <div>
                 <div className="font-medium">{label(t.rule.toLowerCase())}</div>
-                <div className="text-muted-foreground">{t.reason}</div>
+                <div className="text-muted-foreground">{fmtTimes(t.reason)}</div>
               </div>
             </li>
           );
@@ -407,7 +407,7 @@ function Alternatives({ alts }: { alts: NonNullable<QueueItem["alternatives"]> }
           <span className={cn("text-sm", i === 0 ? "font-semibold" : "text-muted-foreground")}>{a.explanation}{i === 0 && " · most likely"}</span>
           <div>
             <div className="h-2 overflow-hidden rounded-full bg-muted"><div className={cn("h-full rounded-full", i === 0 ? "bg-blue-400" : "bg-zinc-500")} style={{ width: `${(a.plausibility ?? 0) * 100}%` }} /></div>
-            <div className="mt-0.5 text-xs text-muted-foreground">{a.reason}</div>
+            <div className="mt-0.5 text-xs text-muted-foreground">{fmtTimes(a.reason)}</div>
           </div>
           <span className="text-right font-mono text-sm">{a.plausibility != null ? pct(a.plausibility) : a.status}</span>
         </div>

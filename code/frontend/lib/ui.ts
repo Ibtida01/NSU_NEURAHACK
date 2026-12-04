@@ -56,6 +56,14 @@ export function itemSubStatus(i: QueueItem): string {
   return parts.join(" · ");
 }
 
+/** Replace raw ISO timestamps inside model text with "01 Dec, 16:14 BST" (date-only → "29 Nov"). */
+export function fmtTimes(text?: string | null): string {
+  if (!text) return "";
+  return text
+    .replace(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?/g, (m) => `${bdt(/Z|[+-]\d{2}:?\d{2}$/.test(m) ? m : m + "Z", true)} BST`)
+    .replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g, (m) => new Date(`${m}T00:00:00Z`).toLocaleDateString("en-GB", { day: "2-digit", month: "short", timeZone: "UTC" }));
+}
+
 export const label = (snake: string) => snake.replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase());
 
 /** Time in Bangladesh (UTC+6). */

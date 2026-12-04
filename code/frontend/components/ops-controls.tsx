@@ -65,7 +65,7 @@ export function OpsControls() {
             onClick={() => run(b.batch_id, () => api(`/batches/${b.batch_id}/ingest`, { method: "POST" }),
               `Batch ${b.batch_id} ingested`)}
             className={cn(btn, b.status !== "pending" && "border-g-green/50 bg-g-green/12")}>
-            <span className="font-medium">{b.batch_id === "INVALID" ? "Invalid feed" : b.batch_id}</span>
+            <span className="font-medium">{b.batch_id === "INVALID" ? "Ingest invalid file" : b.batch_id}</span>
             <span className="block truncate text-xs text-muted-foreground">
               {b.status === "pending" ? b.name : `${b.accepted} ok · ${b.rejected} rejected`}
             </span>

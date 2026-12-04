@@ -31,7 +31,7 @@ export default function DmaMap({ dmas, items, geo, selected, onSelect, height = 
   const key = items.map((i) => i.dma_id + i.priority_score + stale(i.dma_id)).join() + selected;
 
   return (
-    <div className="relative">
+    <div className="relative isolate z-0">{/* own stacking context: Leaflet panes (z 400+) stay under the sticky header */}
       <MapContainer bounds={dataBounds(dmas, geo)} boundsOptions={{ padding: [30, 30] }} style={{ height }} className="w-full" attributionControl>
         <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" className="map-tiles" />
